@@ -569,7 +569,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]}
 ]}
 ,
-{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–4 已对齐（CISG + 商业组织）· 考试就是「三步法 + 条文号」',chapters:[
+{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–5 已对齐（CISG + 商业组织 + 董事义务）· 考试就是「三步法 + 条文号」',chapters:[
 {t:'⓪ 先看这个：这门课的答题公式',pts:[
  {t:'三步法（老师要的格式，照抄）',tag:'公式',b:`<p><b>Legal issue</b>: Whether ……?</p>
 <p><b>Step 1 — Explain the law</b><br>According to ______（条文 / 判例）……（把规则用自己的话讲清楚）</p>
@@ -1082,7 +1082,166 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <li><b>把 LP 和 LLP 混了</b>——LP 无独立人格（GP 兜底），LLP 有独立人格（全员有限）。</li>
 <li><b>看到"公司只有一个人/资本很小"就写刺破面纱</b>——不足；须落到法定情形或 sham + 欺诈，且举证在主张方。</li></ol>
 <div class="tip">考前自测三问：① Branch 欠钱谁还？② MNE 的 home state 管谁、host state 管谁、两个例外是什么？③ 哪几种形式有独立人格？答不上就回去翻 ⑨⑩⑪。</div>`}
+]},
+{t:'⑭ Week 5｜股东、股本与章程（shareholder / share / constitution）',pts:[
+ {t:'股东 vs 董事：这门课的开场白',tag:'框架',b:`<table><tr><th>Shareholders 股东</th><th>Board of Directors 董事</th></tr>
+<tr><td>Owner（所有权人）</td><td>Agent（代理人）</td></tr>
+<tr><td>Invest money 出资</td><td>Management 管理</td></tr>
+<tr><td>有权 <b>appoint and remove</b> directors</td><td>决策权、雇人权</td></tr></table>
+<p>核心问题：<b>separation of ownership and control</b>（所有权与控制权分离）。</p>
+<p>风险两条：① 董事不为股东利益管理公司；② 董事会不遵守 UK Code on Corporate Governance 和 Companies Act 2006。</p>
+<div class="tip">这一条是整章的动机。后面讲章程、讲董事义务、讲 authority，全是在解决「怎么让代理人不背叛本人」。</div>`},
+ {t:'Share 的两种价格：nominal value 与 premium',tag:'考点',b:`<ul>
+<li><b>Nominal value（= par value 面值）</b>：s542(1) CA 2006 要求每一股必须有<b>固定面值</b>；<b>不得低于面值发行</b>（no issue at a discount）。</li>
+<li><b>Premium（溢价）</b>：股东愿意多付的部分，超面值的差叫 <b>share premium</b>。</li></ul>
+<p><b>清算时能追到哪一步</b>：liquidator 只能要求补缴<b>已发行股份面值尚未缴足</b>的部分；未缴的 premium <b>不用补</b>——premium 只是公司和成员之间的事。</p>
+<div class="warn">这是 Week 5 失分第一名。很多人以为「答应了 £4 premium 就欠 £4」。合同上确实答应了，但<b>清盘时追索的范围被限定在 nominal 未缴额</b>。</div>`},
+ {t:'入账：share capital account 只放 nominal',tag:'公式',b:`<p><b>Seminar 原题</b>：Y Co Ltd 配给 Arthur 100 股，nominal £1/股，Arthur 同意付 £4/股 premium，实际只付了 30p/股。</p>
+<table><tr><th>问题</th><th>答案</th><th>怎么来的</th></tr>
+<tr><td>① 他对公司负什么责任</td><td><b>补缴面值未缴部分 £70</b></td><td>(£1 − £0.30) × 100 = 70p × 100</td></tr>
+<tr><td>② 全付清后 share capital account 记多少</td><td><b>£100</b>（另 share premium account <b>£400</b>）</td><td>100 × £1；100 × £4</td></tr>
+<tr><td>③ 没再付钱公司就破产，他出多少</td><td><b>£70</b></td><td>premium £400 不追</td></tr></table>
+<div class="tip">口诀：<b>Share capital 记面值，premium 单独记；清算只追面值未缴。</b>三道小题本质只有一句话。</div>`},
+ {t:'股东的责任 vs 合伙人的责任（对比表）',tag:'框架',b:`<table><tr><th></th><th>有限公司股东</th><th>普通合伙人</th></tr>
+<tr><td>责任范围</td><td>限于所持股份<b>未缴金额</b></td><td><b>无限</b>，且连带</td></tr>
+<tr><td>英文表述</td><td>liability limited to the amount unpaid on the shares</td><td>unlimited / joint liability</td></tr>
+<tr><td>独立人格</td><td>有（Salomon）</td><td>没有</td></tr>
+<tr><td>谁还债</td><td>公司还，股东不连带</td><td>合伙人个人财产还</td></tr></table>
+<p>HSBC 章程 art 3.1 就是标准的有限责任条款原文：<i>"The liability of the members is limited to the amount, if any, unpaid on the shares held by them."</i></p>
+<div class="warn">作业那道 David 题：公司债务是资产的 50 倍也跟 David 无关，他只补未缴面值。<b>公司在法律上仍要还债</b>——别被「limited」二字骗成「公司不用还」。</div>`},
+ {t:'Constitution 到底包含什么（作业判断题的坑）',tag:'考点',b:`<p><b>CA 2006 s17</b>：公司 constitution 由两部分组成——</p>
+<ol style="padding-left:18px"><li><b>Articles of association</b></li>
+<li><b>任何影响章程的 resolutions 和 agreements</b></li></ol>
+<p>2006 年之前的公司（如 HSBC），<b>memorandum</b> 里的 objects、capital 等条款自 2009-10-01 起被视为章程的一部分（s28）。</p>
+<div class="warn">两道判断题：<br>① 「章程只包含 articles」→ <b>False</b>（还有 resolutions / agreements，旧公司还有 memorandum 条款）<br>② 「章程也约束第三人」→ <b>False</b>（只约束 company 与 members，不约束 outsiders）</div>`},
+ {t:'Articles 是合同，但是特殊合同（三层效力）',tag:'考点',b:`<table><tr><th>关系</th><th>能不能执行</th><th>判例</th></tr>
+<tr><td>公司 → 成员</td><td>能</td><td><b>Hickman v Romney Marsh</b>（章程写了争议先仲裁，股东直接起诉 → 诉讼中止）</td></tr>
+<tr><td>成员 → 公司</td><td>能</td><td><b>Pender v Lushington</b>（chairman 拒收 nominees 的票，法院命令收下）</td></tr>
+<tr><td>成员 → 成员</td><td>能</td><td><b>Rayfield v Hands</b>（章程要求董事买退出股东的股，董事必须买）</td></tr>
+<tr><td>公司/成员 → 第三人</td><td><b>不能</b></td><td><b>Eley v Positive Life</b>（章程写「永远聘他当律师」，他被辞退后告公司 → 败诉，因为他不是以 member 身份主张）</td></tr></table>
+<div class="tip">记住一句话就够：<b>章程能管成员身份内的权利，管不了成员身份外的合同。</b>Eley 输在「他告的是聘用合同，不是股东权利」。</div>`},
+ {t:'Pender 那个算术，别被绕晕',tag:'例题',b:`<p>规则：每股 10 股 1 票，但<b>上限 100 票</b>。Pender 有几千股，转给 nominees 去投票。</p>
+<p>100 票 = 1,000 股。他有 3,000 股 → 拆成 1,000 + 1,000 + 1,000 → 每人 100 票 → 合计 <b>300 票</b>，远高于自己只投 100 票。</p>
+<p>chairman 拒收 → Pender 告 → <b>胜诉</b>。因为这票权是章程给的<b>合同权利</b>，公司必须遵守。</p>
+<div class="warn">这题考的不是算术，是「章程构成合同，成员可以强制公司履行」。遇到「钻章程空子」的题，先问：这是不是章程赋予的成员权利？是 → 可以执行。</div>`},
+ {t:'决议类型与开除董事',tag:'考点',b:`<table><tr><th>类型</th><th>门槛</th><th>用于</th></tr>
+<tr><td><b>Ordinary resolution</b></td><td>投票的 <b>50%+</b></td><td>多数日常事项、开除董事</td></tr>
+<tr><td><b>Special resolution</b></td><td>投票的 <b>75%+</b></td><td>改名、限制/修改 objects 或章程、减资、清盘、申请强制清盘</td></tr></table>
+<p><b>s168 CA 2006</b>：董事可由 <b>ordinary resolution</b> 在会议上被免职，但提议人须提前 <b>28 天 special notice</b> 通知公司。</p>
+<div class="tip">考试爱考的组合：<b>开除董事 = ordinary + 28 天 special notice</b>；<b>改章程 = special（75%）</b>。一个是「换人」，一个是「改规则」，别混。</div>`}
+]},
+{t:'⑮ Week 5｜董事：权力、七大义务、授权（重头戏）',pts:[
+ {t:'董事的权力从哪来：articles',tag:'框架',b:`<ul>
+<li>董事权力的<b>范围由章程界定</b>；章程给的是「非常宽的经营管理权」。</li>
+<li>HSBC 章程 art 109 原话：<i>"the business of the Company shall be managed by the Board, which may exercise all the powers of the Company"</i>。</li>
+<li>限制来自两处：<b>articles</b>（如某类事项须股东批准）与 <b>statutes</b>（如 s168、资本维持规则）。</li></ul>
+<p>董事实际在做的：批准年报、向股东<b>建议</b>分红、借款、召集并出席董事会（可线上）并投票、会议记录须保存（不保存有刑责）。</p>
+<div class="tip">「董事是公司的 mind」——公司没有肉体，所有行为只能由董事会做出，所以权力问题最后都落到「这个行为是谁做的、有没有授权」。</div>`},
+ {t:'分红谁说了算：董事建议、股东批准',tag:'考点',b:`<ul>
+<li><b>董事</b>：决定是否建议分红、建议多少（HSBC 章程 art 144：no dividend shall exceed the amount recommended by the Board）。</li>
+<li><b>股东</b>：在股东大会上通过 final dividend；但<b>只能减少、不能增加</b>。</li>
+<li>红利只能从<b>可分配利润</b>中支付（CA 2006）。</li></ul>
+<p>Ltd profit = accumulated realised profits − accumulated realised losses（会计口径）。</p>
+<div class="warn">「股东是主人，所以股东想分多少就分多少」是错的。<b>股东只能减不能加</b>——这条几乎每年都考。</div>`},
+ {t:'七大义务 s171–s177：一张表背完',tag:'公式',b:`<table><tr><th>条</th><th>义务</th><th>要点</th></tr>
+<tr><td>s171</td><td>act within powers</td><td>按章程行事，不得越权（不只是章程，也包括决议给的权限）</td></tr>
+<tr><td>s172</td><td>promote the success of the company</td><td>善意、为成员<b>整体</b>利益；兼顾员工、供应商、客户、社区、声誉、长期后果</td></tr>
+<tr><td>s173</td><td>exercise independent judgment</td><td>不得把权力拱手让人、不得被他人意志左右</td></tr>
+<tr><td>s174</td><td>reasonable care, skill and diligence</td><td>双重标准：客观（a reasonably diligent person 的通用知识经验）＋ 主观（此人实际具备的）</td></tr>
+<tr><td>s175</td><td>avoid conflicts of interest</td><td>尤其不得侵占公司的 property / information / <b>opportunity</b></td></tr>
+<tr><td>s176</td><td>no benefits from third parties</td><td>不得收第三方的利益（回扣、佣金）</td></tr>
+<tr><td>s177</td><td>declare interest in proposed transaction</td><td>与公司拟进行的交易有利益 → 必须向董事会披露性质与范围</td></tr></table>
+<div class="tip">这七条是 <b>fiduciary duty（信义义务）</b>，不是合同义务。违反的救济不是「赔违约金」，而是 <b>account of profits</b>（交出获利）、<b>constructive trust</b>、可撤销交易。</div>`},
+ {t:'s174 为什么是「双重标准」（写论述题用）',tag:'考点',b:`<p>s174(2) 把标准拆成两半：</p>
+<ul><li><b>客观基准</b>：a reasonably diligent person with the general knowledge, skill and experience that may reasonably be expected of a person carrying out <b>those functions</b>（岗位要求你该有的水平）</li>
+<li><b>主观加码</b>：加上该董事<b>实际具备</b>的 general knowledge, skill and experience（你比标准高，就按你的高标准要求你）</li></ul>
+<div class="tip">结果是一把<b>只升不降</b>的尺：新人不能拿「我不懂」当挡箭牌（客观基准兜住），专家也不能装作普通人（主观基准抬高）。</div>`},
+ {t:'Authority：公司怎么被一个「无权的人」绑住',tag:'框架',b:`<p>董事是公司的 <b>agent</b>。他的行为若在授权范围内，所签合同就约束公司。授权分两层：</p>
+<table><tr><th>类型</th><th>来源</th><th>要点</th></tr>
+<tr><td><b>Actual — Express</b></td><td>章程条款、股东会/董事会<b>决议</b></td><td>白纸黑字给的</td></tr>
+<tr><td><b>Actual — Implied</b></td><td>职位自带</td><td>董事会被授权管理公司，则 managing director 天然有 <b>day-to-day</b> 经营合同的默示授权</td></tr>
+<tr><td><b>Apparent（ostensible）</b></td><td>公司的 <b>holding out</b> ＋ 第三人<b>合理信赖</b></td><td>没有实际授权也能绑住公司</td></tr></table>
+<div class="warn">apparent authority 的两个要件缺一不可：<b>① 公司做出了「此人有授权」的表示</b>（明说、默许、放任都算）；<b>② 第三人信赖了这个表示</b>。只写「他是董事所以他有权」拿不到分。</div>`},
+ {t:'Freeman &amp; Lockyer v Buckhurst Park（1964）：必背',tag:'案例',b:`<p><b>Facts</b>：公司有四名董事，实务上 Mr K 一个人签所有合同，像 managing director 一样运作，但<b>从未被正式任命</b>，因此没有 actual authority。其他董事知情并<b>默许（acquiesced）</b>。公司后来拒付其中一份合同。</p>
+<p><b>Held</b>：公司受约束、须付款。因为公司<b>holding out</b> 该董事有相应授权，使相对方相信他是经授权的 agent，且相对方<b>合理信赖</b>了这一表示 → 该董事对公司有 <b>apparent authority</b>。</p>
+<p><b>Rule</b>：apparent authority 的三要素 = ① 对第三人的授权表示（representation）② 该表示由有权限的人作出（董事会默许即够）③ 第三人基于信赖行事。</p>
+<div class="tip">作业里 Herb Ltd 那题就是这案的翻版：Sage 从未被任命为 MD，但其他两名董事知道且放任他做全部决策 → 这就是 holding out。</div>`},
+ {t:'范文：Herb Ltd（Sage 无权，但公司仍被绑住）',tag:'例题',b:`<p><b>Legal issue</b>: Whether Herb Ltd is bound by the contract with Supermarkets Ltd, given that Sage had no actual authority to act as managing director?</p>
+<p><b>Step 1 — Explain the law</b><br>A director is an agent of the company. Authority may be <b>actual</b> (express or implied) or <b>apparent</b>. Apparent authority arises where the company <b>holds out</b> the agent as having authority and the third party <b>reasonably relies</b> on that representation (<b>Freeman &amp; Lockyer v Buckhurst Park</b>). A holding out may be made by acquiescence of the board.</p>
+<p><b>Step 2 — Apply</b><br>In this case, Sage was never appointed managing director, so he had <b>no actual authority</b>. However, Parsley and Rosemary knew that all decisions were left to him and thereby <b>acquiesced</b>; that acquiescence amounts to a representation by the company that Sage had authority to manage the business. Entering a one-year fixed-price supply contract is within the <b>usual authority</b> of a managing director (day-to-day management). Supermarkets Ltd relied on that representation and had no notice of any restriction.</p>
+<p><b>Step 3 — Conclusion</b><br>Therefore, Sage had apparent authority and Herb Ltd <b>is bound</b> by the contract. The company cannot have it set aside on the ground of Sage's lack of authority; its remedy is internal (against Sage for breach of s171 / s174), not against Supermarkets Ltd.</p>
+<div class="tip">最后一句加分：<b>内部限制不能对抗善意第三人</b>。写出来老师就知道你懂了。</div>`},
+ {t:'范文：Pike / Harri / Raj 三个董事，逐个拆',tag:'例题',b:`<p><b>Legal issue</b>: Whether Pike, Harri and Raj each breached their general duties under ss171–177 CA 2006?</p>
+<p><b>Step 1 — Explain the law</b><br>Directors owe the general duties in ss171–177: s175 to avoid conflicts of interest (including exploiting the company's property, information or <b>opportunity</b>); s176 not to accept benefits from third parties; s177 to declare the nature and extent of any interest in a <b>proposed</b> transaction. The interest of a person <b>connected</b> with a director (e.g. a spouse, s252) is treated as the director's own interest.</p>
+<p><b>Step 2 — Apply</b><br><b>(a) Pike</b> — He accepted a £3,000 commission from Bleach Ltd and did not declare it. That is a benefit from a third party → breach of <b>s176</b>; it also concerned a proposed transaction between the company and Bleach Ltd, and he failed to declare → breach of <b>s177</b>. As to Julie: Pike did not know she was Harri's wife, so he had no knowledge of any conflict and does <b>not</b> breach s175.</p>
+<p><b>(b) Harri</b> — Julie is his wife, a person connected with him. The proposed hair-dye supply contract therefore involves an interest of his own, and he failed to declare it → breach of <b>s177</b>, and independently of <b>s175</b>. Knowledge is enough; s177 does not require him to have promoted the contract.</p>
+<p><b>(c) Raj</b> — The formula was discovered during the company's product trials. It is the company's <b>property / information and a business opportunity</b> arising while he was a director. By resigning and exploiting it through his own company without informing the board, he breached <b>s175</b>. Resignation is no defence where the opportunity came to him in his capacity as director, and his concealment aggravates the breach.</p>
+<p><b>Step 3 — Conclusion</b><br>Therefore all three breached their duties, though on different grounds: Pike s176 (and s177), Harri s177 (and s175), Raj s175. Remedies are <b>account of profits</b> and, for Raj, a <b>constructive trust</b> over the profits of the new company; the company may also avoid the Bleach Ltd contract.</p>
+<div class="warn">最容易写错的一处：把 Julie 算到 Pike 头上。题目特意写 "unknown to Pike"，就是在考<b>知情要件</b>——无知情无冲突。</div>`},
+ {t:'Remedy 一句话清单（结论段直接抄）',tag:'考点',b:`<table><tr><th>违反</th><th>主要救济</th></tr>
+<tr><td>s175（抢机会、抢信息）</td><td><b>account of profits</b> ＋ <b>constructive trust</b>（利润归公司）</td></tr>
+<tr><td>s176（收回扣）</td><td>交出所得；公司可考虑撤销相关合同</td></tr>
+<tr><td>s177（不申报）</td><td>交易可被撤销；董事须说明并回避表决</td></tr>
+<tr><td>s171 / s172 / s174</td><td>损害赔偿（compensation）、交易可撤销、内部追责</td></tr></table>
+<div class="tip">写结论时把「谁违反了什么 → 承担什么后果 → 公司能否撤销交易」这三步写全，比只写「违反 s175」多拿一半分。</div>`}
+]},
+{t:'⑯ Week 5｜合伙：apparent authority 与无限责任',pts:[
+ {t:'Partnership 的定义与三个特征',tag:'考点',b:`<p><b>s1(1) Partnership Act 1890</b>：<i>"Partnership is the relation which subsists between persons carrying on a business in common with a view of profit."</i></p>
+<ul><li><b>No separate legal personality</b>：合伙没有独立人格，合伙人对经营债务<b>个人</b>负责</li>
+<li>每个合伙人 <b>self-employed</b>，分取利润</li>
+<li>基础是 <b>contractual relationship</b>（partnership agreement）＋ 互信；一个合伙人消失，其他人要为全部债务负责</li></ul>
+<div class="warn">和 Week 4 的 LLP / LP 对比记：<b>General partnership 无独立人格、全员无限</b>；<b>LLP 有独立人格、全员有限</b>；<b>LP 无独立人格、GP 兜底</b>。这三行是高频判断题。</div>`},
+ {t:'s5 PA 1890：合伙人互为 agent',tag:'公式',b:`<ul>
+<li>合伙没有独立于合伙人的法律存在，<b>每个合伙人都是其他合伙人的 agent</b>。</li>
+<li>若签约的合伙人<b>有授权</b>，全体合伙人就要对该第三方合同<b>个人负责</b>。</li>
+<li>责任性质：<b>jointly liable</b>（合同之债连带）。</li></ul>
+<p><b>Actual authority</b>（s5 第一层）：A 与第三人 T 签约，若取得 B、C 的<b>明示或默示同意</b> → B、C 受约束。</p>
+<p><b>Apparent authority</b>（s5 第二层）：A 没实际授权，但做的事属于 <b>"carrying on in the usual way business of the kind carried on by the firm"</b> → B、C 仍受约束。</p>
+<div class="tip">两个例外（必须背）：① T <b>不知道或不相信</b> A 是合伙人；② T <b>知道</b> A 没有 B、C 的授权。只有这两种情况，B、C 才能脱身。</div>`},
+ {t:'Mercantile Credit Co v Garrod（1962）：内部禁令管不住外部',tag:'案例',b:`<p><b>Facts</b>：P 与 G 合伙经营修车与出租车库，G 是 <b>sleeping partner</b>。合伙协议<b>禁止</b>买卖汽车。P 在 G 不知情下把一辆不属于自己的车卖给一家金融公司，明显违约。金融公司此前多次与 P 类似交易，始终以为自己在和该合伙做生意，<b>不知道</b>协议里的禁令。后要求 G 也承担责任。</p>
+<p><b>Held</b>：G 受合同约束（s5 PA 1890）。卖车属于「以该合伙经营的那类业务的通常方式行事」（act for carrying on in the usual way business of the kind carried on by the firm），落在合伙业务范围内；在车库生意中卖车属 P 的 apparent authority，且金融公司不知禁令。</p>
+<p><b>Rule</b>：合伙协议的内部限制<b>不约束不知情的第三人</b>；只要交易属通常经营范围，firm 全体受约束。</p>
+<div class="warn">G 的救济只有内部追偿（向 P 索赔），对外仍须先付。这一点和 Freeman &amp; Lockyer 完全同构——<b>company law 与 partnership law 在这里是同一套代理法</b>。</div>`},
+ {t:'范文：Gita &amp; Luis 与 Kiki Milktea',tag:'例题',b:`<p><b>Legal issue</b>: Whether Gita is personally liable to Cowsuper Ltd for the unpaid milk bill when the firm's assets are insufficient?</p>
+<p><b>Step 1 — Explain the law</b><br>Under <b>s5 Partnership Act 1890</b>, a partnership has no legal existence distinct from its partners, and every partner is the agent of the others. Where a partner makes a contract with a third party, all partners are personally liable if he had <b>actual authority</b> or <b>apparent authority</b>. Apparent authority arises where the act is done for <b>carrying on in the usual way the business of the kind carried on by the firm</b>, unless the third party did not know or believe him to be a partner, or knew that he had no authority (<b>Mercantile Credit Co v Garrod</b>).</p>
+<p><b>Step 2 — Apply</b><br>In this case, buying fresh milk is central to a catering business, so Luis was acting in the usual way of the firm's business. Gita's instruction not to order from Cowsuper Ltd was a purely <b>internal</b> restriction between the partners; Cowsuper Ltd knew nothing of it and is therefore not affected. Luis had at least <b>apparent authority</b>, and neither exception applies: Cowsuper Ltd knew Luis was a partner and did not know of any restriction.</p>
+<p><b>Step 3 — Conclusion</b><br>Therefore Gita <b>is</b> personally liable; the firm and both partners are bound, and if the firm's assets are insufficient she must pay from her own resources. She may then seek an <b>indemnity / contribution</b> from Luis internally, but that does not affect Cowsuper Ltd.</p>
+<div class="tip">结论最后补一句「Gita 只能内部追偿」——这就是 Mercantile Credit 里 G 的处境，老师看到会知道你读了案例。</div>`}
+]},
+{t:'⑰ Week 5｜作业与 seminar 答案速查',pts:[
+ {t:'作业第 1 题：David → B',tag:'例题',b:`<p><b>Facts</b>：David 持私有限公司 100 股，公司债务为资产的 <b>50 倍</b>，已无偿债前景，他只付了面值的一半。</p>
+<p><b>答案：B</b> —— David 必须补缴面值另一半（unpaid nominal price）；除此之外不再多付。</p>
+<table><tr><th>选项</th><th>为什么错</th></tr>
+<tr><td>A 公司是 limited 所以不必还债</td><td>错。<b>公司本身要还债</b>，limited 说的是<b>股东</b>的责任有限</td></tr>
+<tr><td>C 债务由全体股东按持股比例承担</td><td>错。那是合伙的逻辑，有限公司股东不对公司债务按比例负责</td></tr>
+<tr><td>D 有限责任意味着 David 一分不用出</td><td>错。他<b>认了股份但没缴足</b>，未缴面值必须补</td></tr></table>
+<div class="tip">这类题一条判据：<b>limited liability 保护的是「已缴足」的股东；未缴足的，欠多少补多少，多一分不补。</b></div>`},
+ {t:'作业第 2、3 题：两道 T/F',tag:'例题',b:`<table><tr><th>题</th><th>答案</th><th>理由</th></tr>
+<tr><td>The company's constitution also binds the company to third parties.</td><td><b>False</b></td><td>s17 章程是公司与成员之间的合同（及成员之间）；第三人不是合同当事人 → <b>Eley</b> 案：章程不能用来对抗/约束 outsiders</td></tr>
+<tr><td>The company's constitution only includes articles of a company.</td><td><b>False</b></td><td>s17 还包括<b>影响章程的决议和协议</b>；2006 年前的公司的 memorandum 相关条款也构成章程一部分</td></tr></table>
+<div class="tip">两道题都在考同一件事：<b>章程的当事人范围</b>（不包含第三人）和<b>章程的组成</b>（不止 articles）。</div>`},
+ {t:'作业第 6 题：选 Investment A 不选 B 算不算违反',tag:'例题',b:`<p>题目没给事实，所以答框架，别硬编情节。</p>
+<p><b>Step 1</b>：商业决策本身受 <b>s172</b> 保护（善意为公司整体长期利益），法院不做事后诸葛（business judgment）。<b>s174</b> 只要求达到该岗位合理勤勉的水平。</p>
+<p><b>Step 2</b>：只有当出现下列情形才构成违反——① 董事在 A 项目中有个人利益而未披露（<b>s175 / s177</b>）；② 完全未做任何尽调、明显欠缺注意（<b>s174</b>）；③ 该决定根本不可能出于公司利益（<b>s172</b> 恶意/不正当目的）；④ 越权（<b>s171</b>）。</p>
+<p><b>Step 3</b>：仅「选错了、亏了」<b>不</b>构成违反。结论：在没有利益冲突与重大过失的前提下，选 A 属经营判断，不违反 s171–177。</p>
+<div class="tip">老师出这种「空题」是在考你能不能说清<b>义务的边界</b>，不是让你猜事实。答「以现有事实无法认定违反，但若存在 X 则构成」最稳。</div>`},
+ {t:'Seminar 全套答案（Arthur 三小问 + 分红）',tag:'例题',b:`<table><tr><th>问</th><th>答案</th></tr>
+<tr><td>Arthur 对公司的责任</td><td>补缴面值未缴部分：70p × 100 = <b>£70</b>（premium £4/股是合同义务，清盘时不追）</td></tr>
+<tr><td>全付清后入账</td><td>share capital account <b>£100</b>；share premium account <b>£400</b></td></tr>
+<tr><td>破产时须出多少</td><td><b>£70</b></td></tr>
+<tr><td>nominal vs premium 的区别</td><td>nominal 是<b>股本</b>，决定股东责任上限、进 share capital；premium 是<b>溢价</b>，进 share premium account，清算时不可向股东追缴</td></tr>
+<tr><td>股东能决定分多少红吗</td><td>不能。<b>董事建议，股东只能减少不能增加</b>；且只能从可分配利润中支付</td></tr></table>`},
+ {t:'Week 5 考前十分钟自测',tag:'易错',b:`<ol style="padding-left:18px">
+<li>£1 nominal + £4 premium，只付 30p，破产时他出多少？→ <b>70p × 股数，premium 不追</b></li>
+<li>章程约束谁？→ <b>公司 + 成员（含成员之间）</b>，不约束第三人</li>
+<li>开除董事要什么决议？→ <b>ordinary + 28 天 special notice</b></li>
+<li>改章程要什么决议？→ <b>special（75%）</b></li>
+<li>七大义务编号 s171–s177 能默出来吗？→ 越权 / 促成功 / 独立判断 / 勤勉 / 避冲突 / 不收第三方好处 / 申报利益</li>
+<li>Sage 从未被任命为 MD，公司还要不要付钱？→ <b>要</b>，Freeman &amp; Lockyer 的 holding out</li>
+<li>合伙人违反内部禁令签的合同，其他合伙人要不要担？→ <b>要</b>，Mercantile Credit，除非第三人知情</li></ol>
+<div class="tip">七问答不上任何一条，回去翻 ⑭⑮⑯ 对应那张表——这七个点覆盖了 Week 5 全部考点。</div>`}
 ]}
+
 ]}
 ,
 {id:'far',name:'Financial Accounting and Reporting',desc:'CH50035 · Week 1–4 已对齐（含 IAS 16 重估）· 论文 30% / 展示 20% / 期末 50%',chapters:[
