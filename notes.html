@@ -1255,7 +1255,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 
 ]}
 ,
-{id:'far',name:'Financial Accounting and Reporting',desc:'CH50035 · Week 1–4 已对齐（含 IAS 16 重估）· 论文 30% / 展示 20% / 期末 50%',chapters:[
+{id:'far',name:'Financial Accounting and Reporting',desc:'CH50035 · Week 1–6 已对齐（IAS 16 / IAS 36 减值 / IFRS 5 持有待售）· 论文 30% / 展示 20% / 期末 50%',chapters:[
 {t:'⓪ 先补 ITA：这门课的地基',pts:[
  {t:'五要素与恒等式（整门课的地基）',tag:'框架',b:`<p>财务报表把企业的经济现实切成五个要素，每个都有英文定义（2018 框架）：</p>
 <table><tr><th>要素</th><th>英文</th><th>一句话定义</th></tr>
@@ -1678,7 +1678,155 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <b>A5</b> 计入：安装费、运输费、拆除复原成本估计数。不计入：员工培训费。试运行产出样品收入是<b>减项</b>（冲减成本，不进利润）。
 <div class="tip">Q2 和 Q5 是最容易在考场上错的两道，一个考顺序，一个考\"减项\"。</div>`}
 ]},
-{t:'⑨ 课程信息与下一步',pts:[
+{t:'⑨ Week 6｜IAS 36 减值 &amp; IFRS 5 持有待售',pts:[
+ {t:'为什么有了折旧还要减值（IAS 36 的存在理由）',tag:'框架',b:`<p>折旧/摊销只是把成本<b>按规则分摊</b>到各期，它回答不了「这个资产现在对企业还值多少」。</p>
+<p>账面价值（carrying amount）的算法：</p>
+<table><tr><th>准则</th><th>Carrying value（NBV）＝</th></tr>
+<tr><td>IAS 16 PPE</td><td>Cost / Revalued amount − Acc. depreciation − <b>Acc. impairment loss</b></td></tr>
+<tr><td>IAS 38 Intangible</td><td>Cost / Revalued amount − Acc. amortisation − <b>Acc. impairment loss</b></td></tr></table>
+<p>如果扣完折旧以后，账面金额<b>仍然高于</b>资产对企业的真实价值 → 这就是 impairment，按 IAS 36 减记。</p>
+<div class="tip">一句话记：折旧是「按时间分摊」，减值是「按价值重估」。IAS 36 把报表拉回「不得高于可收回金额」这条底线（IAS 36 的目标句：assets are not carried at more than their recoverable amount）。</div>`},
+ {t:'三个核心定义与公式（全文的地基）',tag:'公式',b:`<table><tr><th>术语</th><th>定义（IAS 36.6）</th></tr>
+<tr><td><b>Impairment loss</b></td><td>资产的账面金额（carrying amount）超过其可收回金额（recoverable amount）的部分</td></tr>
+<tr><td><b>Recoverable amount</b></td><td>= <b>higher of</b> ① fair value less costs of disposal　② value in use</td></tr>
+<tr><td><b>Value in use</b></td><td>资产（或 CGU）在持续使用中预期产生的未来现金流的<b>现值</b></td></tr>
+<tr><td><b>Fair value less costs of disposal</b></td><td>公允价值 − 处置费用（卖掉能净拿回多少，exit price）</td></tr></table>
+<p><b>两个公式</b>：</p>
+<ul><li>Recoverable amount = <b>max</b>（FVLCD , VIU）</li>
+<li>Impairment loss = CA − RA（只有当 CA &gt; RA 时才有减值；CA ≤ RA 就一分不减）</li></ul>
+<div class="warn">两者取<b>高</b>不是取低：因为企业可以选择「卖掉」或「继续用」，理性的做法是选更划算的那个，所以资产至少值这个数。反过来，IFRS 5 的 HFS 是取<b>低</b>（CA 与 FVLCS 取低）——两个「取高/取低」是这门课最爱设的坑。</div>`},
+ {t:'什么时候要想到减值（迹象清单）',tag:'考点',b:`<p><b>(a) 外部信息（external）</b></p>
+<ul><li>该资产的市场价值下跌（decline in market value）</li>
+<li>技术、市场、经济或法律环境发生重大不利变化（recession / 经济不确定期）</li>
+<li>市场利率上升（increases in market interest rates → 折现率上升 → VIU 下降）</li>
+<li>企业市值下跌，导致<b>净资产高于市值</b>（net assets &gt; market capitalisation）</li>
+<li>竞争对手的行动（competitor actions）</li></ul>
+<p><b>(b) 内部信息（internal）</b></p>
+<ul><li>资产陈旧过时或实体损坏（obsolescence / physical damage）</li>
+<li>经营发生重大内部变化，不利于剩余使用寿命或效用</li>
+<li>业务重组（reorganisation）</li>
+<li>资产用途改变（change of use）</li>
+<li>关键员工大量流失（major loss of key employees）</li>
+<li>资产表现差 / 所在业务经营亏损</li></ul>
+<p><b>无迹象也必须每年测（annual test）的两类</b>：</p>
+<table><tr><th>对象</th><th>原因</th></tr>
+<tr><td>使用寿命不确定的无形资产（indefinite useful life intangible）</td><td>不摊销，只能靠年度减值测试控制账面金额</td></tr>
+<tr><td>企业合并取得的商誉（goodwill acquired in a business combination）</td><td>不摊销（IFRS 3），同样只能靠年度测试</td></tr></table>
+<div class="tip">考试写法：先答「有无迹象 → 有则估 RA；无迹象但属于上述两类 → 仍须每年测」。这两类答不出来，减值题的讨论部分会直接丢分。</div>`},
+ {t:'Value in use 怎么算（预算是现成的，折现率是考点）',tag:'公式',b:`<p>VIU = 未来现金流（税前、税后都行，但折现率必须与现金流口径一致）的<b>现值</b>。课件只给定义，但计算要点常考：</p>
+<table><tr><th>要素</th><th>规则</th></tr>
+<tr><td>现金流预测基础</td><td>管理层最近期财务预算（最多 5 年，除非更长期间可证明合理），之后用稳定或递减增长率外推</td></tr>
+<tr><td>折现率（discount rate）</td><td><b>税前（pre-tax）</b>，反映当前市场对「货币时间价值 + 资产特有风险」的评估；不是企业自己的加权资本成本随便用</td></tr>
+<tr><td>要包含的现金流</td><td>维持资产现有绩效的支出、处置时的净残值、日常运营流入流出</td></tr>
+<tr><td><b>不</b>包含的现金流</td><td>未来重组的现金流入/流出、未来的改良或提升绩效的支出（这些还没承诺）</td></tr>
+<tr><td>不考虑的</td><td>筹资活动的现金流、所得税（税后已由折现率处理）</td></tr></table>
+<div class="warn">最常见错误：用<b>税后</b>现金流配<b>税前</b>折现率算 VIU，结果虚高。看到"pre-tax discount rate"就先检查现金流口径是否一致。</div>`},
+ {t:'算减值五步 + Level 5 Co 全解',tag:'例题',b:`<p><b>五步法</b>：① 判断有无减值迹象；② 算 CA；③ 算 FVLCD 与 VIU，取高得 RA；④ 比较 CA 与 RA；⑤ 差额确认减值损失（记 P&amp;L），把资产减到 RA。</p>
+<p><b>Level 5 Co（课件原题）</b>：某平台 CA £3m，FVLCD £2.8m，VIU £2.7m。</p>
+<table><tr><th>项目</th><th>金额</th></tr>
+<tr><td>Carrying amount</td><td>£3.0m</td></tr>
+<tr><td>Fair value less costs of disposal</td><td>£2.8m</td></tr>
+<tr><td>Value in use</td><td>£2.7m</td></tr>
+<tr><td>Recoverable amount（取高）</td><td><b>£2.8m</b></td></tr>
+<tr><td><b>Impairment loss</b></td><td><b>£3.0m − £2.8m = £0.2m</b></td></tr></table>
+<p>减记至 RA £2.8m。分录：<b>Dr Impairment loss（P&amp;L）0.2m；Cr Accumulated impairment loss 0.2m</b>。</p>
+<div class="tip">写答案一定要把「为什么取 2.8 而不是 2.7」讲出来（higher of the two），这是这一页的得分点。</div>`},
+ {t:'CGU 是什么，什么时候必须用 CGU',tag:'框架',b:`<p>先试单个资产；<b>只有当无法单独估计</b>某项资产的 RA 时，才改用它所属的现金产出单元（CGU）来算（IAS 36.66）。</p>
+<p><b>CGU（IAS 36.6）</b>：可辨认的<b>最小一组资产</b>，其产生的现金流入在相当程度上<b>独立于</b>其他资产或其他资产组的现金流入。</p>
+<p>典型场景：</p>
+<ul><li><b>商誉（purchased goodwill）</b>——不能单独卖、不能单独产生现金流，所以只能分摊到受益的 CGU 一起测</li>
+<li>工厂里的一条生产线、一家门店、一个连锁品牌（各自有独立的销售现金流）</li>
+<li>总部资产（head office assets）——先分摊到各 CGU 再测</li></ul>
+<p><b>CGU 的识别顺序</b>：管理层监控方式（内部报告层级）→ 是否大致独立于其他单元 → 取<b>最小</b>的那一组（不要为了掩盖亏损而故意并大）。</p>
+<div class="tip">商誉的会计身份要记清：它是 IFRS 3 业务合并确认的<b>资产</b>，本身不属于 IAS 38 意义上的无形资产（IAS 38.11 明确排除内部产生的商誉）。</div>`},
+ {t:'CGU 减值分摊顺序 + £80,000 全解',tag:'例题',b:`<p><b>分摊顺序（IAS 36.104）</b>：</p>
+<ol style="padding-left:18px"><li>先冲减分摊到该 CGU 的<b>商誉</b>（goodwill）；</li>
+<li>剩下的按各资产<b>账面金额比例</b>（pro rata on carrying amount）分摊给其他资产。</li></ol>
+<p><b>原题</b>：CGU 含 Goodwill 50 / Patents 200 / PP&amp;E 400（合计 650，单位 £'000），CGU 可收回金额 570 → 减值总额 <b>80</b>。</p>
+<table><tr><th>资产</th><th>分摊前 CA</th><th>减值分摊</th><th>分摊后 CA</th></tr>
+<tr><td>Goodwill</td><td>50</td><td><b>−50</b>（全冲光）</td><td>0</td></tr>
+<tr><td>Patents</td><td>200</td><td>30 × 200/600 = <b>−10</b></td><td>190</td></tr>
+<tr><td>PP&amp;E</td><td>400</td><td>30 × 400/600 = <b>−20</b></td><td>380</td></tr>
+<tr><td>合计</td><td>650</td><td>−80</td><td><b>570</b></td></tr></table>
+<p>分录：<b>Dr Impairment loss 80；Cr Goodwill 50；Cr Patents 10；Cr PPE 20</b>（单位 £'000）。</p>
+<div class="warn">两个易错：① 比例的分母是<b>剩余资产的账面金额（600）</b>，不是原总额 650；② 商誉冲完就没了，<b>不能为负数</b>，剩下的 30 必须全部分给其他资产。</div>`},
+ {t:'分摊的下限（IAS 36.105）—— 分着分着资产不能低于这个数',tag:'易错',b:`<p>分摊时，任何资产的账面金额不得被压到低于下面三者中的<b>最高者</b>：</p>
+<table><tr><th>下限</th><th>英文</th></tr>
+<tr><td>① 公允价值 − 处置费用（若可计量）</td><td>fair value less costs of disposal</td></tr>
+<tr><td>② 使用价值（若可确定）</td><td>value in use</td></tr>
+<tr><td>③ 零</td><td>zero</td></tr></table>
+<p>如果某资产已到下限、还有未分摊完的损失 → 把剩余部分<b>再按比例分给其他资产</b>（这一步课件只给规则，seminar 作业会练）。</p>
+<div class="tip">记住逻辑：减值是为了把资产拉到「它自己值多少」，任何一项资产被减到低于自身可收回金额都不合理，所以要再分配。</div>`},
+ {t:'减值转回（只有估计变了才能转）',tag:'考点',b:`<p><b>规则（IAS 36.114）</b>：以前期间确认的减值损失，<b>只有</b>在用来确定可收回金额的估计发生变化时才能转回（change in the estimates used to determine recoverable amount）。转回时把 CA 增加到 RA，增加额就是 reversal of an impairment loss，记入 P&amp;L。</p>
+<table><tr><th>要点</th><th>内容</th></tr>
+<tr><td>能转回的资产</td><td>商誉<b>以外</b>的资产（goodwill 的减值<b>永不转回</b>）</td></tr>
+<tr><td>转回上限</td><td>不得超过「若当初从未确认减值，按正常折旧/摊销后本应有的账面金额」（即不能靠转回把资产抬到原成本之上）</td></tr>
+<tr><td>外部迹象消失 ≠ 转回</td><td>必须是<b>估计</b>变了；市场价只是反弹、或原先的假设重新乐观，都不能乱转</td></tr>
+<tr><td>折旧</td><td>转回后按修正后的 CA 与剩余寿命重新算折旧</td></tr></table>
+<div class="warn">减值损失和转回都进 P&amp;L（除非资产在重估模型下，见下一块），不影响 OCI。看到"reverse to original cost"就是错的。</div>`},
+ {t:'Impairment loss 与 revaluation loss 的区别',tag:'易错',b:`<table><tr><th>对比项</th><th>Revaluation loss（IAS 16/38 重估模型）</th><th>Impairment loss（IAS 36）</th></tr>
+<tr><td>触发</td><td>重估时点，按公允价值整体调整</td><td>出现减值迹象（外部/内部），或属于必须年度测试的两类</td></tr>
+<tr><td>频率</td><td>视公允价值波动而定，可能每年、也可能 3–5 年</td><td>有迹象才测（商誉与无限寿命无形资产每年测）</td></tr>
+<tr><td>计入哪里</td><td>先冲 OCI 里的 revaluation surplus；不足部分进 P&amp;L</td><td>进 P&amp;L</td></tr>
+<tr><td>能否转回</td><td>是（重估增值同样先进 OCI，注意「不得重复计 OCI」规则）</td><td>仅当估计变化时（商誉不行）</td></tr></table>
+<p>在<b>重估模型</b>下两者会碰头：重估资产发生减值时，先把减值冲减该资产相关的 revaluation surplus（OCI），超出部分才进 P&amp;L —— 这就是 Week 4 第 ⑧ 章那道「跌 30,000 先冲 25,000 surplus、剩 5,000 进 P&amp;L」的逻辑。</p>
+<div class="tip">答题模板：先判断「是否重估模型下的资产」→ 再决定减值损失先冲 OCI 还是直接进 P&amp;L。跳过这一步是最常见的失分原因。</div>`},
+ {t:'披露（disclosure）要点',tag:'框架',b:`<p>IAS 36 要求按资产类别披露：</p>
+<ul><li>当期在 P&amp;L 中确认的减值损失金额、以及在哪一行；在 OCI 中确认的转回金额</li></ul>
+<ul><li>可收回金额的确定方式：是 FVLCD 还是 VIU，以及各自的关键假设（折现率、增长率）</li>
+<li>商誉与无限寿命无形资产的账面金额、分摊到哪些 CGU</li></ul>
+<div class="tip">论述题里写一句「减值信息的目的是让使用者评估管理层对未来现金流的估计质量」就够，不必逐条背。</div>`},
+ {t:'IFRS 5 为什么重要（先讲清逻辑）',tag:'框架',b:`<p>使用者会用<b>历史利润趋势</b>预测未来业绩，前提是能分出哪些盈利是<b>可持续的</b>（sustainable earnings）。</p>
+<p>那么两块信息最要紧：</p>
+<ul><li>公司是否已经<b>终止</b>了一部分业务（discontinued operation）；</li>
+<li>当期利润里有多大比重来自这部分<b>未来不会再有</b>的收益。</li></ul>
+<p>问题在于：终止经营的资产往往在期末还没卖掉 → 这时先分类为「持有待售」（held for sale, HFS），并改用另一套计量规则。IFRS 5（2004，IASB/FASB 趋同项目产物）就是管这两件事的：<b>什么算 HFS、怎么计量</b>，以及<b>什么算中止经营、怎么列报</b>。</p>
+<div class="tip">一句话概括 IFRS 5 的灵魂：资产从「用于使用」变成「用于出售」，价值回收方式变了，会计也必须跟着变（从 current asset 里单列出来）。</div>`},
+ {t:'分类为 HFS 的硬条件（两关 + 四条 highly probable）',tag:'考点',b:`<p><b>总原则（IFRS 5.6）</b>：非流动资产（或处置组 disposal group）的账面金额将主要通过<b>出售交易</b>而非持续使用收回 → 分类为 HFS。</p>
+<p><b>两个前提（IFRS 5.7）</b>：</p>
+<table><tr><th>条件</th><th>含义</th></tr>
+<tr><td>Available for immediate sale in its present condition</td><td>以<b>现状</b>即可立刻出售，只受该资产常规、惯常的出售条款约束（要改造、要搬迁、要清空才能卖 → 不满足）</td></tr>
+<tr><td>Sale must be <b>highly probable</b></td><td>出售须高度可能（见下表四条）</td></tr></table>
+<p><b>"Highly probable" 四条判据（IFRS 5.8）</b>：</p>
+<ol style="padding-left:18px"><li>管理层已<b>承诺</b>出售计划，并已启动<b>积极寻找买家</b>的程序</li>
+<li>资产正以与当前公允价值<b>合理相关</b>的价格积极营销</li>
+<li>出售预计在分类日起<b>一年内</b>完成</li>
+<li>计划发生重大变动或撤回的可能性很低</li></ol>
+<div class="warn">课件那道"办公楼"案例为什么不成立：员工要等到找到新址才搬走（不是 immediate sale 的现状）＋ 只是内部交代某人"去找个买家"（没有积极程序、没有实质性行动，不 highly probable）＋ 售价与公允价值不合理。三个理由任写其一都能得分，写全最好。<br>另：超过一年才完成仍可算 HFS，但延误必须是<b>企业无法控制</b>的情形（IFRS 5 附录 B 有具体例外）。</div>`},
+ {t:'HFS 的计量 + Plant 全解（含后续增值）',tag:'例题',b:`<p><b>计量规则</b>：</p>
+<table><tr><th>时点</th><th>处理</th></tr>
+<tr><td>分类前一刻（IFRS 5.18）</td><td>先按<b>适用的 IFRS</b> 计量（该提的折旧、摊销、减值全部提完）</td></tr>
+<tr><td>初始分类（IFRS 5.1 &amp; 15）</td><td>按 <b>lower of（carrying amount, fair value less costs to sell）</b>计量；<b>停止计提折旧/摊销</b></td></tr>
+<tr><td>减记（IFRS 5.20）</td><td>初始或后续减记到 FVLCS 的差额 → 确认为减值损失（P&amp;L）</td></tr>
+<tr><td>后续回升（IFRS 5.21）</td><td>可确认<b>利得</b>，但<b>不得超过</b>此前累计确认的减值损失（含 IAS 36 下确认的）</td></tr></table>
+<p><b>原题</b>：Plant 成本 £120,000，寿命 10 年，直线法无残值，2016-01-01 购入，2019-07-01 分类为 HFS。</p>
+<p>① 先补 2019 年前 6 个月折旧：6/12 × 120,000/10 = <b>£6,000</b>；累计折旧 = 36,000 + 6,000 = 42,000 → <b>NBV = £78,000</b>。</p>
+<p>② FVLCS = 50,000 − 4,000 = <b>£46,000</b> &lt; 78,000 → 减记，减值损失 = 78,000 − 46,000 = <b>£32,000</b>：</p>
+<p><b>Dr Asset held for sale 46,000；Dr Impairment loss 32,000；Cr Plant 78,000</b></p>
+<p>③ 2019-12-31：FVLCS = 55,000 − 5,000 = <b>£50,000</b> → 回升 4,000 &lt; 累计减值 32,000，可确认：</p>
+<p><b>Dr Asset held for sale 4,000；Cr Impairment reversal（P&amp;L）4,000</b></p>
+<div class="warn">三个坑：① 忘了先把分类前的折旧补上（直接拿 84,000 或 78,000 之外的旧数）；② 半年折旧用全年数；③ 后续回升就算超过 32,000 也只能确认到 32,000 为止。</div>`},
+ {t:'Discontinued operation（中止经营）',tag:'考点',b:`<p><b>定义（IFRS 5）</b>：企业的一个组成部分，且<b>已被处置</b>或<b>已分类为 HFS</b>，同时满足下列任一：</p>
+<table><tr><th>情形</th><th>英文</th></tr>
+<tr><td>(a) 代表一项<b>独立的重大</b>业务线或经营地区</td><td>separate major line of business or geographical area of operations</td></tr>
+<tr><td>(b) 是处置某重大业务线/地区的<b>单一协调计划</b>的一部分</td><td>part of a single co-ordinated plan</td></tr>
+<tr><td>(c) 是<b>专为转售而取得</b>的子公司</td><td>subsidiary acquired exclusively with a view to resale</td></tr></table>
+<p><b>列报</b>：中止经营的<b>税后</b>损益在利润表中<b>单独一行</b>列示（single amount），并单独披露其收入、费用、税前利润与所得税；比较期也要重述。这样才能让使用者把「会持续的利润」与「不会再有的利润」分开。</p>
+<div class="tip">HFS ≠ discontinued operation：HFS 说的是<b>资产的计量与分类</b>，discontinued operation 说的是<b>利润表的列报</b>。一个已分类 HFS 的小部门若不构成重大业务线，就只是 HFS，不是 discontinued operation。</div>`},
+ {t:'自测五问（明天 seminar 前过一遍）',tag:'考点',b:`<p><b>Q1</b> CA £500，FVLCD £460，VIU £480，减值多少？RA 是多少？<br>
+<b>Q2</b> CGU：Goodwill 100 / PPE 900，减值 300。各分多少？PPE 分完还剩减值怎么办？<br>
+<b>Q3</b> 商誉减值以后能转回吗？其他资产的转回上限是什么？<br>
+<b>Q4</b> 一栋楼要等员工搬走才能卖，只让行政"去找买家"，能分类为 HFS 吗？<br>
+<b>Q5</b> 机器 CA £90,000，FV £80,000，出售费用 £4,000，分类 HFS 后每月还提折旧吗？减值多少？</p>
+<hr>
+<b>A1</b> RA = max(460, 480) = <b>480</b>；减值 = 500 − 480 = <b>20</b>。
+<b>A2</b> 商誉先冲 <b>100 全没</b>；剩 200 全给 PPE（唯一其他资产）→ PPE 账面 700。若 PPE 已到 IAS 36.105 的下限，剩余再往下分/按规则处理。
+<b>A3</b> 商誉减值<b>永不转回</b>；其他资产转回上限是「假设从未减值、按正常折旧摊销后的 CA」。
+<b>A4</b> <b>不能</b>。不满足 available for immediate sale（现状不能立即卖），也没有积极的出售程序 → 不 highly probable。
+<b>A5</b> <b>不提折旧</b>（IFRS 5.15 停止折旧）；FVLCS = 80,000 − 4,000 = 76,000 → 减值 <b>14,000</b>，按 lower of（90,000, 76,000）计量。
+<div class="tip">A2 和 A5 是这一章最容易在考场上漏的两步：一个是「商誉冲完再按比例且分母用剩余数」，一个是「分类 HFS 后立刻停折旧」。</div>`}
+]},
+{t:'⑩ 课程信息与下一步',pts:[
  {t:'考核与截止日（务必记住）',tag:'框架',b:`<table><tr><th>作业</th><th>权重</th><th>截止</th></tr>
 <tr><td>Individual essay（2,000 词）</td><td>30%</td><td><b>2026 年 11 月 16 日</b></td></tr>
 <tr><td>Group presentation（15 分钟）</td><td>20%</td><td><b>2026 年 12 月 21 日</b></td></tr>
