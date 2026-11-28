@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GCBL 思维导图 · Week 1–5</title>
+<style>
+:root{
+  --bg:#F7F2EC; --ink:#1C1A17; --muted:#7A6F63; --line:#D8CBB9; --card:#FFFDF9;
+  --w0:#7B1E2B; --w1:#2E4057; --w2:#2F6B60; --w3:#8A5A2B; --w4:#4A6B3A; --w5:#96402E; --w9:#5C4B6B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  overflow:hidden;
+}
+#top{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(247,242,236,.92);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(8px);
+}
+#top h1{font-size:15px;margin:0;letter-spacing:.04em;font-weight:700}
+#top h1 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
+.btn{
+  font-family:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.15s;
+}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+#q{
+  font-family:inherit;font-size:12px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;width:150px;
+}
+#q:focus{border-color:var(--ink)}
+#stage{position:absolute;inset:56px 0 0 0;overflow:auto;padding:26px 40px 90px}
+#canvas{position:relative;display:inline-block;min-width:100%}
+#links{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}
+#links path{fill:none;stroke:var(--line);stroke-width:1.6}
+
+.branch{display:flex;align-items:center;position:relative}
+.children{display:flex;flex-direction:column;justify-content:center;gap:9px;padding-left:46px;position:relative}
+.root > .children{gap:12px}
+
+.node{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 14px;cursor:default;transition:box-shadow .18s,transform .18s,opacity .18s;
+  max-width:280px;line-height:1.45;flex:0 0 auto;
+}
+.node:hover{box-shadow:0 4px 16px rgba(28,26,23,.09);z-index:3}
+.node.root{
+  font-size:18px;font-weight:700;letter-spacing:.03em;padding:16px 22px;border-radius:16px;
+  background:var(--ink);color:#F7F2EC;border-color:var(--ink);max-width:220px;line-height:1.5;
+}
+.node.root small{display:block;font-size:11px;font-weight:400;opacity:.62;letter-spacing:.08em;margin-top:6px}
+.node.wk{
+  font-size:13.5px;font-weight:600;border-left:4px solid var(--c,var(--muted));
+  padding:8px 13px 8px 11px;max-width:250px;
+}
+.node.wk .no{color:var(--c,var(--muted));margin-right:5px;font-weight:700}
+.node.leaf{
+  font-size:12.5px;font-weight:400;color:#3A342E;border-radius:9px;padding:6px 11px;
+  max-width:270px;cursor:pointer;border-color:#E4D9CA;
+}
+.node.leaf::before{
+  content:'';position:absolute;left:-5px;top:50%;width:5px;height:5px;margin-top:-2.5px;
+  border-radius:50%;background:var(--c,var(--muted));opacity:.55;
+}
+.node.leaf .tg{
+  font-size:9.5px;letter-spacing:.06em;padding:1px 5px;border-radius:4px;margin-left:6px;
+  background:rgba(123,30,43,.08);color:#7B1E2B;vertical-align:1px;font-family:system-ui,sans-serif;
+}
+.node.leaf .sum{
+  display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.6;max-width:250px;
+}
+.node.leaf.open .sum{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+.node .fold{
+  position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;
+  border-radius:50%;background:var(--card);border:1px solid var(--line);cursor:pointer;
+  font-size:11px;line-height:16px;text-align:center;color:var(--muted);font-family:system-ui,sans-serif;
+  user-select:none;z-index:4;
+}
+.node .fold:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.branch.folded > .children{display:none}
+
+.node.hit{box-shadow:0 0 0 2px #E8B84B,0 4px 14px rgba(232,184,75,.35)}
+.node.dim{opacity:.22}
+
+#legend{
+  position:fixed;left:16px;bottom:14px;z-index:15;display:flex;gap:12px;flex-wrap:wrap;
+  font-size:10.5px;color:var(--muted);font-family:system-ui,sans-serif;
+  background:rgba(247,242,236,.9);padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+}
+#legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+#tip{position:fixed;right:16px;bottom:14px;z-index:15;font-size:10.5px;color:var(--muted);
+  font-family:system-ui,sans-serif;background:rgba(247,242,236,.9);padding:6px 12px;
+  border-radius:999px;border:1px solid var(--line)}
+
+@media (max-width:760px){
+  #top{padding:8px 10px;gap:7px}
+  #top h1{font-size:12.5px;width:100%}
+  #top h1 span{display:none}
+  #q{width:110px;font-size:11px;padding:4px 10px}
+  .btn{font-size:11px;padding:4px 9px}
+  #stage{inset:auto;top:0;padding:96px 14px 90px}
+  #links{display:none}
+  .branch{flex-direction:column;align-items:flex-start;gap:2px}
+  .children{padding-left:14px;gap:6px;margin-top:6px;border-left:1.5px dashed var(--line)}
+  .root > .children{border-left-color:var(--line)}
+  .node{max-width:100%}
+  .node.root{font-size:15px;padding:11px 16px;max-width:none}
+  .node.wk{font-size:13px;max-width:none;width:100%}
+  .node.leaf{font-size:12.5px;max-width:none;width:100%}
+  .node .fold{right:6px;top:6px;margin:0;width:16px;height:16px;line-height:14px;font-size:10px}
+  .node.leaf .sum,.node.leaf .sum{max-width:none}
+  #legend,#tip{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="top">
+  <h1>GCBL 思维导图<span>106 个知识点 · Week 1–5</span></h1>
+  <input id="q" placeholder="搜条文 / 案例 / 关键词">
+  <button class="btn" id="expandAll">全部展开</button>
+  <button class="btn" id="foldWeeks">只留本周</button>
+  <button class="btn" id="reset">回到初始</button>
+</div>
+
+<div id="stage">
+  <div id="canvas">
+    <svg id="links"></svg>
+    <div class="branch root" id="b_root">
+      <div class="node root" id="n_root">GCBL<br>全球公司商法<small>三步法 · 条文号 · 案例名</small></div>
+      <div class="children" id="c_root"></div>
+    </div>
+  </div>
+</div>
+
+<div id="legend">
+  <span><i style="background:var(--w0)"></i>答题公式</span>
+  <span><i style="background:var(--w1)"></i>W1</span>
+  <span><i style="background:var(--w2)"></i>W2</span>
+  <span><i style="background:var(--w3)"></i>W3</span>
+  <span><i style="background:var(--w4)"></i>W4</span>
+  <span><i style="background:var(--w5)"></i>W5</span>
+</div>
+<div id="tip">点 Week 折叠 · 点叶子看要点</div>
+
+<script>
+const DATA = [{"t":"⓪ 先看这个：这门课的答题公式","pts":[{"t":"三步法（老师要的格式，照抄）","tag":"公式","sum":"Legal issue: Whether ……?Step 1 — Explain the lawAccording to ______（条文 / 判例）……（把规则用自己的话讲清楚）Step 2 — ApplyIn th"},{"t":"三步法示范（用 Natural Gas 第 1 问）","tag":"案例","sum":"Issue: Whether the buyer breached the contract by not obtaining the letter of credit?Step 1: According to Arti"},{"t":"为什么整节课都在讲 Article 号","tag":"框架","sum":"CISG 是条约，条文号就是你的法条依据，写 Art 14 比写\"the Convention says\"值钱考试结构基本是：给事实 → 问是否构成 offer / 能否撤销 / 谁承担风险 → 你 cite 条文所以要"}],"w":"w0"},{"t":"① Week 1｜国际法基础：主体、渊源、三大流派","pts":[{"t":"国际法 vs 国内法、公法 vs 私法","tag":"考点","sum":"没有世界政府：没有全球立法机关、没有统一执法机关 → 国际法是\"平权、横向\"的体系Public international law：国家与国家之间（条约、习惯、战争法）Private international law："},{"t":"谁能当国际法主体","tag":"考点","sum":"States：三要素——territory（领土）、population（人口）、effective government（有效政府）IGOs（政府间组织）：如联合国、WTO，有缔约、诉讼能力NGOs：有影响力但一般不是"},{"t":"三大流派：谁在决定国际法","tag":"考点","sum":"流派核心主张Cosmopolitans 世界主义存在普世人权，国家同意与否不重要（自然法）Positivists 实证主义国际法＝国家间的一系列\"合同\"，同意（consent）才产生约束Hobbesians 霍布斯主义国"},{"t":"国际法渊源：Article 38(1) of the ICJ Statute","tag":"公式","sum":"(a) 条约 / 公约——明示承认的规则(b) 习惯——\"general practice accepted as law\"(c) 一般法律原则（文明国家承认的）(d) 司法判决与公法学家学说——辅助手段（受 Art 5"},{"t":"Custom 的两要件（必考）","tag":"公式","sum":"Usus（行为要件）：consistent and recurring action。不需要时间久远、不需要所有国家都遵守，但需\"相当数量主要国家\"长期一致地实践Opinio juris sive necessitati"},{"t":"条约与公约的区别；Jus Cogens","tag":"考点","sum":"Treaty：国家间书面、受国际法支配的协议（VCLT Art 2(1)(a)）→ 口头约定不算条约Convention：由国际组织主持制定的多边条约Jus cogens：强行法，不容克减（禁止种族灭绝、禁止侵略等）→ "},{"t":"案例：Trail Smelter（美国 v 加拿大）","tag":"案例","sum":"Facts：加拿大 BC 省的铅锌冶炼厂污染哥伦比亚河，河水流入美国华盛顿州。Issue: Whether Canada can be enjoined from causing harm to a U.S. river"}],"w":"w1"},{"t":"② Week 1｜英国法：判例与立法","pts":[{"t":"判例约束力与层级","tag":"考点","sum":"上级法院判决约束下级；Supreme Court 可背离自己（1966 Practice Statement）只有 ratio decidendi（判决理由）有约束力；obiter dicta（附带意见）只有说服力Cro"},{"t":"规避先例的五种方法","tag":"考点","sum":"① Distinguish 事实不同② 主张 ratio 不清晰（obscure）③ 原判决遗漏了关键法律点④ 与某个基本法律原则冲突（或与后法冲突 → 成文法优先）⑤ 主张先例过宽（too wide）Seminar 那"},{"t":"判例法的优缺点（论文题必备）","tag":"考点","sum":"优点缺点确定性（certainty）、可预测为避免不公而做不合逻辑的区分（illogical distinctions）清晰（clarity），ratio 可提炼一般原则判决之间可能前后不一致灵活（flexibility"},{"t":"成文法与授权立法","tag":"考点","sum":"议会至上（Parliamentary sovereignty）：可制定或废除任何法律，法院必须执行Delegated legislation：议会授权部长/机构制定细则（如安全条例）优点：民主回应性、可处理任何问题、条文"},{"t":"民法法系 vs 普通法法系","tag":"框架","sum":"Civil LawCommon Law代表国家法、德、中、日、多数非洲与南美英、美、加、澳、印、新西兰法源法典判例（stare decisis）推理演绎（deductive）归纳（inductive）法官角色主动（inq"},{"t":"为什么会计要学法律","tag":"考点","sum":"三个层次，从近到远：账本身被法律定义：什么算收入、什么算负债、什么时候确认——背后都是合同法与公司法。合同没成立，就谈不上 revenue（对应 IFRS 15 的 performance obligation）。判断与"}],"w":"w1"},{"t":"③ Week 2｜CISG 是什么、什么时候适用","pts":[{"t":"CISG 一页概览","tag":"框架","sum":"全称《联合国国际货物销售合同公约》，1988 年 1 月 1 日生效，约 94 个国家中国：是缔约国（1988.1.1 起；香港自 2022.12.1 起适用）英国：不是缔约国（少数未加入的主要国家之一）共 101 条，"},{"t":"Art 1：适用范围（三条判断）","tag":"考点","sum":"① 货物销售合同（sale of goods）② 双方营业地在不同国家（place of business，不看国籍！）③ 两国均为缔约国；或冲突规范指向缔约国法国籍、当事人的民商身份都不影响。中国人在新西兰卖给中国人 "},{"t":"Art 10：多个营业地怎么办","tag":"考点","sum":"规则（Art 10）：当事人有多个营业地时，取与合同及其履行关系最密切（closest relationship）的那一个，并考虑订约时或订约前已知或预期的情况。为什么要判这个：Art 1 用「place of busi"},{"t":"Art 6：能不能\"退出\"CISG（opt out）","tag":"考点","sum":"当事人可以排除（exclude）CISG 或减损其效力排除必须明确（clear intent）——只写\"适用加州法\"不够，因为美国法本身包含 CISG（条约优先）Incoterms 属\"贸易惯例\"（usage），选 FO"},{"t":"Art 11 / 12 / 13：合同要不要书面形式","tag":"考点","sum":"Art 11：合同无须以书面订立或证明，也不受任何形式要求限制，可用任何方式证明，包括证人Art 13：书面形式包括电报与电传（telegram and telex）Art 12 + Art 96：若一方营业地所在缔约国"},{"t":"Art 4 / Art 7：管什么、怎么解释","tag":"考点","sum":"Art 4：只管合同成立与买卖双方的权利义务。不管：合同效力、所有权转移、产品责任人身伤亡Art 7(1)：解释要顾及国际性质、促进统一适用、遵守善意（good faith）Art 7(2)：未明文解决的事项 → 依公约"},{"t":"Art 8 / Art 9：怎么解读当事人的话与做法","tag":"考点","sum":"Art 8(1)：主观标准——按表意人真实意图，只要对方知道或不可能不知道Art 8(2)：客观标准——若意图不明，按同类的合理人在当时情境下的理解Art 8(3)：还要看全部相关情况：谈判过程、双方既有习惯做法（pra"},{"t":"案例：Treibacher v Allegheny（\"consignment\" 之争）","tag":"案例","sum":"案名：Treibacher Industrie AG v Allegheny Technologies Inc, 464 F.3d 1235 (11th Cir. 2006)。买方 TDY Industries 是 Al"},{"t":"CISG 排除的货物与交易（Art 2 / Art 3）","tag":"考点","sum":"条文排除什么英文Art 2(a)个人/家庭/家用消费品personal, family or household useArt 2(b)拍卖auctionArt 2(c)强制执行或依法出售execution or oth"},{"t":"案例：Asante v PMC-Sierra（要不要 opt out）","tag":"案例","sum":"Facts：加州买方 Asante 与（法院认定营业地在）加拿大的卖方 PMC 发生电子元件质量争议。双方订单条款分别写\"适用买方地址所在州法（加州）\"。Issues：① 联邦法院有管辖权吗？② CISG 适用吗？③ 这"}],"w":"w2"},{"t":"④ Week 3｜合同成立：Offer & Acceptance（Art 14–24）","pts":[{"t":"Art 14：什么才算 offer","tag":"公式","sum":"三个要件（缺一不可）：Intent to be bound：表明一经承诺即受约束的意思Sufficiently definite：写明货物，并明示或默示地确定数量与价格（或规定确定方法）Addressed to one "},{"t":"价格没写＝不是 offer？","tag":"考点","sum":"Art 55：合同已有效成立但未明示或默示确定价格时，视为当事人默示参照缔约时同类货物在相关贸易中通常收取的价格。所以\"价格空白\"不影响 offer 的成立——offer 仍然有效，只是价格按 Art 55 补齐。答题顺"},{"t":"Pro forma invoice 是不是 offer？（课件重点）","tag":"考点","sum":"国际贸易中的 pro forma invoice（形式发票）通常被认定为 offer，不是账单买方的 purchase order 则是 acceptance（或反要约，若改了条件）若发票上写\"firm offer / "},{"t":"Art 15：生效与\"撤回\"（withdrawal）","tag":"公式","sum":"要约送达受要约人时才生效（receipt rule）在生效之前撤回：即使要约写明\"不可撤销\"，也可以撤回（因为还没生效）撤回通知须在要约到达前或同时到达区分两个词：withdrawal（要约生效前的撤回）vs revoc"},{"t":"Art 16：能不能撤销（revoke）","tag":"公式","sum":"原则上可以，但必须在受要约人发出承诺之前撤销通知到达例外（不可撤销）： ① 要约表明固定期限或其它方式表明不可撤销（firm offer） ② 受要约人合理信赖该要约为不可撤销并已据以行事Quiz 2 的答案就在这两条："},{"t":"Art 18：承诺何时生效（receipt rule）","tag":"公式","sum":"承诺＝声明或行为，表示同意；沉默或不作为本身不构成承诺承诺到达要约人时生效（英国法的 postal rule 在这里不适用！）时限：要约指定的期限内；未指定则\"合理期间\"；口头要约须立即承诺Art 18(3)：若依要约、"},{"t":"Art 17 / 19 / 22 / 23：承诺的变形与合同成立时点","tag":"考点","sum":"Art 17：拒绝在到达要约人时生效（要约随之消灭）Art 19：附有实质性修改的答复＝反要约。Art 19(3) 列举：价格、付款、质量、数量、交货地点时间、责任范围、争议解决 → 都算实质性Art 22：承诺可以撤回"}],"w":"w3"},{"t":"⑤ Week 3｜履行、违约与救济（Art 25–88）","pts":[{"t":"卖方的三大义务（Art 30）","tag":"考点","sum":"交付货物（Art 31 地点、Art 33 时间）移交单据（Art 34）保证货物符合合同（conformity，Art 35）Art 35：数量、质量、规格符合；按合同方式包装；并须适用于同一规格货物的通常用途（除非买"},{"t":"Art 25：根本违约（fundamental breach）","tag":"公式","sum":"损害达到实质性地剥夺对方依合同本可期待的利益，除非违约方未预见且同类合理人在同样情况下也不会预见该结果。两个层次：① 客观：是否实质剥夺期待利益；② 主观：是否可预见。考\"是否构成 fundamental breach\""},{"t":"Art 49 / 26 / 81：买方解除合同的三件套","tag":"公式","sum":"Art 49：买方可解除，若 ① 卖方根本违约；或 ② 买方给了 Nachfrist notice（额外合理期限）而卖方仍不履行Art 26：解除须通知对方，通知发出即生效（declaration of avoidanc"},{"t":"Art 74 / 77 / 80：赔偿的三道闸门","tag":"公式","sum":"Art 74：赔偿＝损失（含利润损失），但不得超过违约方在缔约时已预见或应当预见的损失Art 77：受损方须采取合理措施减损，否则可扣减；举证责任在违约方Art 80：一方自己的行为或疏忽导致对方不履行，则不得主张对方违"},{"t":"救济清单：买方 vs 卖方","tag":"考点","sum":"买方（Art 46, 49, 50）卖方（Art 62, 63, 64, 65）要求实际履行（交付替代物 Art 46(2) / 修理 Art 46(3)）要求买方付款、收取货物解除合同（Art 49）解除合同（Art "}],"w":"w3"},{"t":"⑥ Week 3｜风险转移（Art 66–69）+ Incoterms","pts":[{"t":"Art 66 / 67：风险什么时候过","tag":"公式","sum":"Art 66：风险转移之后的灭失或损坏，不免除买方付款义务——除非损失是因卖方的行为或疏忽造成Art 67(1)：涉及运输的，货物交付给第一承运人时风险转移给买方Art 68：运输途中销售的货物，风险自订立合同时转移Ar"},{"t":"案例：Chicago Prime Packers v Northam（肉排案）","tag":"案例","sum":"Facts：美国卖方 Chicago Prime 卖猪排给加拿大买方 Northam。货到后买方称\"状况不良\"拒付。Issue: ① 若猪排在买方代理人收货时就已变质，谁承担？② 若收货后才变质，谁承担？③ 谁来证明变质"},{"t":"Incoterms 与 CISG 的关系","tag":"考点","sum":"Incoterms 是国际惯例（usage），CISG 是国际条约合同引入某个贸易术语（如 FOB）时，该术语作为特别约定优先于 CISG 的一般规定对应关系：交货地点 CISG Art 31 / Incoterm A2"},{"t":"案例：The Natural Gas Case（奥地利最高法院 1996）","tag":"案例","sum":"Facts：买方为自身及第三方购气，卖方从美国发货。买方需开信用证，但银行要知道装货地；卖方答应提供却始终没给。后卖方称其美国供应商不愿出口到比利时。第三方另购气多花 $141,131，买方另损失利润 $15,000，遂"}],"w":"w3"},{"t":"⑦ 案例库（按考点速查）","pts":[{"t":"一张表记住所有案例","tag":"案例","sum":"案例考点一句话Trail Smelter国家责任、跨国污染一国不得以造成他国严重损害的方式使用领土Asante v PMC-SierraArt 6 opt out、Art 10、联邦管辖选\"某州法\"不构成排除 CISG，"},{"t":"Sinochem v Krupp（中石油案）怎么答","tag":"案例","sum":"争议：合同写\"按当时纽约法订立、管辖和解释\"，卖方主张已排除 CISG；买方主张应适用 CISG。结论：买方对。理由照搬 Asante：两国均为缔约国（中新？——注意：中国、德国都是缔约国）未明确排除 CISG，仅提\"纽"}],"w":"w9"},{"t":"⑧ 作业与 Quiz 答案（Week 1–3）","pts":[{"t":"Week 1 判断题（全解析）","tag":"考点","sum":"题目答案为什么Comity 是各国必须遵守的正式实践F礼让不是法，只是善意礼节存在联合国等正式造法机构F世界上没有正式的造法机关条约不是 ICJ 适用的渊源FArt 38(1)(a) 第一项就是条约习惯法是 ICJ 适用"},{"t":"Week 2 作业答案","tag":"考点","sum":"101 条、四部分（Part I: 1–13 总则；II: 14–24 成立；III: 25–88 权利义务；IV: 89–101 生效）Contracting States：批准/加入公约的国家；可声明只在双方均为缔约"},{"t":"Week 3 作业 1：发货后还能撤销要约吗","tag":"例题","sum":"Facts：买方发 offer：\"按你方惯常价格发 100 件，5 月 31 日前交货\"；卖方 5/30 前发货；发货次日买方打电话撤销。买方论点（三步法）：① 法律：Art 16(1)，承诺发出前可撤销要约。② 适用："},{"t":"Quiz 1：目录寄给 50 万人算 offer 吗","tag":"例题","sum":"分析：Art 14(1) 三要件。目录逐个具名寄送（符合\"特定人\"），列明货物与价格（符合确定性），但——是否存在 intent to be bound？向 500,000 人同时发出、可无限供货的目录，通常被认为只是 "},{"t":"Quiz 2：撤回通知先到，合同成立吗","tag":"例题","sum":"结论：没有合同。Art 15(1)：要约到达受要约人时才生效。1/7 信才到 → 1/7 前要约尚未生效Art 15(2)：即使要约声明\"不可撤销\"，只要撤回通知在要约到达前或同时到达，仍可撤回。1/5 的语音留言已到达"},{"t":"Quiz 3：软件下载后不兼容，谁负责","tag":"例题","sum":"分析框架：CISG 是否适用？——\"货物\"是否包括在线下载的软件有争议；若视为货物且双方营业地在缔约国，则适用Art 35：卖方须交付符合约定数量、质量、规格的货物，并适用于通常用途；但若买方缔约时知道或应当知道该限制，"},{"t":"Week 1 案例：High Sea Treaty（usus 之争）","tag":"例题","sum":"Issue: Whether there is usus?Step 1: 习惯法需 usus（一致且反复的行为，由相当数量主要国家长期实践）+ opinio juris（视为有法律义务）。Step 2: 该多边条约已生效"}],"w":"w1"},{"t":"⑨ Week 4｜全球做生意的五种方式：出口、代理、代表处、分公司、子公司","pts":[{"t":"一张地图：五种进入方式，谁担责任","tag":"框架","sum":"形式是否独立法人谁对债务负责一句话Export / Import无新实体自己（合同相对方）最轻的跨境方式，只管四件事：transportation、financing、contracting、export licence"},{"t":"Branch vs Subsidiary：本课最重要的一张对照表","tag":"考点","sum":"Branch 分公司Subsidiary 子公司法律地位母公司的一个 unit，只是 extension，同一个法人separate legal entity，由母公司持有存在形式派人在当地、并建立设施（装配厂、矿场、服"},{"t":"Branch 两个必考问（课件 slide 7）","tag":"公式","sum":"Q1：谁对 branch 的债务负责？母公司还是 branch 自己？答：母公司（parent company）。branch 通常被视为公司的一个延伸（extension），公司对 branch 的任何债务负责。Q2："},{"t":"Agent 与 Representative office 的区别","tag":"考点","sum":"Agent：一个独立的个人（或公司），受雇做 market analysis / product promotion；受 principal 监督；权限限于委托Representative office：一个 conta"},{"t":"为什么不用子公司（优缺点对照）","tag":"考点","sum":"用 branch / agent / rep office 的优点缺点母公司能直接控制（maintain direct control）海外经营，不用隔一层董事会① 母公司要承担海外投资的全部风险设立快、成本低、可撤回②"},{"t":"课件题：Lovells UK 在中国受中国法规管吗","tag":"例题","sum":"答：不受中国公司法的监管，只就\"在中国境内赚到的钱\"在中国纳税。理由链：① 它是英国律所在中国设的 office，不是中国法人 → 在中国法上没有公司身份② 公司治理层面归 home state（英国）管母公司③ 征税权"}],"w":"w4"},{"t":"⑩ Week 4｜MNE：母公司与从属结构（管辖是重点）","pts":[{"t":"MNE 的两种结构（Type A / Type B）","tag":"框架","sum":"类型结构例子Type Ahome state 的母公司，在一个或多个 host state 设子公司US ABC 母公司 + China / Brazil / UK 三家子公司 → home = US，host = 中、"},{"t":"管辖总原则 + 两个例外（这一页必考）","tag":"公式","sum":"一般原则：home states 管 parent firms（母公司）；host states 管 subordinate firms（下属公司）。例外①：home state 可用 extraterritorial "},{"t":"Parent company 的四个判断标准","tag":"考点","sum":"持有子公司的多数表决权（majority of voting rights）是子公司的 member，并有权任免其多数董事对子公司有 dominant influence（支配性影响）控制 超过 51% 的表决权配套问："},{"t":"National MNE vs International MNE","tag":"公式","sum":"National MNEInternational MNE定义围绕一国的母公司组织，通过其他国家的 branches 与 subsidiaries 经营由两个或以上不同国家的母公司组成，共同拥有（co-own）在两个或以"},{"t":"反例：Mitsubishi 没有母公司","tag":"案例","sum":"Q1：三菱集团有母公司吗？答：没有。Q2：三菱和 Ford 的区别？答：Ford 是母公司对子公司行使控制（parent exercises control over subsidiaries）；三菱由三家最重要的 si"},{"t":"Joint venture 与 Starbucks East China：JV 怎么变成全资子公司","tag":"案例","sum":"Joint venture：一群人/公司为某个商业项目合作，时间超过临时性（more than transitory）。Starbucks 案（2017-07-27）：星巴克以约 13 亿美元现金，从长期合资伙伴 Uni"},{"t":"Glossary：这些定义要用英文原话背","tag":"考点","sum":"术语一句话Holding company由母公司持有，用来监督和协调各子公司运作的公司Parent company持有子公司多数（51%）表决权的公司Subsidiary由母公司或其控股公司拥有；与 branch 不同，"}],"w":"w4"},{"t":"⑪ Week 4｜英国四种商业组织形式（选择/简答高频）","pts":[{"t":"四种形式 × 有无独立人格（一张表搞定）","tag":"公式","sum":"形式法律依据独立法人人格责任Sole trader 个体经营无专门法（最多一张 licence）无个人无限责任Company（Ltd / PLC）Companies Act 2006 + case law有以认购未缴出资"},{"t":"Sole trader：优点 5 条、缺点 6 条","tag":"考点","sum":"常见于零售、小规模服务业、手工艺类小制造。AdvantagesDisadvantages① 无正式程序（最多办个 licence）① 个人无限责任② 独立自主、自负其责（independence and self-acc"},{"t":"Ltd 与 PLC 的区别","tag":"考点","sum":"Ltd. = limited 的标准缩写；最流行的形式，成员对公司债务的责任显著有限（limited to the amount unpaid on their shares）Private limited compan"},{"t":"Partnership 三兄弟：GP / LP / LLP","tag":"公式","sum":"① General Partnership（PA 1890，最常见的合伙形式）无独立人格：合伙人对事业的一切债务与责任个人负责每个合伙人 self-employed，按份额分利润基础是 partnership agree"}],"w":"w4"},{"t":"⑫ Week 4｜独立法人人格：Salomon 与刺破面纱","pts":[{"t":"什么是 separate legal identity（定义 + 三个后果）","tag":"公式","sum":"定义：artificial persons（companies 与 limited partnerships）能独立于其成员/股东承担法律义务，即公司是与 members、directors 相区别的法律主体。有什么后果"},{"t":"Salomon v Salomon & Co Ltd [1897] AC 33（地基案例）","tag":"案例","sum":"Facts：Salomon 设立了一家有限公司。公司资金不足、无法清偿债务，进入清算。他持有 20,007 股中的 20,001 股。清算人主张：他应像个体经营者一样个人清偿公司的全部债务。Held：公司设立合法、无任何"},{"t":"有限责任到底保护谁（三条效果）","tag":"考点","sum":"成员只须在清算（winding up）时补缴\"可识别的、已认购未缴\"的数额保护成员免遭债权人追索——注意：这是给成员的好处，不是给公司本身的好处保护成员免于经营失败的连带后果（company is unable to p"},{"t":"中国公司法 2018 vs 2023：注册资本那条改了什么","tag":"考点","sum":"2018 版 Art 262023 修订 Art 47有限责任公司的注册资本 = 全体股东认缴的出资额（在公司登记机关登记）注册资本 = 全体股东认缴的出资额；且全体股东认缴的出资须自公司成立之日起五年内按章程规定缴足考"},{"t":"UK 什么情况下可以刺破面纱（法定情形清单）","tag":"考点","sum":"Ignoring separate identity = lifting / piercing the veil of incorporation：把股东藏在面纱后面这层掩护拿掉。PLC 无 trading certif"},{"t":"Gilford Motor Co Ltd v Horne [1933] Ch 935（规避竞业禁止）","tag":"案例","sum":"Facts：Horne 是 Gilford 的 managing director，其雇佣合同禁止他离职后与雇主竞争。为规避该义务，他另设一家公司，通过这家公司提供与原雇主相同的服务。Held：上诉法院对 Horne 和"},{"t":"Lazarus Estates Ltd v Beasley [1956] 1 QB 702（Denning：欺诈解开一切）","tag":"案例","sum":"\"Fraud unravels everything. No court in this land will allow a person to keep an advantage which he had obtain"},{"t":"刺破面纱的三步法模板","tag":"公式","sum":"Issue: Whether the corporate veil should be lifted so that X is personally liable?Step 1 — the law: As a gener"}],"w":"w4"},{"t":"⑬ Week 4｜一页速记 + 课件全部问答题","pts":[{"t":"八个定义，英文原话背一遍","tag":"框架","sum":"术语一句话记法Branchextension of the parent; parent liable for its debtsSubsidiaryseparate legal entity; liability li"},{"t":"课件 6 个问答题（考卷原型）","tag":"例题","sum":"问答（要点）Lovells UK 在中国受中国法规管吗否；只就来源于中国的所得纳税（属地征税 ≠ 属地监管）用 branch / agency / rep office 而非子公司的优点母公司保持直接控制海外经营其缺点①"},{"t":"这一章的三个\"必踩坑\"","tag":"易错","sum":"把\"有资产、有员工、独立做账\"当成独立人格——只看 separate incorporation（branch 有这些但仍是母公司的一部分）。把 LP 和 LLP 混了——LP 无独立人格（GP 兜底），LLP 有独立人"}],"w":"w4"},{"t":"⑭ Week 5｜股东、股本与章程（shareholder / share / constitution）","pts":[{"t":"股东 vs 董事：这门课的开场白","tag":"框架","sum":"Shareholders 股东Board of Directors 董事Owner（所有权人）Agent（代理人）Invest money 出资Management 管理有权 appoint and remove dir"},{"t":"Share 的两种价格：nominal value 与 premium","tag":"考点","sum":"Nominal value（= par value 面值）：s542(1) CA 2006 要求每一股必须有固定面值；不得低于面值发行（no issue at a discount）。Premium（溢价）：股东愿意多付"},{"t":"入账：share capital account 只放 nominal","tag":"公式","sum":"Seminar 原题：Y Co Ltd 配给 Arthur 100 股，nominal £1/股，Arthur 同意付 £4/股 premium，实际只付了 30p/股。问题答案怎么来的① 他对公司负什么责任补缴面值未缴"},{"t":"股东的责任 vs 合伙人的责任（对比表）","tag":"框架","sum":"有限公司股东普通合伙人责任范围限于所持股份未缴金额无限，且连带英文表述liability limited to the amount unpaid on the sharesunlimited / joint liabi"},{"t":"Constitution 到底包含什么（作业判断题的坑）","tag":"考点","sum":"CA 2006 s17：公司 constitution 由两部分组成——Articles of association任何影响章程的 resolutions 和 agreements2006 年之前的公司（如 HSBC）"},{"t":"Articles 是合同，但是特殊合同（三层效力）","tag":"考点","sum":"关系能不能执行判例公司 → 成员能Hickman v Romney Marsh（章程写了争议先仲裁，股东直接起诉 → 诉讼中止）成员 → 公司能Pender v Lushington（chairman 拒收 nomine"},{"t":"Pender 那个算术，别被绕晕","tag":"例题","sum":"规则：每股 10 股 1 票，但上限 100 票。Pender 有几千股，转给 nominees 去投票。100 票 = 1,000 股。他有 3,000 股 → 拆成 1,000 + 1,000 + 1,000 → 每"},{"t":"决议类型与开除董事","tag":"考点","sum":"类型门槛用于Ordinary resolution投票的 50%+多数日常事项、开除董事Special resolution投票的 75%+改名、限制/修改 objects 或章程、减资、清盘、申请强制清盘s168 CA"}],"w":"w5"},{"t":"⑮ Week 5｜董事：权力、七大义务、授权（重头戏）","pts":[{"t":"董事的权力从哪来：articles","tag":"框架","sum":"董事权力的范围由章程界定；章程给的是「非常宽的经营管理权」。HSBC 章程 art 109 原话：\"the business of the Company shall be managed by the Board, w"},{"t":"分红谁说了算：董事建议、股东批准","tag":"考点","sum":"董事：决定是否建议分红、建议多少（HSBC 章程 art 144：no dividend shall exceed the amount recommended by the Board）。股东：在股东大会上通过 fin"},{"t":"七大义务 s171–s177：一张表背完","tag":"公式","sum":"条义务要点s171act within powers按章程行事，不得越权（不只是章程，也包括决议给的权限）s172promote the success of the company善意、为成员整体利益；兼顾员工、供应商"},{"t":"s174 为什么是「双重标准」（写论述题用）","tag":"考点","sum":"s174(2) 把标准拆成两半：客观基准：a reasonably diligent person with the general knowledge, skill and experience that may re"},{"t":"Authority：公司怎么被一个「无权的人」绑住","tag":"框架","sum":"董事是公司的 agent。他的行为若在授权范围内，所签合同就约束公司。授权分两层：类型来源要点Actual — Express章程条款、股东会/董事会决议白纸黑字给的Actual — Implied职位自带董事会被授权管"},{"t":"Freeman &amp; Lockyer v Buckhurst Park（1964）：必背","tag":"案例","sum":"Facts：公司有四名董事，实务上 Mr K 一个人签所有合同，像 managing director 一样运作，但从未被正式任命，因此没有 actual authority。其他董事知情并默许（acquiesced）。"},{"t":"范文：Herb Ltd（Sage 无权，但公司仍被绑住）","tag":"例题","sum":"Legal issue: Whether Herb Ltd is bound by the contract with Supermarkets Ltd, given that Sage had no actual au"},{"t":"范文：Pike / Harri / Raj 三个董事，逐个拆","tag":"例题","sum":"Legal issue: Whether Pike, Harri and Raj each breached their general duties under ss171–177 CA 2006?Step 1 — E"},{"t":"Remedy 一句话清单（结论段直接抄）","tag":"考点","sum":"违反主要救济s175（抢机会、抢信息）account of profits ＋ constructive trust（利润归公司）s176（收回扣）交出所得；公司可考虑撤销相关合同s177（不申报）交易可被撤销；董事须说"}],"w":"w5"},{"t":"⑯ Week 5｜合伙：apparent authority 与无限责任","pts":[{"t":"Partnership 的定义与三个特征","tag":"考点","sum":"s1(1) Partnership Act 1890：\"Partnership is the relation which subsists between persons carrying on a business "},{"t":"s5 PA 1890：合伙人互为 agent","tag":"公式","sum":"合伙没有独立于合伙人的法律存在，每个合伙人都是其他合伙人的 agent。若签约的合伙人有授权，全体合伙人就要对该第三方合同个人负责。责任性质：jointly liable（合同之债连带）。Actual authority"},{"t":"Mercantile Credit Co v Garrod（1962）：内部禁令管不住外部","tag":"案例","sum":"Facts：P 与 G 合伙经营修车与出租车库，G 是 sleeping partner。合伙协议禁止买卖汽车。P 在 G 不知情下把一辆不属于自己的车卖给一家金融公司，明显违约。金融公司此前多次与 P 类似交易，始终以"},{"t":"范文：Gita &amp; Luis 与 Kiki Milktea","tag":"例题","sum":"Legal issue: Whether Gita is personally liable to Cowsuper Ltd for the unpaid milk bill when the firm's assets"}],"w":"w5"},{"t":"⑰ Week 5｜作业与 seminar 答案速查","pts":[{"t":"作业第 1 题：David → B","tag":"例题","sum":"Facts：David 持私有限公司 100 股，公司债务为资产的 50 倍，已无偿债前景，他只付了面值的一半。答案：B —— David 必须补缴面值另一半（unpaid nominal price）；除此之外不再多付"},{"t":"作业第 2、3 题：两道 T/F","tag":"例题","sum":"题答案理由The company's constitution also binds the company to third parties.Falses17 章程是公司与成员之间的合同（及成员之间）；第三人不是合同当"},{"t":"作业第 6 题：选 Investment A 不选 B 算不算违反","tag":"例题","sum":"题目没给事实，所以答框架，别硬编情节。Step 1：商业决策本身受 s172 保护（善意为公司整体长期利益），法院不做事后诸葛（business judgment）。s174 只要求达到该岗位合理勤勉的水平。Step 2"},{"t":"Seminar 全套答案（Arthur 三小问 + 分红）","tag":"例题","sum":"问答案Arthur 对公司的责任补缴面值未缴部分：70p × 100 = £70（premium £4/股是合同义务，清盘时不追）全付清后入账share capital account £100；share premiu"},{"t":"英文答题句型库（不会写就换词，别空着）","tag":"公式","sum":"考试是英文写作，下面的骨架可以直接搬。方括号里换成题目的内容。位置句型IssueThe issue is whether [X] is liable for [Y] under [s__ CA 2006 / s5 PA "},{"t":"Week 5 考前十分钟自测","tag":"易错","sum":"£1 nominal + £4 premium，只付 30p，破产时他出多少？→ 70p × 股数，premium 不追章程约束谁？→ 公司 + 成员（含成员之间），不约束第三人开除董事要什么决议？→ ordinary "}],"w":"w5"}];
+
+const cRoot = document.getElementById('c_root');
+let uid = 0;
+
+DATA.forEach(ch=>{
+  const bid = 'b' + (++uid);
+  const wrap = document.createElement('div');
+  wrap.className = 'branch';
+  wrap.id = bid;
+
+  const node = document.createElement('div');
+  node.className = 'node wk';
+  node.id = 'n' + bid;
+  node.dataset.pid = 'n_root';
+  node.style.setProperty('--c', 'var(--' + ch.w + ')');
+  const m = ch.t.match(/^([⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱])\s*(.*)$/);
+  node.innerHTML = m ? '<span class="no">' + m[1] + '</span>' + m[2] : ch.t;
+
+  const fold = document.createElement('div');
+  fold.className = 'fold';
+  fold.textContent = '−';
+  node.appendChild(fold);
+
+  const kids = document.createElement('div');
+  kids.className = 'children';
+
+  ch.pts.forEach(p=>{
+    const leaf = document.createElement('div');
+    leaf.className = 'node leaf';
+    leaf.dataset.pid = node.id;
+    leaf.style.setProperty('--c', 'var(--' + ch.w + ')');
+    leaf.innerHTML = '<span class="tt">' + p.t + '</span>' + (p.tag ? '<span class="tg">' + p.tag + '</span>' : '') +
+                     '<div class="sum">' + (p.sum || '') + '</div>';
+    leaf.addEventListener('click', e=>{
+      e.stopPropagation();
+      leaf.classList.toggle('open');
+      queueDraw();
+    });
+    const lb = document.createElement('div');
+    lb.className = 'branch';
+    lb.appendChild(leaf);
+    kids.appendChild(lb);
+  });
+
+  wrap.appendChild(node);
+  wrap.appendChild(kids);
+  cRoot.appendChild(wrap);
+
+  node.addEventListener('click', e=>{
+    if (e.target.classList.contains('fold') || e.target === node) {
+      const folded = wrap.classList.toggle('folded');
+      fold.textContent = folded ? '+' : '−';
+      queueDraw();
+    }
+  });
+});
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('canvas');
+const svg = document.getElementById('links');
+const NS = 'http://www.w3.org/2000/svg';
+let drawTimer = null;
+
+function queueDraw(){
+  if (drawTimer) cancelAnimationFrame(drawTimer);
+  drawTimer = requestAnimationFrame(draw);
+}
+
+function draw(){
+  if (window.innerWidth <= 760) { svg.innerHTML = ''; return; }
+  const cr = canvas.getBoundingClientRect();
+  const w = canvas.scrollWidth, h = canvas.scrollHeight;
+  svg.setAttribute('width', w); svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  svg.innerHTML = '';
+  document.querySelectorAll('.node[data-pid]').forEach(n=>{
+    if (!n.offsetParent) return;
+    const p = document.getElementById(n.dataset.pid);
+    if (!p || !p.offsetParent) return;
+    const a = p.getBoundingClientRect(), b = n.getBoundingClientRect();
+    const x1 = a.right - cr.left, y1 = a.top - cr.top + a.height / 2;
+    const x2 = b.left - cr.left, y2 = b.top - cr.top + b.height / 2;
+    const mx = x1 + Math.max(16, (x2 - x1) * 0.5);
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
+    path.setAttribute('opacity', n.classList.contains('leaf') ? '0.55' : '0.95');
+    svg.appendChild(path);
+  });
+}
+
+/* 初始：全部展开 */
+setTimeout(()=>{ draw(); stage.scrollTop = 0; }, 60);
+window.addEventListener('load', queueDraw);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueDraw);
+window.addEventListener('resize', queueDraw);
+
+document.getElementById('expandAll').onclick = ()=>{
+  document.querySelectorAll('.branch.folded').forEach(b=>{
+    b.classList.remove('folded');
+    const f = b.querySelector(':scope > .node > .fold'); if (f) f.textContent = '−';
+  });
+  queueDraw();
+};
+document.getElementById('foldWeeks').onclick = ()=>{
+  document.querySelectorAll('#c_root > .branch').forEach(b=>{
+    b.classList.add('folded');
+    const f = b.querySelector(':scope > .node > .fold'); if (f) f.textContent = '+';
+  });
+  queueDraw();
+};
+document.getElementById('reset').onclick = ()=>{
+  document.querySelectorAll('.branch.folded').forEach(b=>{
+    b.classList.remove('folded');
+    const f = b.querySelector(':scope > .node > .fold'); if (f) f.textContent = '−';
+  });
+  document.querySelectorAll('.node.leaf.open').forEach(l=>l.classList.remove('open'));
+  document.getElementById('q').value = '';
+  document.querySelectorAll('.node').forEach(n=>n.classList.remove('hit','dim'));
+  draw(); stage.scrollTop = 0;
+};
+
+const q = document.getElementById('q');
+q.addEventListener('input', ()=>{
+  const v = q.value.trim().toLowerCase();
+  const all = document.querySelectorAll('.node');
+  if (!v) { all.forEach(n=>n.classList.remove('hit','dim')); return; }
+  let hits = 0;
+  all.forEach(n=>{
+    if (n.id === 'n_root') return;
+    const txt = n.textContent.toLowerCase();
+    const ok = txt.includes(v);
+    n.classList.toggle('hit', ok);
+    n.classList.toggle('dim', !ok);
+    if (ok) {
+      hits++;
+      let br = n.closest('.branch');
+      while (br) {
+        br.classList.remove('folded');
+        const d = br.querySelector(':scope > .node > .fold');
+        if (d) d.textContent = '−';
+        br = br.parentElement ? br.parentElement.closest('.branch') : null;
+      }
+    }
+  });
+  queueDraw();
+});
+
+/* 键盘 */
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape') document.getElementById('reset').click();
+  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+});
+</script>
+</body>
+</html>
