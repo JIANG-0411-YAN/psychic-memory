@@ -93,6 +93,15 @@
   .tag.框架{background:var(--ok-soft);color:var(--ok)}
   body.dark .tag.公式{background:#1e2b3d;color:#7fa8e0}
   body.dark .tag.考点{background:#2a2338;color:#b09bea}
+  svg.flow{max-width:100%}
+  svg.flow .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  svg.flow .ln{stroke:var(--accent);stroke-width:1.8;fill:none}
+  svg.flow .lng{stroke:var(--warn);stroke-width:1.8;fill:none;stroke-dasharray:6 5}
+  svg.flow .acc{fill:var(--accent)}
+  svg.flow .wr{fill:var(--warn)}
+  svg.flow .tx{fill:var(--text);font-size:17px;font-weight:600}
+  svg.flow .ts{fill:var(--sub);font-size:13px}
+  svg.flow .n{fill:var(--warn);font-size:14px;font-weight:700}
   .caret{color:var(--sub);font-size:.7rem;transition:transform .2s;margin-top:5px}
   .card.open .caret{transform:rotate(90deg)}
   .body{display:none;padding:0 14px 14px;font-size:.86rem;color:var(--text)}
@@ -569,7 +578,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]}
 ]}
 ,
-{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–5 已对齐（CISG + 商业组织 + 董事义务）· 考试就是「三步法 + 条文号」',chapters:[
+{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–5 + Week 9（国际贸易结算/单据）· 考试就是「三步法 + 条文号」',chapters:[
 {t:'⓪ 先看这个：这门课的答题公式',pts:[
  {t:'三步法（老师要的格式，照抄）',tag:'公式',b:`<p><b>Legal issue</b>: Whether ……?</p>
 <p><b>Step 1 — Explain the law</b><br>According to ______（条文 / 判例）……（把规则用自己的话讲清楚）</p>
@@ -1257,6 +1266,70 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <li>Sage 从未被任命为 MD，公司还要不要付钱？→ <b>要</b>，Freeman &amp; Lockyer 的 holding out</li>
 <li>合伙人违反内部禁令签的合同，其他合伙人要不要担？→ <b>要</b>，Mercantile Credit，除非第三人知情</li></ol>
 <div class="tip">七问答不上任何一条，回去翻 ⑭⑮⑯ 对应那张表——这七个点覆盖了 Week 5 全部考点。</div>`}
+]},
+{t:'⑱ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
+ {t:'一张图看懂单据流转（D/P 托收）',tag:'框架',b:`<p>先看图，再看下面六步。上排走单据，下排走货——<b>两层的交汇点就是银行和提单</b>。</p>
+<svg class="flow" viewBox="0 0 760 520" role="img" aria-label="国际贸易单据流转图">
+  <title>单据走银行，货物走船</title>
+  <defs>
+    <marker id="fArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="acc" d="M0,0 L10,5 L0,10 Z"/>
+    </marker>
+    <marker id="fArrowW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="wr" d="M0,0 L10,5 L0,10 Z"/>
+    </marker>
+  </defs>
+  <text class="ts" x="380" y="34" text-anchor="middle">上排：单据走银行　下排：货物走船</text>
+  <rect class="box" x="55" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="125" y="93" text-anchor="middle">Seller 卖方</text>
+  <text class="ts" x="125" y="114" text-anchor="middle">出口商</text>
+  <rect class="box" x="225" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="295" y="93" text-anchor="middle">Seller's Bank</text>
+  <text class="ts" x="295" y="114" text-anchor="middle">托收行</text>
+  <rect class="box" x="395" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="465" y="93" text-anchor="middle">Buyer's Bank</text>
+  <text class="ts" x="465" y="114" text-anchor="middle">代收行</text>
+  <rect class="box" x="565" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="635" y="93" text-anchor="middle">Buyer 买方</text>
+  <text class="ts" x="635" y="114" text-anchor="middle">进口商</text>
+  <rect class="box" x="305" y="390" width="150" height="72" rx="10"/>
+  <text class="tx" x="380" y="420" text-anchor="middle">Carrier 船公司</text>
+  <text class="ts" x="380" y="441" text-anchor="middle">货物在海上</text>
+  <line class="ln" x1="195" y1="97" x2="219" y2="97" marker-end="url(#fArrow)"/>
+  <text class="n" x="207" y="87" text-anchor="middle">②</text>
+  <line class="ln" x1="365" y1="88" x2="389" y2="88" marker-end="url(#fArrow)"/>
+  <text class="n" x="377" y="78" text-anchor="middle">③</text>
+  <line class="ln" x1="395" y1="108" x2="371" y2="108" marker-end="url(#fArrow)"/>
+  <text class="n" x="383" y="124" text-anchor="middle">④</text>
+  <line class="ln" x1="535" y1="97" x2="559" y2="97" marker-end="url(#fArrow)"/>
+  <text class="n" x="547" y="87" text-anchor="middle">⑤</text>
+  <path class="lng" d="M125 130 L125 426 L299 426" marker-end="url(#fArrowW)"/>
+  <text class="n" x="212" y="416" text-anchor="middle">①</text>
+  <path class="ln" d="M635 130 L635 400 L461 400" marker-end="url(#fArrow)"/>
+  <text class="n" x="548" y="390" text-anchor="middle">⑥</text>
+</svg>
+<ol style="padding-left:18px;font-size:.82rem">
+<li><b>卖方发货</b>：货交给承运人，承运人签发 <b>正本 B/L</b> 给卖方——货开始走船。</li>
+<li><b>卖方交单</b>：把 B/L + invoice + insurance policy 交给自己的银行（<b>remitting bank 托收行</b>）。</li>
+<li><b>寄单</b>：托收行把整包单据寄给买方所在地的银行（<b>collecting bank 代收行</b>）。</li>
+<li><b>买方付款或承兑</b>：D/P 要付款，D/A 只要承兑汇票。</li>
+<li><b>放单</b>：银行收到钱/承兑后，把正本 B/L 交给买方。</li>
+<li><b>提货</b>：买方凭正本提单向承运人提货。</li>
+</ol>
+<div class="tip">两层的交汇点：<b>提单是 document of title</b>，谁握正本谁就能提货。所以银行把提单扣住，等于把货扣住——这就是它能插在买卖双方中间的全部底气。</div>`},
+ {t:'为什么必须过银行（一句话版）',tag:'考点',b:`<p><b>法律从来没要求。</b>是买卖双方谁都不敢先松手：</p>
+<ul><li><b>卖方先寄单</b> → 买方拿到提单就能提货，钱可以不付。</li>
+<li><b>买方先付款</b> → 卖方收钱不发货，或发一堆废铁，买方手里没单提不到货。</li></ul>
+<p>死锁。银行进来做「<b>一手收钱、一手放单</b>」的中立保险箱：单据押在银行，买家的钱也交给银行，两边都不用先松手。</p>
+<div class="warn"><b>Banks deal with documents, not with goods.</b>（UCP 600 art 5）银行不验货、不看质量、不管船到没到，只审单据表面是否符合要求。所以「货有问题」在银行面前无效，那是找卖方的事。</div>`},
+ {t:'三种结算方式：单据走哪、谁担风险',tag:'框架',b:`<table><tr><th>方式</th><th>单据怎么走</th><th>银行角色</th><th>谁担付款风险</th></tr>
+<tr><td><b>Open account</b> 赊销</td><td>直接快递给买方</td><td>完全不参与</td><td><b>卖方</b>（先发货后收钱）</td></tr>
+<tr><td><b>Documentary collection</b> 托收</td><td>过银行</td><td>只转单，<b>不承诺付款</b></td><td><b>卖方</b>（买方不付就退单）</td></tr>
+<tr><td><b>Documentary credit</b> 信用证（Week 10）</td><td>过银行</td><td><b>开证行承诺</b>：单据符合就付</td><td><b>银行</b>（信用替代）</td></tr></table>
+<p><b>D/P</b> = documents against <b>payment</b>，付了钱才交单；<b>D/A</b> = documents against <b>acceptance</b>，承兑汇票就交单，风险更高。</p>
+<div class="tip">所以「通过银行」不是提单的天然属性，是跟<b>结算方式</b>绑定的。老客户走 T/T 预付或赊销，提单直接快递过去，银行根本不参与。</div>`},
+ {t:'答题句（Step 1 直接抄）',tag:'公式',b:`<p><i>"The bill of lading is a document of title. By routing it through the banks, the seller retains control over the goods until payment is made or secured, while the buyer obtains the documents only against payment or acceptance. The bank therefore acts as a neutral intermediary bridging the mutual distrust between the parties, and it deals with documents only, not with goods."</i></p>
+<p>再补一句区分托收和信用证：<i>"Under a documentary collection the bank merely passes on the documents and gives no payment undertaking; under a documentary credit the issuing bank undertakes to pay against complying documents, thereby substituting its own credit for that of the buyer."</i></p>`}
 ]}
 
 ]}
