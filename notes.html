@@ -102,6 +102,7 @@
   svg.flow .tx{fill:var(--text);font-size:17px;font-weight:600}
   svg.flow .ts{fill:var(--sub);font-size:13px}
   svg.flow .n{fill:var(--warn);font-size:14px;font-weight:700}
+  svg.flow .lot{fill:var(--accent);font-size:15px;letter-spacing:.3px}
   .caret{color:var(--sub);font-size:.7rem;transition:transform .2s;margin-top:5px}
   .card.open .caret{transform:rotate(90deg)}
   .body{display:none;padding:0 14px 14px;font-size:.86rem;color:var(--text)}
@@ -1269,44 +1270,42 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]},
 {t:'⑱ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
  {t:'一张图看懂单据流转（D/P 托收）',tag:'框架',b:`<p>先看图，再看下面六步。上排走单据，下排走货——<b>两层的交汇点就是银行和提单</b>。</p>
-<svg class="flow" viewBox="0 0 760 520" role="img" aria-label="国际贸易单据流转图">
+<svg class="flow" viewBox="0 0 760 470" role="img" aria-label="国际贸易单据流转图">
   <title>单据走银行，货物走船</title>
   <defs>
-    <marker id="fArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path class="acc" d="M0,0 L10,5 L0,10 Z"/>
-    </marker>
-    <marker id="fArrowW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path class="wr" d="M0,0 L10,5 L0,10 Z"/>
-    </marker>
+    <marker id="fArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="acc" d="M0,0 L10,5 L0,10 Z"/></marker>
+    <marker id="fArrowW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="wr" d="M0,0 L10,5 L0,10 Z"/></marker>
   </defs>
   <text class="ts" x="380" y="34" text-anchor="middle">上排：单据走银行　下排：货物走船</text>
-  <rect class="box" x="55" y="64" width="140" height="66" rx="10"/>
-  <text class="tx" x="125" y="93" text-anchor="middle">Seller 卖方</text>
-  <text class="ts" x="125" y="114" text-anchor="middle">出口商</text>
-  <rect class="box" x="225" y="64" width="140" height="66" rx="10"/>
-  <text class="tx" x="295" y="93" text-anchor="middle">Seller's Bank</text>
-  <text class="ts" x="295" y="114" text-anchor="middle">托收行</text>
-  <rect class="box" x="395" y="64" width="140" height="66" rx="10"/>
-  <text class="tx" x="465" y="93" text-anchor="middle">Buyer's Bank</text>
-  <text class="ts" x="465" y="114" text-anchor="middle">代收行</text>
-  <rect class="box" x="565" y="64" width="140" height="66" rx="10"/>
-  <text class="tx" x="635" y="93" text-anchor="middle">Buyer 买方</text>
-  <text class="ts" x="635" y="114" text-anchor="middle">进口商</text>
-  <rect class="box" x="305" y="390" width="150" height="72" rx="10"/>
-  <text class="tx" x="380" y="420" text-anchor="middle">Carrier 船公司</text>
-  <text class="ts" x="380" y="441" text-anchor="middle">货物在海上</text>
-  <line class="ln" x1="195" y1="97" x2="219" y2="97" marker-end="url(#fArrow)"/>
-  <text class="n" x="207" y="87" text-anchor="middle">②</text>
-  <line class="ln" x1="365" y1="88" x2="389" y2="88" marker-end="url(#fArrow)"/>
-  <text class="n" x="377" y="78" text-anchor="middle">③</text>
-  <line class="ln" x1="395" y1="108" x2="371" y2="108" marker-end="url(#fArrow)"/>
+  <rect class="box" x="45" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="115" y="93" text-anchor="middle">Seller 卖方</text>
+  <text class="ts" x="115" y="114" text-anchor="middle">出口商</text>
+  <rect class="box" x="215" y="64" width="130" height="66" rx="10"/>
+  <text class="tx" x="280" y="93" text-anchor="middle">Seller's Bank</text>
+  <text class="ts" x="280" y="114" text-anchor="middle">托收行</text>
+  <rect class="box" x="415" y="64" width="130" height="66" rx="10"/>
+  <text class="tx" x="480" y="93" text-anchor="middle">Buyer's Bank</text>
+  <text class="ts" x="480" y="114" text-anchor="middle">代收行</text>
+  <rect class="box" x="575" y="64" width="140" height="66" rx="10"/>
+  <text class="tx" x="645" y="93" text-anchor="middle">Buyer 买方</text>
+  <text class="ts" x="645" y="114" text-anchor="middle">进口商</text>
+  <line class="ln" x1="185" y1="97" x2="209" y2="97" marker-end="url(#fArrow)"/>
+  <text class="n" x="197" y="86" text-anchor="middle">②</text>
+  <line class="ln" x1="345" y1="88" x2="409" y2="88" marker-end="url(#fArrow)"/>
+  <text class="n" x="377" y="77" text-anchor="middle">③</text>
+  <line class="ln" x1="415" y1="108" x2="351" y2="108" marker-end="url(#fArrow)"/>
   <text class="n" x="383" y="124" text-anchor="middle">④</text>
-  <line class="ln" x1="535" y1="97" x2="559" y2="97" marker-end="url(#fArrow)"/>
-  <text class="n" x="547" y="87" text-anchor="middle">⑤</text>
-  <path class="lng" d="M125 130 L125 426 L299 426" marker-end="url(#fArrowW)"/>
-  <text class="n" x="212" y="416" text-anchor="middle">①</text>
-  <path class="ln" d="M635 130 L635 400 L461 400" marker-end="url(#fArrow)"/>
-  <text class="n" x="548" y="390" text-anchor="middle">⑥</text>
+  <line class="ln" x1="545" y1="97" x2="569" y2="97" marker-end="url(#fArrow)"/>
+  <text class="n" x="557" y="86" text-anchor="middle">⑤</text>
+  <path class="lng" d="M115 130 L115 372 L299 372" marker-end="url(#fArrowW)"/>
+  <text class="n" x="207" y="362" text-anchor="middle">①</text>
+  <path class="ln" d="M645 130 L645 352 L461 352" marker-end="url(#fArrow)"/>
+  <text class="n" x="553" y="342" text-anchor="middle">⑥</text>
+  <text class="lot" x="380" y="222" text-anchor="middle">B/L = document of title</text>
+  <text class="ts" x="380" y="244" text-anchor="middle">谁持正本，谁提货</text>
+  <rect class="box" x="305" y="330" width="150" height="72" rx="10"/>
+  <text class="tx" x="380" y="360" text-anchor="middle">Carrier 船公司</text>
+  <text class="ts" x="380" y="381" text-anchor="middle">货物在海上</text>
 </svg>
 <ol style="padding-left:18px;font-size:.82rem">
 <li><b>卖方发货</b>：货交给承运人，承运人签发 <b>正本 B/L</b> 给卖方——货开始走船。</li>
