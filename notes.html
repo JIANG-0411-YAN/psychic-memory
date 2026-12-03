@@ -579,7 +579,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]}
 ]}
 ,
-{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–7 + Week 9（反垄断/管辖/破产清盘 + 国际贸易结算）· 考试就是「三步法 + 条文号」',chapters:[
+{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–8 + Week 9（反垄断/管辖/破产清盘/金融犯罪 + 国际贸易结算）· 考试就是「三步法 + 条文号」',chapters:[
 {t:'⓪ 先看这个：这门课的答题公式',pts:[
  {t:'三步法（老师要的格式，照抄）',tag:'公式',b:`<p><b>Legal issue</b>: Whether ……?</p>
 <p><b>Step 1 — Explain the law</b><br>According to ______（条文 / 判例）……（把规则用自己的话讲清楚）</p>
@@ -1707,7 +1707,210 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <tr><td><b>5 名</b></td><td>清算委员会里债权人代表的上限</td></tr></table>
 <div class="tip">考前十分钟只看这张表。清盘题的失分九成不是不懂法理，是数字记串——尤其<b>7 / 14 / 15 / 28</b> 这四个。</div>`}
 ]},
-{t:'㉝ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
+{t:'㉝ Week 8｜金融犯罪总图 + 内幕交易（CJA 1993）的五个要件',pts:[
+ {t:'这门课要判的四种「坏行为」，先分清谁管谁',tag:'框架',b:`<table><tr><th>行为</th><th>性质</th><th>法律依据</th><th>一句话</th></tr>
+<tr><td><b>Insider dealing</b> 内幕交易</td><td><b>刑事</b></td><td>Criminal Justice Act 1993, s52</td><td>拿着内幕信息去交易、怂恿别人交易、或泄露出去</td></tr>
+<tr><td><b>Money laundering</b> 洗钱</td><td><b>刑事</b></td><td>Proceeds of Crime Act 2002（POCA）</td><td>把犯罪所得洗成看起来合法的钱</td></tr>
+<tr><td><b>Fraudulent trading</b> 欺诈交易</td><td><b>刑事 ＋ 民事</b></td><td>CA 2006 s993（刑）／IA 1986 s213（民）</td><td>以欺诈债权人的<b>意图</b>经营</td></tr>
+<tr><td><b>Wrongful trading</b> 过失交易</td><td><b>仅民事</b></td><td>IA 1986 s214</td><td><b>应当知道</b>没救了还继续交易</td></tr></table>
+<div class="tip">这张表是 Week 8 的全部骨架。考试的判断题基本都在问「这是刑事还是民事」「这属于哪一类」，把这四行背住，一半的分已经到手。</div>
+<div class="warn">最容易错的一对：<b>fraudulent 要证明 intent（故意骗），wrongful 不用证明故意，只要能证明「应当知道」。</b>所以 fraudulent 极难证成，实务里九成走 wrongful。</div>`},
+ {t:'内幕交易的定义：一句话四个成分',tag:'考点',b:`<p><b>CJA 1993, s52</b>：<i>Insider dealing is dealing in securities while in possession of inside information as an insider, the securities being price-affected by the information.</i></p>
+<table><tr><th>成分</th><th>要证明什么</th></tr>
+<tr><td>① <b>inside information</b></td><td>信息本身符合「内幕信息」的定义</td></tr>
+<tr><td>② <b>as an insider</b></td><td>持有人是「内幕人」（来源合法但受限制，或从内幕人处获得）</td></tr>
+<tr><td>③ <b>dealing</b></td><td>做了买卖（或约定买卖）的行为</td></tr>
+<tr><td>④ <b>price-affected</b></td><td>该证券的价格会因这条信息而变动</td></tr></table>
+<div class="tip">答题时把四个成分拆开逐个套事实，比笼统说「他用了内幕信息」得分高得多。少一个成分，罪就不成立。</div>`},
+ {t:'Inside information：两个限定条件',tag:'考点',b:`<p><b>Inside information</b> = 关于<b>特定发行人</b>的、<b>价格敏感</b>的信息（price-sensitive information relating to a particular issuer of securities that are price-affected），<b>而不是关于证券整体</b>的信息。</p>
+<table><tr><th>条件</th><th>含义</th><th>反例</th></tr>
+<tr><td><b>Specific or precise</b></td><td>具体或精确</td><td>「某行业前景不错」——太泛，不算</td></tr>
+<tr><td><b>Significant effect on price</b></td><td>会对价格产生显著影响</td><td>「公司换了保洁供应商」——不影响股价</td></tr></table>
+<div class="warn">「not to securities generally」这半句很关键：<b>影响整个市场的宏观信息不是内幕信息</b>，必须是针对某一家发行人的。考题常拿「央行要降息」来干扰。</div>`},
+ {t:'谁是 insider：两条来源通道',tag:'考点',b:`<p>依 CJA，某人持有内幕信息且<b>知道</b>它是内幕信息、且<b>知道</b>自己是从 inside source 得到的，就是 insider。来源有两条：</p>
+<table><tr><th>通道</th><th>内容</th></tr>
+<tr><td>① <b>身份</b></td><td>作为证券发行人的 <b>director、employee 或 shareholder</b></td></tr>
+<tr><td>② <b>职务/职业/关系的接触</b></td><td>因为 employment、office、profession 而接触到的——包括<b>朋友、家庭成员</b></td></tr></table>
+<p><b>作业第 1 题</b>的答案就在这里：<b>auditor（审计师）是 insider</b>，因为是通过 employment / office / profession 接触到信息；<b>供应商、客户不是</b>。</p>
+<div class="tip">判断口诀：问「他凭什么能看到这条信息」。凭职位、凭专业职务、凭跟内幕人的私人关系 → insider；凭「我只是跟他做生意」→ 不是。</div>`}
+]},
+{t:'㉞ Week 8｜三种被禁止的行为：Fabiana &amp; Walid 案逐个判',pts:[
+ {t:'案情（考试会拿它当模板）',tag:'案例',b:`<p><b>Fabiana Abdel-Malek</b> 是投行 <b>UBS AG</b> 伦敦办公室的<b>高级合规官</b>（senior compliance officer）。她的合规岗位覆盖投行业务，因此被信任可以接触 UBS 合规系统里关于潜在并购交易的价格敏感信息——系统里存着 UBS 正在争取或正在做的所有并购项目。</p>
+<p>她明知披露内幕信息受限，仍在系统里检索，取得<b>五家公司拟被收购</b>的内幕信息；跨越多个交易、持续相当长的时间反复访问，把合规系统里的内容复制、打印成文件，然后交给她的<b>家族朋友 Walid Choucair</b>——一名经验丰富的日内交易者，用预付费手机联系。</p>
+<p><b>Walid</b> 通过<b>差价合约（CFDs）</b>交易这些目标公司的股票，用的是英属维尔京群岛公司名义开立、交易地址在瑞士的账户，获利约 <b>£1.4 million</b>。</p>
+<div class="tip">记住三个细节即可：<b>合规官</b>（职务接触）、<b>家族朋友</b>（第二条通道）、<b>CFD</b>（属于 derivatives，仍受 CJA 管辖）。</div>`},
+ {t:'三种行为（Action 1 / 2 / 3），控方证明其一即可',tag:'考点',b:`<table><tr><th>#</th><th>行为</th><th>本案是否成立</th></tr>
+<tr><td><b>Action 1</b></td><td>Dealt in price-affected securities on a regulated market（在受监管市场买卖受价格影响的证券）</td><td>Fabiana：<b>没有</b>（她只检索、打印、交付）；Walid：<b>有</b>（用 CFD 交易目标公司股票）</td></tr>
+<tr><td><b>Action 2</b></td><td>Encouraged another to deal（怂恿他人交易）</td><td>Fabiana：<b>不确定</b>——但如果她说「我不能告诉你为什么，现在正是买这五家公司股票的好时机」，就<b>构成</b></td></tr>
+<tr><td><b>Action 3</b></td><td>Disclosed the information other than in the proper performance of employment / office / profession（在正当履职之外披露信息）</td><td>Fabiana：<b>有</b>——反复检索、跨多个交易、持续期间长、复制打印并交给 Walid</td></tr></table>
+<p><b>Dealing 的定义</b>：<i>acquiring or disposing of, or agreeing to acquire or dispose of, relevant securities, whether directly or through an agent or nominee or a person acting according to direction.</i></p>
+<div class="warn">Action 2 与 Action 3 的分界要想清楚：<b>泄露（disclose）是把信息给出去；怂恿（encourage）是让对方去交易。</b>只说「现在适合买」而不说原因，就是典型的 encourage——法院看的不是你知道多少，而是你做了什么。</div>`},
+ {t:'Securities 的范围：为什么 CFD 也算',tag:'考点',b:`<p><b>Securities include</b>：shares（股票）＋ associated derivatives（相关衍生品）＋ debt securities（债券）＋ warrants（认股权证）。</p>
+<p><b>CFD（Contract for Difference，差价合约）</b>属于 <b>derivatives</b>，所以 Walid 用 CFD 交易目标公司股票，落在 CJA 的证券范围内。</p>
+<div class="tip">这是本案的「技术挡箭牌」：辩方常辩「我没买股票，我买的是合约」。答案就一句——<b>derivatives are expressly included</b>。</div>`},
+ {t:'本案的结论与量刑（数字要记）',tag:'案例',b:`<p><b>Fabiana</b>：insider（合规官，职务接触）＋ 实施 Action 3（不正当披露）。她<b>没有</b>自己交易，所以 Action 1 不成立。</p>
+<p><b>Walid</b>：通过 Fabiana 这个 inside source 获得信息 → 也是 insider；实施 Action 1（dealing）。</p>
+<p><b>2019-06-27 判决</b>：Fabiana Abdel-Malek 因五项内幕交易罪被判 <b>3 年监禁</b>；Walid Choucair 同样 <b>3 年监禁</b>，并被命令<b>没收 £3.9 million</b>。</p>
+<p><b>法定最高刑</b>：<b>7 年监禁和/或无限额罚款</b>（maximum penalties given by the statute）。</p>
+<div class="warn">「没收 £3.9m」与「获利 £1.4m」不是一回事——confiscation 按犯罪所得计算，可以远超实际获利。答题时别把两个数写成同一个。</div>`}
+]},
+{t:'㉟ Week 8｜内幕交易的抗辩、刑罚，与中国证券法对照',pts:[
+ {t:'General defences：披露方与交易方各有一套',tag:'考点',b:`<table><tr><th>谁</th><th>可用的抗辩</th></tr>
+<tr><td><b>披露方</b>（Fabiana 这类）</td><td>① 他<b>没有预期</b>任何人会去交易；② 虽然预期有人交易，但<b>不预期</b>会有利润或避免损失</td></tr>
+<tr><td><b>交易方</b>（Walid 这类）</td><td>① 不预期会有利润或避免损失；② <b>有合理理由相信</b>该信息已被充分广泛披露，以致参与者不会因持有它而处于优势；③ 即使没有这条信息，<b>他也会做同样的交易</b></td></tr></table>
+<div class="tip">抗辩的灵魂是<b>主观预期</b>（expectation），不是客观结果。所以举证方向是「我当时怎么想的、有什么客观依据支持这个想法」。</div>
+<div class="warn">第 ③ 项（would have traded anyway）是交易方最好用的抗辩，但门槛很高：要能证明<b>本来就有独立交易计划</b>（比如事先的书面指令、长期策略）。光说「我本来就想买」不算。</div>`},
+ {t:'英国法 vs 中国法：条文与罚则对照',tag:'考点',b:`<table><tr><th></th><th>英国 CJA 1993</th><th>中国《证券法》（2020）</th></tr>
+<tr><td>禁止性条文</td><td>s52</td><td><b>第 53 条</b>：内幕信息知情人与非法获取内幕信息的人，在内幕信息公开前不得<b>买卖</b>该公司证券、<b>泄露</b>该信息，或<b>建议他人</b>买卖</td></tr>
+<tr><td>罚则</td><td>最高 <b>7 年</b>监禁和/或无限额罚款</td><td><b>第 191 条</b>：责令依法处理非法持有的证券，<b>没收违法所得</b>，并处违法所得 <b>1–10 倍</b>罚款；无违法所得或不足 50 万元的，罚 <b>50 万–500 万</b>；单位实施的，对直接负责的主管人员与其他直接责任人员警告，并各罚 <b>20 万–200 万</b>；证监会工作人员从重</td></tr>
+<tr><td>结构差异</td><td>以<b>监禁</b>为核心，罚金无上限</td><td>以<b>倍数罚款</b>为核心（按违法所得倍数），另有行政处理</td></tr></table>
+<div class="tip">比较题得分点：<b>英国走刑事、以自由刑为主；中国走行政处罚＋倍数罚款，刑事另由刑法处理。</b>把「倍数罚 vs 自由刑」这层结构写出来，比背数字值钱。</div>`},
+ {t:'为什么内幕交易要被定罪（论述题用）',tag:'考点',b:`<ul style="padding-left:18px"><li><b>市场信心</b>：如果内部人可以稳赚，外部投资者会退出，市场失去价格发现功能</li><li><b>信息平等</b>：内幕交易把「信息优势」变现，等于对不知情交易者的隐性征税</li><li><b>代理问题</b>：信息本是公司的财产，内幕人拿它牟利，是对公司机会的侵占（与 s175 同源）</li></ul>
+<div class="tip">写论述题时把内幕交易和 Week 5 的 s175（不得侵占公司的 property / information / opportunity）连起来——这是同一条法理在两个法域的投影，老师会知道你读通了。</div>`}
+]},
+{t:'㊱ Week 8｜Fraudulent trading vs Wrongful trading：这门课最容易混的一对',pts:[
+ {t:'一张表分清（作业第 2 题就考这个）',tag:'框架',b:`<table><tr><th></th><th>Fraudulent trading</th><th>Wrongful trading</th></tr>
+<tr><td>法条</td><td><b>CA 2006 s993</b>（刑事）；<b>IA 1986 s213</b>（民事）</td><td><b>IA 1986 s214</b>（仅民事）</td></tr>
+<tr><td>要不要证明<b>故意</b></td><td><b>要</b>——intent to defraud / fraudulent purpose</td><td><b>不要</b>——只要「知道或应当知道」没救了</td></tr>
+<tr><td>性质</td><td><b>刑事＋民事</b></td><td><b>只有民事</b></td></tr>
+<tr><td>能否在清算外追</td><td>能（s993 不论公司是否／正在清算）</td><td>不能——<b>只在破产程序（清算或管理）中发现</b></td></tr>
+<tr><td>证明难度</td><td><b>extremely difficult</b></td><td>相对可行</td></tr>
+<tr><td>处罚</td><td>s993：经公诉定罪 <b>10 年</b>监禁或罚款（或两者）；s213：向公司资产<b>作出贡献</b></td><td>向公司资产作出贡献 ＋ CDDA 1986 s10 <b>取消资格最长 15 年</b></td></tr></table>
+<div class="warn">判断题的三个固定答案：<b>「要证明故意」→ fraudulent；「只是民事违法」→ wrongful；「内幕交易是刑事」→ True；「wrongful trading 是刑事」→ False。</b></div>
+<div class="tip">记忆钩子：<b>fraud 里有「骗」，骗要用心（intent）；wrongful 里没有骗，只有「不该继续还继续」。</b></div>`},
+ {t:'Fraudulent trading 的三条认定要点',tag:'考点',b:`<ol style="padding-left:18px">
+<li>只有<b>做决定</b>或<b>实际参与</b>经营的人负责（决策者与积极参与者）</li>
+<li><b>"Carrying on business"</b> 可以是一次单一交易，也包括<b>单纯清偿债务</b>（不限于签订贸易合同）</li>
+<li>不只针对欺骗债权人，也包括<b>为任何种类的欺诈目的</b>经营业务</li></ol>
+<div class="warn">判断题：<b>「只有董事才能构成民事欺诈交易」→ False。</b>s213 说的是 any person who were <b>knowingly parties</b>，外部人只要明知并参与，也要担责。</div>`},
+ {t:'R v Grantham (1984)：intent to defraud 怎么证',tag:'案例',b:`<p><b>Facts</b>：Grantham 依 IA 1986 s213（当时是 s332）被控欺诈交易。法官指示陪审团：如果他<b>取得信用时明知没有良好理由相信</b>公司到期能偿还该债务，就可以认定不诚实与欺诈意图。他被定罪，上诉称法官误导陪审团。</p>
+<p><b>Issue</b>：法官就不诚实与欺诈债权人意图的指示是否正确？</p>
+<p><b>Held</b>：指示无误。依 <b>Welham v DPP [1961] AC 103</b>，在 s332（现 s213）下，只要证明<b>意图不诚实地损害债权人的受偿</b>，intent to defraud 即成立。</p>
+<p><b>Significance</b>：<b>董事明知没有合理理由期待公司能偿还债务，仍然取得信用 → 具有欺诈债权人的意图。</b></p>
+<div class="tip">这个案子把「intent」从「想骗钱」降到了「明知还不了还去借」——所以 fraudulent trading 的 intent 不必证明他想卷款跑路，<b>只要能证明他知道还不上还继续拿信用</b>。答题时把这一句写出来，就够了。</div>`}
+]},
+{t:'㊲ Week 8｜Wrongful trading 的完整要件 + Ralls Builders 案',pts:[
+ {t:'s214 的四要件（背条文结构）',tag:'公式',b:`<p><b>s214(2)</b> — 对某人适用，须同时满足：</p>
+<ol style="padding-left:18px">
+<li><b>(a)</b> 公司已进入 <b>insolvent liquidation</b></li>
+<li><b>(b)</b> 在清算开始前<b>某个时点</b>，该人<b>知道或应当得出结论</b>：公司没有<b>合理前景</b>（no reasonable prospect）避免进入 insolvent liquidation</li>
+<li><b>(c)</b> 该人<b>当时是董事</b></li></ol>
+<p><b>s214(3) — 唯一抗辩</b>：在 (b) 条件首次对他满足之后，他采取了<b>应当采取的每一步</b>（took every step），以<b>最小化对公司债权人的潜在损失</b>。</p>
+<p><b>s214(6A)</b>：公司在其资产不足以清偿债务、其他负债及管理程序费用时进入 administration，即视为<b>insolvent administration</b>。</p>
+<div class="warn">(b) 的时间点是全案的关键：<b>不是清算那天，而是「他当时就知道或应当知道」的那一天。</b>Ralls Builders 里这个日子是 <b>2010-08-31</b>，而 administration 是 10-13——中间这六周半的亏损，就是他可能被追的范围。</div>`},
+ {t:'判断标准：客观为准，专业加码',tag:'考点',b:`<table><tr><th>标准</th><th>内容</th><th>性质</th></tr>
+<tr><td><b>基准（objective）</b></td><td>a reasonably diligent director having the general knowledge, skill and experience that would reasonably be expected of a person <b>carrying out the same functions</b> as that director</td><td><b>客观</b>——同岗位的合理勤勉董事应达到的底线</td></tr>
+<tr><td><b>加码（subjective）</b></td><td>若该董事有<b>专门知识、技能或经验</b>（例如他是财务会计师），就按那个更高的标准要求他</td><td><b>主观</b>——他实际具备的更高能力</td></tr></table>
+<p><b>上市公司 vs 小公司</b>：<b>不是同一标准</b>。上市公司董事的胜任标准<b>高于</b>小公司董事。</p>
+<div class="tip">这段与 Week 5 的 s174 完全同构（客观基准＋主观加码）。答 wrongful trading 的题，把 s174 的双重标准搬过来，只是把「对公司」换成「对债权人」。</div>`},
+ {t:'Ralls Builders：为什么抗辩不成立',tag:'案例',b:`<p><b>Facts</b>：清算人申请宣告 Ralls Builders Limited 的董事构成 wrongful trading。</p>
+<table><tr><th>节点</th><th>事实</th></tr>
+<tr><td><b>2010-08-31</b></td><td>董事<b>已知（或应当知道）</b>没有合理前景避免 insolvent liquidation</td></tr>
+<tr><td><b>2010-10-13</b></td><td>公司进入 <b>administration</b>，其后转入 liquidation</td></tr>
+<tr><td>期间做了什么</td><td>继续交易，指望在（历来繁忙的）夏季把<b>接近完工的项目</b>做出更好回报；同时与一位潜在投资人谈判，<b>最终失败</b></td></tr>
+<tr><td>债权人结果</td><td><b>部分</b>债权人（包括公司的银行）获偿，<b>其他债权人未获偿</b></td></tr></table>
+<p><b>争点一</b>：董事是否知道或应当知道没有合理前景？<b>Yes</b>——以 2010-08-31 为界。</p>
+<p><b>争点二</b>：他们是否采取了「every step」以最小化债权人损失（s214(3) 抗辩）？<b>No</b>——继续交易只是<b>希望</b>好转，并寄望一个最终失败的融资；而且<b>选择性清偿</b>（付了银行、没付其他债权人）恰好证明没有把债权人作为整体对待。</p>
+<p><b>结论</b>：构成 wrongful trading。</p>
+<div class="warn">「我们是想让公司好起来」不是抗辩。s214(3) 要的是<b>为债权人减少损失的具体步骤</b>，不是良好的愿望。<b>选择性清偿个别债权人</b>在这里是最致命的证据。</div>`},
+ {t:'被认定后的两个后果（seminar 第 2 问）',tag:'考点',b:`<ol style="padding-left:18px">
+<li>依 <b>s214</b>，法院可命令该董事<b>向公司资产作出贡献</b>（such contribution as the court thinks proper）</li>
+<li>并可依 <b>CDDA 1986 s10</b> 作出<b>取消资格令</b>，最长 <b>15 年</b></li></ol>
+<p>CDDA 1986 s10 的标题就叫 <b>Participation in wrongful trading</b>：当法院依 IA 1986 <b>s213 或 s214</b> 作出某人须向公司资产作出贡献的宣告时，法院<b>可自行</b>（不论有无申请）对其作出取消资格令，最长 <b>15 年</b>。</p>
+<div class="tip">作业第 4 题问「s10 适用于 fraudulent 还是 wrongful」——答案是 <b>wrongful</b>（因为 s10 的标题与内容都指向 s214；虽然条文也提到 s213，但课程要求的是 wrongful trading 这一侧）。写的时候把「s213 或 s214」都写出来最稳。</div>`},
+ {t:'给董事的合规建议（seminar 第 3 问）',tag:'考点',b:`<ul style="padding-left:18px">
+<li><b>平等对待债权人</b>——不要选择性清偿某些债权人</li>
+<li><b>立即寻求专业意见</b>（会计师、破产执业人）</li>
+<li><b>定期复核公司财务状况</b>，掌握商业压力与整体状态</li>
+<li>一旦意识到没有合理前景，<b>立刻采取每一个能减少债权人损失的步骤</b>，并留好记录</li></ul>
+<div class="tip">答题句：<i>Directors facing potential administration or insolvent liquidation should ensure they treat creditors equally and take professional advice, or risk being unable to establish a defence under s214(3).</i></div>`},
+ {t:'典型触发行为清单（课件给的那八条）',tag:'考点',b:`<ul style="padding-left:18px">
+<li>未向 Companies House 提交经审计的或年度账目</li>
+<li>未提交 annual return</li>
+<li>公司已无偿付能力仍与其他公司交易</li>
+<li><b>故意或明知地累积债务</b></li>
+<li>在其他债权人未获偿时，<b>先偿还董事向公司的借款</b></li>
+<li>在「无合理前景」偿付债权人的情况下仍向供应商赊账取货</li>
+<li>明知产品或服务<b>根本无法交付</b>仍收取客户定金</li></ul>
+<div class="warn">这七条是「检方用来证明他应当知道」的间接证据。考试给一堆事实让你判断，就按这个清单逐条勾——勾到三条以上，基本可以断 wrongful trading。</div>`}
+]},
+{t:'㊳ Week 8｜洗钱：三阶段 + POCA 2002 三类罪 + MLR 2017',pts:[
+ {t:'定义与三阶段',tag:'框架',b:`<p><b>Money laundering</b>：试图让<b>犯罪所得看起来体面合法</b>的一切活动——改变资金的表面来源与所有权，使其看起来是合法取得的。说白一点：<b>把「黑钱」洗成「白钱」</b>，这是对国家利益的侵害。</p>
+<table><tr><th>阶段</th><th>英文</th><th>做什么</th><th>例子</th></tr>
+<tr><td>① 放置</td><td><b>Placement</b></td><td>把犯罪所得的<b>初次处置</b>——投入合法业务或银行体系</td><td>现金存入、买餐厅、买出租房产</td></tr>
+<tr><td>② 分层</td><td><b>Layering</b></td><td>转移资金、<b>掩盖原始来源</b></td><td>离岸账户层层转账、虚假投资</td></tr>
+<tr><td>③ 整合</td><td><b>Integration</b></td><td>钱以合法收入的面目回到经济中</td><td>餐厅「营业收入」、房产租金</td></tr></table>
+<p><b>作业第 3 题</b>：initial disposal of proceeds → <b>Placement</b>；disguise the original source → <b>Layering</b>。</p>
+<div class="tip">三阶段记成「<b>放进去 → 搅浑 → 拿出来用</b>」。考试给一个事实让你判阶段，就问一句：这步是在「入水」「搅水」还是「取水」。</div>`},
+ {t:'POCA 2002 的三类罪（刑期要记）',tag:'考点',b:`<table><tr><th>罪名</th><th>内容</th><th>刑罚</th></tr>
+<tr><td><b>① Laundering</b></td><td>取得、占有或使用犯罪行为的所得；或协助他人保留犯罪所得；或隐匿、伪装、转换、转移、移除 criminal property</td><td><b>14 年</b>监禁 ＋ 罚款；<b>无 de minimis 门槛</b></td></tr>
+<tr><td><b>② Failure to report</b></td><td>未披露对洗钱的<b>知情或怀疑</b></td><td><b>5 年</b>监禁 ＋ 罚款</td></tr>
+<tr><td><b>③ Tipping off</b></td><td>向任何人披露信息，而该披露<b>可能妨碍调查</b></td><td><b>5 年</b>监禁 ＋ 罚款；抗辩：不知道该披露会妨碍调查</td></tr></table>
+<p><b>课件原问</b>：作为会计，你最该担心哪一个？→ <b>Failure to report</b>。因为会计天天看账，最可能「看到可疑却没报」。</p>
+<div class="warn">「无 de minimis 门槛」这五个字要写出来：<b>金额再小也构成</b>。这与很多其他罪名不同，是 POCA 最锋利的地方。</div>`},
+ {t:'MLR 2017：五套制度 + 违反的后果',tag:'考点',b:`<p><b>Money Laundering Regulations 2017</b> 要求机构建立内部制度与程序，用以阻止犯罪人利用该机构洗钱或资助恐怖主义。要建的<b>五套</b>系统：</p>
+<ol style="padding-left:18px">
+<li><b>Risk management practices</b>（识别与评估洗钱风险）</li>
+<li><b>Internal control</b>（内部控制，含筛查员工识别能力）</li>
+<li><b>Customer due diligence</b>（客户尽职调查，高风险时用 <b>enhanced due diligence</b>）</li>
+<li><b>Reliance and record-keeping procedure</b>（依赖他人与记录保存）</li>
+<li><b>Monitoring and management of compliance</b>（合规监控与管理）</li></ol>
+<p><b>违反的后果</b>：构成刑事罪，最高 <b>2 年</b>监禁和/或<b>无限额罚款</b>；而且<b>不论是否实际发生了洗钱</b>，只要没建立这些措施就成立。</p>
+<div class="tip">注意 2 年 vs 上面那三个罪名 5 年、14 年——<b>MLR 2017 罚的是「制度没建好」，POCA 罚的是「钱真的洗了 / 该报没报 / 通风报信」</b>。两套法律的层级完全不同，别混。</div>`},
+ {t:'英国法清单 + 中美对照',tag:'框架',b:`<table><tr><th>法域</th><th>法律</th><th>要点</th></tr>
+<tr><td>英国（一路演进）</td><td>Drug Trafficking Offences Act 1986 → Criminal Justice Act 1993 → Terrorism Act 2000 → Anti-terrorism Crime and Security Act 2001 → <b>POCA 2002</b> → <b>MLR 2017</b></td><td>从「只管毒品钱」扩到「所有犯罪所得」</td></tr>
+<tr><td>美国</td><td><b>18 U.S.C. §1956</b></td><td>利用非法行为所得、经合法业务清洗 → 最高 <b>20 年</b>监禁</td></tr>
+<tr><td>中国</td><td><b>刑法第 191 条</b></td><td>明知是毒品犯罪、黑社会性质组织犯罪、走私犯罪的违法所得及收益而掩饰、隐瞒来源与性质：<b>5 年以下</b>有期徒刑或拘役，并处洗钱数额 <b>5%–20%</b> 罚金；情节严重 <b>5–10 年</b>并处 5%–20% 罚金</td></tr>
+<tr><td>中国（新）</td><td><b>《反洗钱法》</b>（2025-01-01 生效）</td><td>第六章 法律责任（第 51–62 条）</td></tr></table>
+<div class="warn">课件给的中国刑法 191 条是<b>旧表述</b>（上游犯罪仅限三类）。2020 年《刑法修正案（十一）》后，<b>「自洗钱」也入罪</b>，且删去了「明知」与三类上游犯罪的限定表述。考试按课件答，但如果想加一句「self-laundering 现亦入罪」，是加分项。</div>`},
+ {t:'其他常见洗钱手法（案例题可以引用）',tag:'考点',b:`<table><tr><th>手法</th><th>怎么做</th></tr>
+<tr><td><b>Fronting</b></td><td>用一家企业当<b>门面</b>把钱洗白</td></tr>
+<tr><td><b>Fake investments</b></td><td>以「买设备、发工资」为名把大额现金存进公司账户，实则只是暂存待处理；房产「投资」同理（大额现金投入定金、装修）</td></tr>
+<tr><td><b>Off-shore layering</b></td><td>钱经离岸账户绕行，规避在岸机关的调查权，多加一层交易以转移注意力</td></tr>
+<tr><td><b>Structuring</b></td><td>刻意把存款/取款<b>拆小</b>以规避银行申报（例：$30,000 拆成多日多笔存入）</td></tr>
+<tr><td><b>Cryptocurrency</b></td><td>用黑钱买币、卖出、再投入其他业务，产生「干净」收益</td></tr></table>
+<div class="tip">Michael 那个例子（$5m：买餐厅 ＋ 买出租房产，用经营收入洗白）就是 placement + integration 的组合，案子里出现这种描述，先标出这两段。</div>`}
+]},
+{t:'㊴ Week 8｜三个案例带答案 + 作业十题速查',pts:[
+ {t:'Standard Chartered Bank：£102.2 million 的罚单',tag:'案例',b:`<p><b>Facts</b>：2019 年 4 月，FCA 对渣打银行开出其<b>史上第二高</b>的罚单——<b>£102,163,200</b>，原因是反洗钱（AML）违规。识别与纠正洗钱风险方面存在<b>严重且长期</b>的缺陷。典型例子：<b>开立账户时存入 300 万阿联酋迪拉姆（约 £500,000）的现金，装在手提箱里</b>，且未核实资金来源。</p>
+<p><b>问题 1：MLR 2017 的哪几套系统没建好？</b></p>
+<ol style="padding-left:18px">
+<li><b>Customer due diligence</b>——尤其 <b>enhanced due diligence</b>：交易异常巨大或复杂、属于异常模式、或无明显经济目的时须加强；按风险等级识别并独立核实客户</li>
+<li><b>Risk management practices</b>——未正确识别与评估洗钱风险</li>
+<li><b>Internal control</b>——未筛查员工识别/发现洗钱的能力</li></ol>
+<p><b>问题 2：给什么建议？</b>使用 <b>enhanced due diligence</b>；采取<b>全行（whole firm）</b>的风险评估方法。</p>
+<div class="warn">「手提箱里的现金」这个细节一定要写进答案——它同时击穿 CDD（没核实来源）和 risk management（没识别风险）两套系统，是最好用的论证。</div>`},
+ {t:'Greg 与 Helen：内幕交易与洗钱的分界',tag:'案例',b:`<p><b>Facts</b>：Greg 与 Helen 都是 Huge Plc 的董事。Greg 另控制私有限公司 LMP Ltd（管理咨询业务），并持有 Jet Ltd 全部股份（投资业务）。他得知 Huge Plc 将<b>收购 Kop Plc</b> 后，安排 <b>Jet Ltd</b> 在伦敦证交所大量买入 Kop Plc 股票，收购公告后卖出大赚。之后安排 Jet Ltd 把这笔利润以「<b>虚构的咨询费</b>」名义转给 LMP Ltd，再以<b>分红</b>形式转到自己手里。Helen 得知后告诉他，她认为他犯了洗钱罪，会向当局举报；但她<b>决定不就内幕交易举报他</b>。</p>
+<table><tr><th></th><th>结论</th><th>理由</th></tr>
+<tr><td><b>Greg</b></td><td><b>Both（C）</b></td><td>① 作为 Huge Plc 董事 → insider，收购信息是 inside information，指示 Jet Ltd 买入 → <b>dealing</b>，违反 CJA 1993 构成内幕交易。② 卖出 Kop 股票的利润<b>来自犯罪</b>，他通过「咨询费」＋「分红」掩盖来源 → 构成<b>洗钱</b></td></tr>
+<tr><td><b>Helen</b></td><td><b>洗钱（F）</b></td><td>她把「我要就洗钱举报你」<b>告诉了 Greg</b> → <b>tipping off</b>（泄露可能妨碍调查的信息）。至于不举报内幕交易——<b>POCA 的强制报告义务只针对洗钱</b>，内幕交易不在其中，所以这部分不构成 failure to report</td></tr></table>
+<div class="tip">这道题的全部价值在那一句「<b>tipping off 只要说出口就成立</b>」——她甚至还没想好要不要举报，只要告知对方「我要举报你」，妨碍调查的风险就已经产生。这是反直觉的考点。</div>
+<div class="warn">别把 Helen 写成「Both」。她没有做内幕交易，也没参与洗钱本身；她犯的是<b>程序性</b>的 tipping off。这道题的答案就是 C 与 F。</div>`},
+ {t:'Uni-wealth Bank（作业第 10 题）',tag:'案例',b:`<p><b>Facts</b>：英国最大的贷款机构 Uni-wealth Bank 未向有关机关报告 <b>53,000 笔可疑交易</b>。银行称原因是<b>编码错误</b>，导致系统无法自动上报。</p>
+<p><b>员工犯了什么罪、什么罚</b>：<b>Failure to report</b>——未披露对洗钱的知情或怀疑（POCA 2002）；罚则 <b>5 年监禁和/或罚款</b>。</p>
+<p><b>建议银行做什么</b>：金融业机构应<b>定期检查</b>确保软件正常运行，并<b>主动寻求反洗钱与反欺诈合规方面的专业支持</b>。</p>
+<div class="tip">「技术故障」不是抗辩。POCA 下的 failure to report 是<b>结果型</b>义务——没报就是没报，系统出错属于内部控制失守，可能同时触发 MLR 2017 的责任。</div>`},
+ {t:'作业十题：直接对答案',tag:'例题',b:`<table><tr><th>#</th><th>题</th><th>答案</th></tr>
+<tr><td>1</td><td>下列哪个是 insider（审计师／供应商／客户）</td><td><b>Auditor</b>——通过 employment, office or profession 获得信息</td></tr>
+<tr><td>2</td><td>「须证明被告有意图」属于哪个；「只有民事违法」属于哪个</td><td>意图 → <b>Fraudulent</b>；仅民事 → <b>Wrongful</b>（<b>BC</b>）</td></tr>
+<tr><td>3</td><td>洗钱阶段匹配</td><td>初次处置 → <b>Placement</b>；掩盖原始来源 → <b>Layering</b></td></tr>
+<tr><td>4</td><td>CDDA 1986 s10 适用于哪种交易</td><td><b>Wrongful trading</b>；最长 <b>15 年</b>取消资格</td></tr>
+<tr><td>5</td><td>Insider dealing 是刑事犯罪 → T/F</td><td><b>True</b></td></tr>
+<tr><td>6</td><td>Wrongful trading 是刑事犯罪 → T/F</td><td><b>False</b>——仅民事</td></tr>
+<tr><td>7</td><td>什么是洗钱</td><td>使犯罪所得看起来合法：改变资金的表面来源与所有权，使其看起来是合法取得的</td></tr>
+<tr><td>8</td><td>哪个<b>不是</b>英国洗钱罪（tipping off／dealing in price affected securities／failure to report／concealing proceeds）</td><td><b>Dealing in price affected securities</b>——那是内幕交易</td></tr>
+<tr><td>9</td><td>哪两项与公司破产相关（wrongful trading／market abuse／false declaration of solvency／bribery）</td><td><b>Wrongful trading ＋ Making a false declaration of solvency</b></td></tr>
+<tr><td>10</td><td>Uni-wealth Bank：什么罪、什么罚、给什么建议</td><td>Failure to report；5 年监禁和/或罚款；定期检查系统 ＋ 主动寻求 AML 专业支持</td></tr></table>
+<div class="warn">第 9 题有个小坑：wrongful trading 严格说是<b>民事</b>，题目问的是「与破产相关的过错（offences connected with the insolvency of a company）」而非「刑事罪」，所以它入选。答题时如果被追问，补一句「wrongful trading is a civil wrong under s214」即可。</div>`},
+ {t:'清算中的其他犯罪：irregular trading 一类',tag:'考点',b:`<p>课件把它归在「公司清算中的犯罪行为」，考试常以判断题形式出现：</p>
+<ul style="padding-left:18px">
+<li><b>虚假的 declaration of solvency</b>（无合理依据而作偿付能力声明）→ <b>刑事</b>，罚金或监禁。<b>保护的是债权人</b>，不是成员</li>
+<li>只有<b>有偿付能力</b>时才可能走 <b>MVL</b>（members' voluntary winding up）——这条与 Week 7 直接相连</li>
+<li>declaration of solvency 由<b>董事</b>负责作出</li></ul>
+<div class="tip">为什么虚假声明要罚？因为它把公司送进了「不需要债权人插手」的程序，债权人因此失去监督机会。答题落点是<b>protect creditors</b>，写「保护股东」就错了。</div>
+<div class="warn">Week 7 有配套：MVL 的 declaration of solvency 无合理依据 → 董事构成刑事犯罪（CA 2006）。两处是一个知识点，考哪张卷都对得上。</div>`}
+]},
+{t:'㊵ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
  {t:'一张图看懂单据流转（D/P 托收）',tag:'框架',b:`<p>先看图，再看下面六步。上排走单据，下排走货——<b>两层的交汇点就是银行和提单</b>。</p>
 <svg class="flow" viewBox="0 0 760 470" role="img" aria-label="国际贸易单据流转图">
   <title>单据走银行，货物走船</title>
