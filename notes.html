@@ -579,7 +579,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]}
 ]}
 ,
-{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–5 + Week 9（国际贸易结算/单据）· 考试就是「三步法 + 条文号」',chapters:[
+{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–6 + Week 9（反垄断/管辖/共同企业 + 国际贸易结算）· 考试就是「三步法 + 条文号」',chapters:[
 {t:'⓪ 先看这个：这门课的答题公式',pts:[
  {t:'三步法（老师要的格式，照抄）',tag:'公式',b:`<p><b>Legal issue</b>: Whether ……?</p>
 <p><b>Step 1 — Explain the law</b><br>According to ______（条文 / 判例）……（把规则用自己的话讲清楚）</p>
@@ -1268,7 +1268,197 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <li>合伙人违反内部禁令签的合同，其他合伙人要不要担？→ <b>要</b>，Mercantile Credit，除非第三人知情</li></ol>
 <div class="tip">七问答不上任何一条，回去翻 ⑭⑮⑯ 对应那张表——这七个点覆盖了 Week 5 全部考点。</div>`}
 ]},
-{t:'⑱ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
+{t:'⑱ Week 6｜Sherman Act §1 vs §2：一张表分清',pts:[
+ {t:'两条腿管的是两件不同的事',tag:'框架',b:`<p><b>Sherman Antitrust Act of 1890</b> 只有两条腿，考试一上来先判「这行为是几条企业干的」，答案就出来了。</p>
+<table><tr><th></th><th>§1（15 U.S.C. §1）</th><th>§2（15 U.S.C. §2）</th></tr>
+<tr><td><b>管的动词</b></td><td>contract / combination / conspiracy <b>in restraint of trade</b></td><td>monopolize / attempt to monopolize / combine or conspire to monopolize</td></tr>
+<tr><td><b>几个主体</b></td><td><b>两个及以上</b>（合意是必备要件，单方行为不构成）</td><td><b>一个 dominant firm</b> 自己就能违反</td></tr>
+<tr><td><b>要证明什么</b></td><td>存在 agreement ＋ 该协议不合理地限制竞争</td><td>有 <b>power to control the price</b> ＋ <b>ability to exclude competitors from the market</b></td></tr>
+<tr><td><b>典型行为</b></td><td>价格固定、分割市场、联合抵制</td><td>discriminatory pricing、dumping（低于成本卖）、tying clause</td></tr>
+<tr><td><b>性质与刑责</b></td><td>felony：公司罚 ≤ $100,000,000，个人罚 ≤ $1,000,000 或 ≤ 10 年监禁或两者</td><td>同样是 felony，同一档刑责</td></tr></table>
+<div class="tip">记忆钩子：<b>§1 抓「拉帮结派」，§2 抓「一个人做太大」。</b>题里出现 two enterprises 同时定价 → 先想 §1；出现一家独大、把对手挤出市场 → §2。</div>`},
+ {t:'§1 默认 rule of reason，例外才是 per se',tag:'考点',b:`<p><b>Rule of reason</b>：法院 case-by-case 地看全部情形——市场结构、该行为的商业目的、实际效果——才决定这个限制是不是 unreasonable restraint。原告要证明 <b>antitrust injury</b>（对竞争的实质损害），不是只证明自己亏了钱。</p>
+<p><b>Per se violation</b>：某些行为「一眼就反竞争」，不需要做市场分析，直接进入 remedy 阶段。课件列的<b>四类</b>：</p>
+<table><tr><th>#</th><th>英文</th><th>长什么样</th></tr>
+<tr><td>1</td><td><b>Horizontal price fixing</b></td><td>同一层的竞争者（A│B）约定卖同一个价</td></tr>
+<tr><td>2</td><td><b>Vertical price fixing</b></td><td>上一层卖给下一层，条件是后者不得低于约定价转售（A→B→C）——<b>注：Leegin 后已改为 rule of reason，见下章</b></td></tr>
+<tr><td>3</td><td><b>Horizontal market division</b></td><td>竞争者约定互不进对方地盘（A 在加州、B 在纽约）</td></tr>
+<tr><td>4</td><td><b>Joint refusals to deal</b></td><td>group boycott，几家联合起来不跟某人做生意</td></tr></table>
+<p><b>classified as per se 的后果</b>：法院<b>不做</b> case-by-case 的 rule of reason 分析，<b>直接</b>考虑该案适当的 remedy。这一步是必考的问法（课件原题：What will be the consequences if the contract are classified as per se violations?）。</p>
+<div class="warn">两个最容易错的地方：① 把 per se 理解成「自动赔钱」——不是，是<b>跳过合理性分析</b>；② 以为 §1 只管美国国内——条文写的是 among the several States <b>or with foreign nations</b>，国际合同也管。</div>`},
+ {t:'interstate 还是 international：决定用哪套规则的第一个岔口',tag:'考点',b:`<p>§1 对 <b>interstate</b>（州际）交易里的某些联合行为可以直接定 per se；对发生在<b>境外、只影响外国市场</b>的行为，per se 规则不适用，要回到 rule of reason 看有没有影响美国市场。</p>
+<table><tr><th>情形</th><th>走哪条</th><th>为什么</th></tr>
+<tr><td>纽约公司 × 加州公司，约定全美售价</td><td><b>per se</b>（horizontal price fixing）</td><td>纯 interstate，属于四类之一</td></tr>
+<tr><td>纽约公司 × 法国公司，合同限制美国贸易</td><td><b>rule of reason</b>（先判管辖）</td><td>涉及 foreign commerce，要过 effects test / jurisdictional rule of reason</td></tr>
+<tr><td>两家外国公司，在境外分割境外市场，不影响美国</td><td>不违反 §1</td><td>既无美国市场损害，per se 也不适用</td></tr></table>
+<div class="tip">答题句式：<i>The conduct occurred abroad and was not intended to affect United States commerce; the per se rule is inappropriate where the conduct in question occurred in another country, so the arrangement must be assessed under the rule of reason.</i></div>`},
+ {t:'谁可以告：三支执法力量',tag:'考点',b:`<table><tr><th>主体</th><th>能做什么</th></tr>
+<tr><td>U.S. Department of Justice (DOJ)</td><td>对 egregious violations 提<b>刑事</b>诉讼</td></tr>
+<tr><td>Federal Trade Commission (FTC)</td><td>提<b>民事</b>诉讼，主要求 injunction，确保 compliance</td></tr>
+<tr><td>Private persons</td><td>自己起诉，可拿 <b>treble damages</b>（三倍赔偿）</td></tr></table>
+<p>反垄断法的立法目的（课件原话）：preserve competition、prevent any one business from dominating a single industry，逼企业 operate efficiently, keep prices down and keep quality up。</p>
+<div class="tip">Class discussion 常问「Facebook 输了谁受益」：受益的是消费者和市场——企业只能靠降价提质抢客户；受损的是被拆的业务和被限制的股东回报。</div>`}
+]},
+{t:'⑲ Week 6｜纵向价格维持：Dr. Miles → Leegin（作业第 1 题的原题）',pts:[
+ {t:'术语先对齐：RPM 是什么',tag:'框架',b:`<p><b>RPM = Resale Price Maintenance</b>（转售价格维持）。卖方（manufacturer）卖给零售商时约定：你不得低于某个价再卖出去。横向的（competitors 之间）叫 horizontal price fixing，纵向的（seller → buyer 之间）叫 vertical price fixing。</p>
+<table><tr><th>类型</th><th>谁跟谁</th><th>约定什么</th></tr>
+<tr><td>Vertical <b>minimum</b> RPM</td><td>厂商 → 零售商</td><td>不得低于 X 元转售（最常见，争议最大）</td></tr>
+<tr><td>Vertical <b>maximum</b> RPM</td><td>厂商 → 零售商</td><td>不得高于 X 元转售</td></tr></table>`},
+ {t:'三段判例史：per se → 部分放宽 → 全部放宽',tag:'案例',b:`<table><tr><th>年份</th><th>案例</th><th>结论</th></tr>
+<tr><td>1911</td><td><b>Dr. Miles Medical Co. v. John D. Park &amp; Sons Co.</b></td><td>最低转售价维持 = <b>per se unlawful</b>，此后近百年都是这条权威</td></tr>
+<tr><td>1997</td><td><b>State Oil Co. v. Khan</b>（522 U.S. 3）</td><td>只有 unreasonable restraints 才违法 → vertical <b>maximum</b> RPM 改按 rule of reason</td></tr>
+<tr><td>2007</td><td><b>Leegin Creative Leather Products, Inc. v. PSKS, Inc.</b>（551 U.S. 877）</td><td><b>推翻 Dr. Miles</b>：vertical <b>minimum</b> RPM 也改按 rule of reason</td></tr></table>
+<p><b>Leegin 的事实</b>：Leegin 做皮具，定了不许打折的定价政策；PSKS 打折卖，Leegin 断供，PSKS 反垄断起诉。</p>
+<p><b>Issue</b>：Should vertical minimum RPM continue to be treated as a per se violation of §1?</p>
+<p><b>Holding</b>：No. <i>"Dr. Miles should be overruled and ... vertical price restraints are to be judged by the rule of reason."</i></p>
+<p><b>Reasoning</b>：最低转售价有时有 <b>pro-competitive effects</b>——鼓励零售商提供售前服务、防止搭便车（free-riding）、促进 <b>interbrand competition</b>。一律视为非法不合适。</p>
+<p><b>Significance</b>：overruled 一个近百年的规则；从此只有 <b>horizontal</b> price fixing 还是 per se。</p>
+<div class="warn">这是本课<b>唯一一处「课件与现行法不一致」</b>：课件 Slide 4 把 vertical price fixing 列进 per se 四类，那是 Dr. Miles 时代的说法。考试两种答法都准备：<b>按课件答四类 per se</b>，但主动补一句 <i>"However, since Leegin (2007) vertical minimum RPM is judged under the rule of reason."</i>——这句是加分项，能证明你读了作业。</div>`},
+ {t:'作业第 1 题的完整答法（可直接背）',tag:'公式',b:`<p><b>问</b>：课本说 vertical price fixing 是 per se violation，这句话对美国联邦反垄断法准确吗？</p>
+<p><b>Step 1 — 说明法律（历史线）</b>：<i>Dr. Miles (1911)</i> established that minimum resale price maintenance was per se unlawful under §1 of the Sherman Act, and remained the governing authority for almost a century.</p>
+<p><b>Step 2 — 说明转折</b>：In <i>Leegin (2007)</i>, the Supreme Court expressly overruled <i>Dr. Miles</i> and held that vertical price restraints are to be judged by the rule of reason, because minimum resale price restrictions can have pro-competitive effects such as encouraging retailers to provide services and promoting interbrand competition.</p>
+<p><b>Step 3 — 结论</b>：The statement is therefore <b>no longer accurate</b> as a description of current U.S. federal antitrust law; vertical minimum RPM is judged under the rule of reason, while horizontal price fixing remains per se unlawful.</p>
+<div class="tip">三步法的关键不是背案例名，而是<b>把「旧规则 → 谁推翻的 → 现在是什么规则」写清</b>。只要少写 Direction，Step 3 就没落点。</div>`},
+ {t:'中国法这一块别跟着改：第 18 条仍是垄断协议',tag:'考点',b:`<p>《反垄断法》（2022）<b>第 18 条</b>：禁止经营者与交易相对人达成下列垄断协议——（一）固定向第三人转售商品的价格；（二）限定向第三人转售商品的<b>最低</b>价格；（三）执法机构认定的其他垄断协议。</p>
+<p>也就是说：美国把 vertical minimum RPM 放回 rule of reason，<b>中国法在条文层面仍把它列为被禁止的纵向垄断协议</b>（实务上可主张「不具有排除、限制竞争效果」抗辩，但那是抗辩，不是改成 rule of reason）。</p>
+<div class="warn">跨法域比较题最容易踩的坑：<b>不要用 Leegin 去解释中国第 18 条。</b>写法是「两国对该行为的<b>规制路径</b>不同：美国由 per se 转为 rule of reason；中国仍以第 18 条明文禁止，但允许经营者举证抗辩」。</div>`}
+]},
+{t:'⑳ Week 6｜域外管辖：personal 与 subject-matter 是两套测试',pts:[
+ {t:'先记两条都得过',tag:'框架',b:`<p>美国反垄断法要管到境外行为，必须同时满足：</p>
+<ol style="padding-left:18px"><li>被告受法院的 <b>personal jurisdiction</b></li><li>法院有 <b>subject-matter jurisdiction</b></li></ol>
+<div class="tip">作业第 6 题就是问这个：<b>U.S. jurisdictional rule of reason test 属于 subject-matter jurisdiction</b>，不是 personal jurisdiction。这两个 test 混掉，整道大题就废了。</div>`},
+ {t:'Personal jurisdiction：§12 Clayton Act 或 long-arm statute',tag:'考点',b:`<table><tr><th>路径</th><th>内容</th><th>例子</th></tr>
+<tr><td><b>§12 Clayton Act</b></td><td>被告在管辖地 <b>transacts business</b> 即可</td><td>英国公司在纽约卖货；英国公司在美国有子公司</td></tr>
+<tr><td><b>State long-arm statute</b></td><td>州法定义「外国人在本州做了什么就受本州管辖」</td><td>开会、通信、广告、使用本州银行系统</td></tr></table>
+<p><b>合宪性限制（due process）</b>：被告与该 forum 有 <b>minimum contacts</b>——① 有意在该地做生意（purposeful availment）；② 能合理预见会在这里被诉（could reasonably have anticipated that it would have to defend itself there）。</p>
+<div class="warn">Minimum contacts 的两个要件是<b>并列</b>的，缺一不可。只写「有联系」不给这两个，Step 1 不给分。</div>`},
+ {t:'Subject-matter jurisdiction：effects test 与 jurisdictional rule of reason',tag:'考点',b:`<table><tr><th>测试</th><th>出处</th><th>要件</th></tr>
+<tr><td><b>Effects test</b></td><td>United States v. Aluminum Co. of America（Alcoa, 1945）</td><td>行为<b>有意</b>影响美国商业，且实际影响<b>非 de minimis</b>（不是微不足道）</td></tr>
+<tr><td><b>Jurisdictional rule of reason</b></td><td>Timberlane Lumber v. Bank of America（Timberlane I 1976 / II 1984），Mannington Mills（3d Cir. 1979）十因素</td><td>① 有意影响美国对外贸易；② 该行为的 type and magnitude 足以违反 Sherman Act；③ 从 international comity 与 fairness 看，法院<b>应否</b>行使域外管辖</td></tr></table>
+<p><b>Alcoa 要点</b>：欧洲公司组出口配额体系，把铝出口到美国以维持美国公司的价格垄断。<b>行为全在境外，效果落在美国 → 仍管辖</b>。</p>
+<p><b>对 effects test 的批评（课件 Discussion）</b>：太宽——忽略 comity、把举证负担压给被告、与其他国家的规则冲突。所以才有第三要件那套平衡。</p>
+<p><b>第三要件的平衡因素（背 4–6 个就够）</b>：与外国法/政策的冲突程度、当事人的国籍、他国能否取得遵从、违法行为对美国商业的相对重要性、是否有明确损害美国商业的目的、反竞争效果的可预见性。</p>`},
+ {t:'Metro Industries v. Sammi Corp.：管辖过了不等于赢',tag:'案例',b:`<p><b>Facts</b>：Metro（美国厨具进口商）告 Sammi（韩国出口商）及其两家美国子公司，指其利用韩国政府的「设计登记制度」（登记后三年内独占某款空心器皿的出口权）在 1983 年搞 market division，阻止 Metro 从韩国其他厂商买到不锈钢蒸锅 → 违反 §1。一审驳回，Metro 上诉。</p>
+<p><b>两步走</b>：</p>
+<p>① <b>管辖</b>——按 Timberlane 三要件：登记制度的冲击更多落在美国（它只限制出口，且可预见会影响美国竞争）；Metro 的指控足以 state a claim；与韩国法无冲突、Sammi 在美国有资产 → comity 与 fairness <b>不剥夺</b>美国法院的管辖。</p>
+<p>② <b>实体</b>——但 rule of reason 下原告必须证明 <b>antitrust injury</b>：被告在该市场中有足够地位以致<b>实质</b>损害竞争。Metro 没有拿出美国境内实际损害的证据 → <b>No</b>。</p>
+<div class="tip">这个案子是「管辖 ≠ 胜诉」的教科书样本。答题分两段写，别在第一段就把结论下成「Metro 赢」。</div>`},
+ {t:'外国怎么反击：blocking statute 与 anti-suit injunction',tag:'考点',b:`<table><tr><th>工具</th><th>干什么</th></tr>
+<tr><td><b>Blocking statutes</b></td><td>让美国的原告很难拿到 discovery、也很难执行判决</td></tr>
+<tr><td><b>Anti-suit injunctions</b></td><td>禁止本国国民在美国对另一本国国民提起反垄断诉讼</td></tr></table>
+<p>代表案例：<b>Animal Science Products v. Hebei Welcome</b>（维生素 C 案），见下一章——它同时是 comity 的教科书案例。</p>`}
+]},
+{t:'㉑ Week 6｜国际礼让 comity：维生素 C 案（Hebei Welcome, 2d Cir. 2021）',pts:[
+ {t:'案情一句话',tag:'框架',b:`<p>美国维生素 C 买家（Animal Science Products、Ranis）告四家中国出口商在 2005 年前后<b>串通抬价、限制产量</b>，违反 §1 与 Clayton Act。被告说：这是中国政府要求的，我们没法同时遵守两国法。</p>
+<p>四个被告：Hebei、Jiangshan、Northeast、Weisheng（外加 Hebei 的母公司 NCPG）。最后只有 Hebei 与 NCPG 上诉。陪审团认定赔偿 $54.1M，加上和解抵扣与律师费后，法院判 <b>三倍赔偿 $147,831,471.03</b> 加利息，并永久禁令。</p>`},
+ {t:'三级跳的诉讼史（这一段答题最好用）',tag:'案例',b:`<table><tr><th>时间</th><th>法院</th><th>结果</th></tr>
+<tr><td>2013</td><td>SDNY 陪审团 / 地院</td><td>认定违反 §1，判三倍赔偿；拒绝以 act of state、foreign sovereign compulsion、comity 驳回</td></tr>
+<tr><td>2016</td><td>第二巡回</td><td><b>撤销</b>：认为外国政府就本国法作出解释时，美国法院<b>必须遵从</b>（只要合理）</td></tr>
+<tr><td>2018</td><td>Supreme Court</td><td><b>推翻</b>二巡：给商务部的意见太多 deference；应按 Rule 44.1 <b>carefully consider but not conclusively defer</b></td></tr>
+<tr><td>2021</td><td>第二巡回（发回后）</td><td>再次认定存在 <b>true conflict</b>，基于 international comity <b>驳回起诉</b>（with prejudice）；Wesley 法官反对</td></tr></table>
+<div class="tip">这三个节点记成「必须遵从 → 不能盲目遵从 → 仔细考虑后仍驳回」。它同时是「外国法如何证明」的程序题和「comity 何时成立」的实体题。</div>`},
+ {t:'True conflict：comity 的第一道门',tag:'考点',b:`<p>依 <b>Hartford Fire Ins. Co. v. California</b>（509 U.S. 764, 799）：只有当一个人<b>无法同时遵守两国法</b>时才存在 true conflict——<i>"No conflict exists where a person subject to regulation by two states can comply with the laws of both."</i></p>
+<p>本案中国法（2002 年 <b>PVC 制度</b>，Price Verification and Chop 验价盖章）表面要求：出口商须按商会/小组协调的价格报验，商会只对符合行业协议的合同盖章。最低出口价 <b>$3.35/kg</b>，但「协调价」不止最低价。法院据此认定：<b>Chinese law facially required price-fixing</b> → 不可能同时遵守 → true conflict 成立。</p>
+<p><b>与 foreign sovereign compulsion（FSC）的区别</b>（这是课件很容易考的点）：</p>
+<table><tr><th></th><th>True conflict（comity）</th><th>FSC doctrine</th></tr>
+<tr><td>看什么</td><td>外国法<b>表面</b>要求什么（taking the law at face value）</td><td>是否被「以严重制裁相威胁」而<b>被迫</b>行为</td></tr>
+<tr><td>要不要证明制裁严重</td><td>不用</td><td>要（significant risk of substantial sanctions）</td></tr>
+<tr><td>地位</td><td>comity 分析里的<b>一步</b>（关键一步）</td><td><b>独立</b>的免责基础</td></tr></table>`},
+ {t:'平衡的其余因素（Mannington 十因素压缩版）',tag:'考点',b:`<p>找到 true conflict 只是第一步，还要跟其他因素一起称：</p>
+<table><tr><th>因素</th><th>本案结论</th><th>倾向</th></tr>
+<tr><td>当事人国籍与行为地</td><td>全是中国公司、在中国行为</td><td>驳回</td></tr>
+<tr><td>判决能否执行 / 有无替代救济</td><td>中国民诉法第 276、282 条可拒绝协助；可走 WTO 或外交渠道</td><td>中性</td></tr>
+<tr><td>对美国商业损害的可预见性</td><td>可预见（但价格是政府定的，被告非独立行为）</td><td>略反对驳回</td></tr>
+<tr><td>互惠 reciprocity</td><td>若美国公司依政策定价被中国起诉，美国也会期待中国承认该抗辩</td><td><b>强烈</b>支持驳回</td></tr>
+<tr><td>对外交关系的影响</td><td>商务部多次提交意见、视为主权权利；国务院未表态</td><td>支持驳回</td></tr></table>
+<p><b>Wesley 的反对意见（知道就够）</b>：2002 年章程写明成员可自由退出 Sub-Committee，且法律只强制最低价 $3.35/kg，高于最低价的串通是被告自己的选择而非法律义务 → 不存在 true conflict，应维持原判。</p>
+<div class="warn">答题常见错误：把商务部意见当成<b>有约束力</b>。SCOTUS 已明确：Rule 44.1 下只有 careful consideration，权重取决于 clarity/thoroughness/support、context and purpose、foreign legal system 的透明度、发声机关的 role and authority、与该国过去立场是否一致。</div>`},
+ {t:'答题模板（comity 题通用）',tag:'公式',b:`<p><b>Step 1</b>：<i>Under Hartford Fire, international comity requires a "true conflict" — the defendant must show that foreign law required conduct prohibited by U.S. law, so that compliance with both is impossible. The court considers foreign law at face value and gives careful consideration, but not conclusive deference, to the foreign government's submissions (Rule 44.1; Animal Science Products v. Hebei Welcome, 2018).</i></p>
+<p><b>Step 2</b>：指出本案外国法表面要求什么（条文 + 行政文件 + 行业记录 + 官方意见），说明被告无从两全。</p>
+<p><b>Step 3</b>：把 true conflict 与国籍、行为地、执行可行性、互惠、外交影响一起称，得出结论（dismiss on comity grounds 或 jurisdiction retained）。</p>`}
+]},
+{t:'㉒ Week 6｜Common enterprise liability：Touche Ross 与 GBB 案',pts:[
+ {t:'规则本身',tag:'框架',b:`<p><b>Rule</b>：当若干个人或公司（包括跨国公司的关联子公司）作为 <b>common enterprise</b> 运作时，法院会把他们当作 joint venture 或 partnership 的成员，<b>彼此对整个企业的义务承担 joint 或 joint and several liability</b>。</p>
+<p>判断看 <b>intent</b>，三个因素：</p>
+<ol style="padding-left:18px"><li><b>Sharing of profits or losses</b></li><li><b>Sharing in the management</b></li><li><b>Joint ownership of the business</b></li></ol>
+<div class="warn">作业判断题：<i>courts look at the conducts of the parties</i> → <b>False</b>。看的是 <b>intent</b>，三要素是它的证明方式。这题错得最多，因为「行为」听起来很对。</div>`},
+ {t:'Touche Ross v. Bank Intercontinental（Case 4-8）',tag:'案例',b:`<p><b>Facts</b>：开曼的 TR-Cay 给 Bank Intercontinental（BI）做审计，做砸了。BI 在佛罗里达告 TR-Int（总部在瑞士的全球网络）。TR-NY 反过来在开曼申请禁令，想阻止 BI 在佛州继续诉。</p>
+<p>证据显示：TR-NY 与 TR-Cay 都隶属 TR-Int，且所有事务所的广告都让人以为它们是「国际关联公司集团」。</p>
+<p><b>Issue</b>：TR-Cay 是否属于一个共同的跨国企业，以致它的过失让整个 enterprise 担责？</p>
+<p><b>Holding</b>：<b>Yes</b>。一旦被认定为 common enterprise 的成员，全体成员对其他成员的义务负 joint liability。</p>
+<p><b>Case point</b>：同一国际招牌 + 相互协作，<b>不必然</b>等于单一法律实体；但综合看它们是否对外以国际组织自居、协调活动、采用共同职业政策、共享信息与人员、通过其他成员为客户提供服务——本案这些都有。</p>`},
+ {t:'GBB 案（Case 1）怎么答',tag:'例题',b:`<p><b>Facts</b>：GBB 是在多国以合伙或股份有限公司形式运营的咨询网络；各地 senior partners/presidents 定期开会协调全球广告、统一政策；交换信息、按需共享员工；对跨国客户保证在任何国家都由当地 GBB 所服务。GBB-X 过失出具营销信息，Local 公司据此投资巨亏，想告 GBB-X，但知道它资产很少 → 能否把其他 GBB 所列为共同被告？</p>
+<p><b>Step 1</b>：引 Touche Ross 的共同企业规则与三要素。</p>
+<p><b>Step 2 — 适用事实</b>：定期会议协调全球广告与统一政策、交换信息、共享人员 → 体现 <b>sharing in the management</b> 的意图；对外以国际组织自居 → 表明它们把自己呈现为一个 enterprise。与 Touche Ross 高度相似。</p>
+<p><b>Step 3</b>：<b>可以</b>。被认定属于共同企业时，全体成员对其他成员的义务负 joint liability，Local 可请求追加其他 GBB 所为共同被告。</p>
+<div class="tip">写这题记得点出「Local 之所以要拉别人，是因为 GBB-X 资产不足」——这是共同企业责任存在的<b>现实理由</b>（asset-thin member 的外部性）。</div>`},
+ {t:'Common enterprise（横向）vs 刺破面纱（纵向）',tag:'考点',b:`<table><tr><th></th><th>Common enterprise liability</th><th>Piercing the corporate veil</th></tr>
+<tr><td>方向</td><td><b>横向</b>：姐妹所/关联公司之间</td><td><b>纵向</b>：债权人穿过公司找<b>股东</b></td></tr>
+<tr><td>判断标准</td><td>intent（分润、共管、共有）</td><td>四种情形（见下章）</td></tr>
+<tr><td>效果</td><td>各成员对<b>整个企业</b>的义务负责</td><td>股东对公司义务<b>个人</b>负责</td></tr>
+<tr><td>本案</td><td>Touche Ross、GBB</td><td>Alter ego / controlled company 等</td></tr></table>
+<div class="warn">两个制度都叫「不管公司结构」，但一个解决「同一集团内互相甩锅」，一个解决「躲到公司后面」。题干里出现 multiple affiliated firms → common enterprise；出现 shareholder 个人 → piercing。</div>`}
+]},
+{t:'㉓ Week 6｜刺破面纱四种情形（美国法清单，和英国法对照着背）',pts:[
+ {t:'四种情形逐条',tag:'考点',b:`<table><tr><th>情形</th><th>英文</th><th>成立条件</th></tr>
+<tr><td>① 被控制的公司</td><td><b>The controlled company</b></td><td>（1）融资与管理同母公司紧密到<b>没有独立决策权</b>；（2）被诱导订立<b>有利于母公司、有害于自己与第三人</b>的交易</td></tr>
+<tr><td>② 另一个自我</td><td><b>The alter ego company</b></td><td>股东不把它当独立法人：<b>公私资产混同</b>（commingling）、挪用公司资产自用、<b>不保存董事会会议记录</b></td></tr>
+<tr><td>③ 资本不足</td><td><b>Undercapitalization</b></td><td>设立时资本<b>不足以应对可预见债务</b>；后续也未投保任何合理企业应有的保险</td></tr>
+<tr><td>④ 股东自愿承担</td><td><b>Personal assumption of liability</b></td><td>股东个人<b>担保</b>公司义务（新公司、小公司、经营一般时最常见，否则债权人根本不借）</td></tr></table>
+<div class="tip">四个词的记忆顺序：<b>控 → 混 → 薄 → 保</b>。考场上先默这四字，再各自展开一句。</div>`},
+ {t:'英国法这边是另一条路（Week 4 的延伸）',tag:'考点',b:`<table><tr><th>路径</th><th>英国</th><th>美国</th></tr>
+<tr><td>基础</td><td><b>Salomon v Salomon</b>：公司与股东人格分离，股东只负有限责任</td><td>同样承认独立人格</td></tr>
+<tr><td>例外</td><td>成文法（fraudulent trading / wrongful trading、无 trading certificate 而交易、被取消资格的董事继续管理、滥用公司名称）＋ 判例（sham / facade）</td><td>四情形清单（controlled / alter ego / undercapitalization / personal assumption）</td></tr>
+<tr><td>代表判例</td><td><b>Gilford Motor v Horne</b>（为规避竞业禁止设公司）、<b>Lazarus Estates</b>（fraud unravels everything）</td><td>Touche Ross 只处理 common enterprise，不直接刺破</td></tr></table>
+<div class="warn">英式问法常写「ignoring separate identity = lifting / piercing the veil of incorporation」。答题时先给总纲：<i>the veil is lifted by statute or by case law where the company is used as a device to defeat the law or to commit fraud.</i> 再分类展开——<b>别一上来就报美国那四情形</b>。</div>`}
+]},
+{t:'㉔ Week 6｜中国反垄断法对照 + 阿里巴巴案',pts:[
+ {t:'条文对照表（作业 Part 2 的答案骨架）',tag:'框架',b:`<table><tr><th>美国</th><th>中国《反垄断法》（2022）</th><th>内容</th></tr>
+<tr><td>§1（横向）</td><td><b>第 17 条</b></td><td>禁止竞争者之间达成：固定或变更价格、限制产量/销量、分割销售市场或原材料采购市场、限制购买/开发新技术新设备新产品、联合抵制交易、执法机构认定的其他协议</td></tr>
+<tr><td>§1（纵向）</td><td><b>第 18 条</b></td><td>禁止与交易相对人达成：固定向第三人转售的价格、限定向第三人转售的<b>最低</b>价格、其他</td></tr>
+<tr><td>§2</td><td><b>第 22 条</b>（第三章 滥用市场支配地位）</td><td>不公平高价/低价、无正当理由低于成本销售、拒绝交易、限定交易、搭售或附加不合理条件、条件相同交易人差别待遇</td></tr>
+<tr><td>平台经济专条</td><td><b>第 9 条</b></td><td>经营者不得利用<b>数据和算法、技术、资本优势以及平台规则</b>等从事本法禁止的垄断行为</td></tr>
+<tr><td>罚则</td><td><b>第 57 条</b></td><td>罚款为上一年度销售额的 <b>1%–10%</b></td></tr></table>`},
+ {t:'阿里巴巴案（2021-04-10）三步答法',tag:'例题',b:`<p><b>Facts</b>：2015 年以来，阿里滥用平台内市场支配地位，对商家提「二选一」要求，禁止其到竞争平台开店或参加促销；借平台规则、数据、算法等技术手段，用奖惩措施保证执行，以维持并增强市场力量、获取不公平竞争优势。2021 年 4 月 10 日，市场监管总局作出处罚：责令停止，并处 <b>2019 年中国境内销售额 4557.12 亿元的 4%</b>（约 182.28 亿元）。</p>
+<p><b>违反哪条、为什么</b>：第 22 条第（四）项——无正当理由限定交易相对人只能与其交易（或只能与其指定的经营者交易）；叠加第 9 条——利用数据、算法、平台规则实施垄断行为。</p>
+<p><b>若在美国</b>：适用 <b>§2 Sherman Act</b>（单一企业滥用支配地位、monopolization），因 §1 要求两个以上主体的合意，而这里是单一平台的单方行为。</p>
+<div class="warn">「二选一」在美式框架里常被归到 <b>exclusive dealing / refusal to deal</b> 一栏，仍走 rule of reason（要证明市场力量与排他效果）。写 §2 要落到「power to control price + ability to exclude competitors」这两个要件上。</div>`},
+ {t:'中美罚则对比（Part 2 第 4 题）',tag:'考点',b:`<table><tr><th></th><th>中国</th><th>美国</th></tr>
+<tr><td>上限</td><td>上一年度销售额的 <b>1%–10%</b>（第 57 条）</td><td>公司 ≤ <b>$100,000,000</b>；个人 ≤ $1,000,000 或 ≤ 10 年监禁或两者（§1/§2 法定刑）</td></tr>
+<tr><td>民事赔偿</td><td>依反垄断民事诉讼另计</td><td>私人诉讼可获 <b>treble damages</b>（Clayton Act §4）</td></tr>
+<tr><td>计算逻辑</td><td><b>按销售额比例</b>（弹性，上不封顶）</td><td>法条是<b>固定数额</b>（实务上另按 18 U.S.C. §3571(d) 以损失/获利的两倍计算）</td></tr></table>
+<div class="tip">比较题的得分点在「比例罚 vs 定额罚 + 三倍赔偿」这一层结构性差别，不在背数字。</div>`}
+]},
+{t:'㉕ Week 6｜案例库速查 + 作业答案（Part 1–3）',pts:[
+ {t:'案例库：一个案例一个开关',tag:'案例',b:`<table><tr><th>案例</th><th>考点</th><th>记这一句</th></tr>
+<tr><td><b>Dr. Miles</b> (1911)</td><td>vertical minimum RPM = per se</td><td>百年旧规则，已被推翻</td></tr>
+<tr><td><b>Leegin</b> (2007)</td><td>RPM 改 rule of reason</td><td>可促进 interbrand competition、防搭便车</td></tr>
+<tr><td><b>State Oil v. Khan</b> (1997)</td><td>vertical maximum RPM → rule of reason</td><td>先放宽上限，再放宽下限</td></tr>
+<tr><td><b>US v. Alcoa</b> (1945)</td><td>effects test</td><td>境外行为、美国效果 → 管辖</td></tr>
+<tr><td><b>Timberlane I/II</b></td><td>jurisdictional rule of reason</td><td>三要件 + comity 平衡</td></tr>
+<tr><td><b>Mannington Mills</b> (3d Cir. 1979)</td><td>十因素平衡表</td><td>与 Timberlane 互为表里</td></tr>
+<tr><td><b>Metro v. Sammi</b></td><td>管辖成立 ≠ antitrust injury</td><td>没证明美国市场竞争受损就输</td></tr>
+<tr><td><b>Hartford Fire</b> (1993)</td><td>true conflict 的定义</td><td>能同时遵守两国法就没有冲突</td></tr>
+<tr><td><b>Animal Science v. Hebei Welcome</b> (2d Cir. 2021)</td><td>comity ＋ Rule 44.1</td><td>careful consideration, not conclusive deference</td></tr>
+<tr><td><b>Touche Ross v. Bank Intercontinental</b></td><td>common enterprise</td><td>同招牌不必然是同一实体，看实际关系</td></tr>
+<tr><td><b>GBB</b>（课本 Case 1）</td><td>共同企业的连带责任</td><td>定期会议＋共享人员 → 可追加共同被告</td></tr>
+<tr><td><b>Goliath / Junior</b>（课本 Case 2）</td><td>境外卡特尔不影响美国市场</td><td>per se 不适用于境外行为；无 §1 违反</td></tr></table>`},
+ {t:'Part 1 三道题',tag:'例题',b:`<table><tr><th>题</th><th>答案</th><th>要点</th></tr>
+<tr><td>1. vertical price fixing is per se —— 这句话准确吗？</td><td><b>不准确</b></td><td>Dr. Miles (1911) 曾如此；<b>Leegin (2007) 推翻</b>，改按 rule of reason，理由是可能促进品牌间竞争、鼓励零售商提供服务</td></tr>
+<tr><td>2. §2 只管两个企业共同控制价格 → T/F</td><td><b>False</b></td><td>§2 管<b>单一 dominant firm</b>：有 power to control the price，并有 ability to exclude competitors</td></tr>
+<tr><td>3. 判断是否共同企业看「行为」→ T/F</td><td><b>False</b></td><td>看<b>意图</b>：分润/分亏、共同管理、共同所有</td></tr></table>`},
+ {t:'Part 2 四道题（中国法）',tag:'例题',b:`<table><tr><th>题</th><th>答案</th></tr>
+<tr><td>哪些条文对应 §1</td><td><b>第 17 条</b>（横向：固定价格、限量、分割市场、限制新技术、联合抵制）＋<b>第 18 条</b>（纵向：固定转售价、限定最低转售价）</td></tr>
+<tr><td>哪些条文对应 §2</td><td><b>第 22 条</b>（滥用市场支配地位七项）</td></tr>
+<tr><td>阿里违反了哪条、为什么；若在美国适用哪条</td><td>第 22 条第（四）项（限定交易）＋第 9 条（数据/算法/平台规则）；美国适用 <b>§2</b></td></tr>
+<tr><td>中国最高罚款；美国罚则</td><td>中国：上一年度销售额 <b>1%–10%</b>（第 57 条）；美国：公司 ≤ $100,000,000、个人 ≤ $1,000,000 或 ≤ 10 年（另有三倍民事赔偿）</td></tr></table>`},
+ {t:'Part 3 三道题',tag:'例题',b:`<table><tr><th>题</th><th>答案</th></tr>
+<tr><td>什么是最低联系（minimum contacts）</td><td>法院有管辖权须：（1）被告在该地<b>有意</b>做生意（purposeful）；且（2）能<b>合理预见</b>自己会在此被诉</td></tr>
+<tr><td>jurisdictional rule of reason test 属于哪种管辖</td><td><b>Subject-matter jurisdiction</b>（不是 personal）</td></tr>
+<tr><td>刺破面纱四种情形</td><td>① controlled company ② alter ego（公私混同、挪用资产、无董事会记录）③ undercapitalization ④ personal assumption of liability（股东担保）</td></tr></table>
+<div class="tip">Part 3 第 1 题是最容易「答对一半」的：只写「有联系」不够，必须写 <b>purposeful ＋ foreseeability</b> 两个要件，并点出它源自 <b>due process</b>。</div>`}
+]},
+{t:'㉖ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
  {t:'一张图看懂单据流转（D/P 托收）',tag:'框架',b:`<p>先看图，再看下面六步。上排走单据，下排走货——<b>两层的交汇点就是银行和提单</b>。</p>
 <svg class="flow" viewBox="0 0 760 470" role="img" aria-label="国际贸易单据流转图">
   <title>单据走银行，货物走船</title>
