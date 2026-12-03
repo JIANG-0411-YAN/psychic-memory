@@ -579,7 +579,7 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 ]}
 ]}
 ,
-{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–6 + Week 9（反垄断/管辖/共同企业 + 国际贸易结算）· 考试就是「三步法 + 条文号」',chapters:[
+{id:'law',name:'Global Corporate Business Law',desc:'GCBL · Week 1–7 + Week 9（反垄断/管辖/破产清盘 + 国际贸易结算）· 考试就是「三步法 + 条文号」',chapters:[
 {t:'⓪ 先看这个：这门课的答题公式',pts:[
  {t:'三步法（老师要的格式，照抄）',tag:'公式',b:`<p><b>Legal issue</b>: Whether ……?</p>
 <p><b>Step 1 — Explain the law</b><br>According to ______（条文 / 判例）……（把规则用自己的话讲清楚）</p>
@@ -1458,7 +1458,207 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <tr><td>刺破面纱四种情形</td><td>① controlled company ② alter ego（公私混同、挪用资产、无董事会记录）③ undercapitalization ④ personal assumption of liability（股东担保）</td></tr></table>
 <div class="tip">Part 3 第 1 题是最容易「答对一半」的：只写「有联系」不够，必须写 <b>purposeful ＋ foreseeability</b> 两个要件，并点出它源自 <b>due process</b>。</div>`}
 ]},
-{t:'㉖ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
+{t:'㉖ Week 7｜公司撑不住时的四条路：先看这张总表',pts:[
+ {t:'四种程序的分岔图',tag:'框架',b:`<p>公司还不上钱了，英国法（Insolvency Act 1986）给四条路。做题第一步永远是<b>先判「谁在主导」</b>：法院、股东、债权人，还是 practitioner。</p>
+<table><tr><th>程序</th><th>谁主导</th><th>公司还活着吗</th><th>目的</th></tr>
+<tr><td><b>Compulsory winding up</b> 强制清盘</td><td><b>法院</b>（凭 petition + order）</td><td>结束</td><td>清算分配</td></tr>
+<tr><td><b>Members' voluntary liquidation (MVL)</b> 股东自愿清盘</td><td>股东（<b>有偿付能力</b>）</td><td>结束</td><td>主动收摊、分掉剩余资产</td></tr>
+<tr><td><b>Creditors' voluntary liquidation (CVL)</b> 债权人自愿清盘</td><td>债权人（<b>无偿付能力</b>）</td><td>结束</td><td>清算分配</td></tr>
+<tr><td><b>Administration</b> 管理程序</td><td>administrator（法院或浮动担保权人任命）</td><td><b>活着</b></td><td><b>救公司</b> / 取得比清盘更好的结果</td></tr></table>
+<div class="tip">记忆钩子：前三个都是「送终」，只有 administration 是「抢救」。题目里只要出现 rescue、breathing space、moratorium，答案就是 administration。</div>`},
+ {t:'术语先对齐（课件 Glossary，考试爱出定义）',tag:'考点',b:`<table><tr><th>词</th><th>含义</th></tr>
+<tr><td><b>Insolvency / insolvent</b></td><td>不能清偿到期债务与其他负债</td></tr>
+<tr><td><b>Solvent</b></td><td>有足够资金清偿债务</td></tr>
+<tr><td><b>Winding up / liquidation</b></td><td>同一个意思：公司作为法律实体<b>终止存在</b></td></tr>
+<tr><td><b>Compulsory liquidation</b></td><td>依<b>法院命令</b>清盘</td></tr>
+<tr><td><b>Voluntary liquidation</b></td><td>由<b>成员或债权人</b>清盘</td></tr>
+<tr><td><b>Objects of company</b></td><td>公司要从事的业务活动（对应 substratum 那条理由）</td></tr></table>`}
+]},
+{t:'㉗ Week 7｜强制清盘：s122 的理由 + s123 的三条推定 + 法院命令的六个后果',pts:[
+ {t:'三步流程与谁可以 petition（s124(1)）',tag:'框架',b:`<ol style="padding-left:18px"><li><b>File petition</b> to the court</li><li><b>Court's order</b> — to wind up the company</li><li><b>Liquidation</b> — 分配资产；债务全部清偿后的剩余还给股东</li></ol>
+<p><b>谁能 petition（s124(1)）</b>：</p>
+<ul style="padding-left:18px"><li>the <b>directors</b></li><li>a <b>shareholder</b>——须在 petition 前 18 个月中<b>至少 6 个月</b>是登记股东</li><li>a <b>creditor</b></li><li>the <b>company</b> itself</li></ul>
+<div class="warn">选择题陷阱：<b>Registrar of Companies 不能 petition</b>。这条几乎年年出，因为登记官看着像「官方所以当然能」，实际不在 s124(1) 名单里。</div>`},
+ {t:'s122(1) 两条理由：还不上债 / 公平合理',tag:'考点',b:`<table><tr><th>理由</th><th>条文</th><th>内容</th></tr>
+<tr><td>① 无力偿债</td><td><b>s122(1)(f)</b></td><td>the company is unable to pay its debts</td></tr>
+<tr><td>② 公平合理</td><td><b>s122(1)(g)</b></td><td>the court is of the opinion that it is <b>just and equitable</b> that the company should be wound up</td></tr></table>
+<p>Debenhams 后来被 Frasers Group plc 于 2020-05-22 依 <b>s122(1)(g)</b>（just and equitable）petition，2021-01-25 下 winding-up order。这就是「公平合理」这条在真实案例里的用法。</p>`},
+ {t:'s123(1) 三条「视为无力偿债」的路径',tag:'考点',b:`<table><tr><th>路径</th><th>要件</th><th>数字/细节</th></tr>
+<tr><td><b>(a)  statutory demand 未获清偿</b></td><td>债务 <b>超过 £750</b>；债权人把书面催款送达<b>注册办事处</b>；<b>21 天</b>内既不付款、也不提供债权人可接受的担保、也不和解</td><td>三个数：£750 / 21 天 / 注册办事处</td></tr>
+<tr><td><b>(b)  判决执行不能</b></td><td>债权人取得判决并尝试执行，仍拿不到钱（<b>找不到可扣押的公司财产</b>）</td><td>不是「欠钱」而是「执行无果」</td></tr>
+<tr><td><b>(c)  两条财务测试</b></td><td><b>Commercial insolvency test</b>：不能清偿<b>到期</b>债务；或 <b>Balance sheet test</b>：资产 <b>小于</b> 负债</td><td>前者看现金流，后者看资产负债表</td></tr></table>
+<div class="warn">(a) 的三个要件<b>全都要满足</b>。作业选择题就是这样排除的：Bill 只欠两周（14 天 < 21 天）✗；Arthur 只欠 £300（< £750）✗；Derek 只打电话、<b>没有书面 demand 送到注册办事处</b> ✗；只有 Charlene（£1,000、四周前、书面送达）✓。</div>
+<div class="tip">答题时把 (a) 写成一句完整的英文：<i>The company is deemed unable to pay its debts under s123(1)(a) where a creditor owed more than £750 has served a written demand at the registered office and the company has failed for 21 days to pay, secure or compound the debt.</i></div>`},
+ {t:'s122(1)(g) 公平合理的四个情形（四个案例一套）',tag:'案例',b:`<table><tr><th>情形</th><th>含义</th><th>案例</th></tr>
+<tr><td><b>(a) Substratum has failed</b></td><td>公司设立时的<b>主要目的</b>无法实现</td><td><b>Re German Date Coffee Co (1882)</b>——公司为实施某项专利而设，专利没拿到，目的落空</td></tr>
+<tr><td><b>(b) Deadlock in management</b></td><td>小公司管理僵局，典型是 <b>50% / 50%</b> 股权对峙</td><td>无固定名案，题干给「两股东各一半、谁也过不了决议」就是这个</td></tr>
+<tr><td><b>(c) Lack of confidence in management</b></td><td>管理层失去股东信任</td><td><b>Loch v John Blackwood [1924] AC 783</b>——公司<b>盈利</b>，但董事不召开股东大会、不提交账目、不宣布分红，目的就是让其他股东不知情以便低价收购其股份</td></tr>
+<tr><td><b>(d) Formed for a fraudulent purpose</b></td><td>公司本身是为欺诈而设</td><td><b>Re Thomas Edward Brinsmead &amp; Sons [1897] 1 Ch 45</b>——三名前雇员成立公司，把自家钢琴冒充老牌厂商的产品；禁令虽下，公众已认购大量股份，法院认为清盘才<b>能让公众拿回钱</b></td></tr></table>
+<div class="warn">Loch 案是反直觉的一个：<b>公司是赚钱的，照样被清盘</b>。因为 just and equitable 看的不是赚不赚钱，而是「继续存在是否公平」。答题时要点出「盈利」这一点，才显得你真读过。</div>`},
+ {t:'法院下命令之后：六个后果（必背清单）',tag:'考点',b:`<ol style="padding-left:18px"><li>公司<b>不经法院许可不得处分财产</b>（cannot dispose of its property without a court order）</li><li>针对公司的<b>债务诉讼停止</b>（actions in debt are stopped）</li><li><b>董事的权力</b>移交清盘人</li><li><b>浮动担保 crystallise</b>，且<b>员工被解雇</b></li><li>清盘人<b>可以重新雇用员工、继续经营</b>，但只能是为了实现<b>最有利的清盘</b>（most beneficial winding up）</li><li><b>Official Receiver 成为清盘人</b></li></ol>
+<p><b>Official Receiver 是谁</b>：由法院任命的法院官员（a court officer），法院可同时任命 <b>provisional liquidator</b> 与 Official Receiver，后者立即接管公司事务并<b>调查失败原因</b>。</p>
+<div class="tip">第 4、5 条要连着记：员工<b>自动被解雇</b>是命令的效果；但清盘人有权重新雇用他们继续经营——因为「把业务整体卖掉」通常比「拆零件卖」卖得贵。</div>`},
+ {t:'s132 Statement of Affairs：谁做、给谁、查什么',tag:'考点',b:`<table><tr><th>问题</th><th>答案</th></tr>
+<tr><td>谁准备并核实</td><td><b>Accountants and directors</b>（会计与董事）</td></tr>
+<tr><td>交给谁 / 谁需要</td><td><b>the Official Receiver</b></td></tr>
+<tr><td>Official Receiver 必须调查什么（s132）</td><td>(a) 公司失败时<b>失败的原因</b>；(b) 公司的<b>设立、成立、业务、交易与事务</b>整体情况</td></tr>
+<tr><td>有什么权力</td><td>可对<b>现任与前任高管</b>进行 <b>public examination</b>（公开讯问）</td></tr>
+<tr><td>内容包含什么（s99）</td><td>公司资产、债务与负债；债权人的<b>姓名与地址</b>；各债权人持有的<b>担保</b>；担保<b>设定的日期</b>等</td></tr></table>
+<div class="tip">Debenhams 用的正是这一套：administrators 要求提交 SoA（2019-05-17 签署），并据此审查董事行为、担保有效性、财务信息。</div>`}
+]},
+{t:'㉘ Week 7｜自愿清盘：MVL 与 CVL 的四步与四处差别',pts:[
+ {t:'为什么要自愿清盘（MVL）',tag:'框架',b:`<p><b>Solvent</b>——资产多于负债。股东想结束公司、把资产分掉。学理上叫 members' voluntary liquidation。所以 MVL 的<b>前提</b>是「还得起」，这一点决定了整套程序的设计（不需要债权人插手）。</p>
+<div class="warn">如果公司其实还不起债却走 MVL，那不是「省事」，是<b>刑事责任</b>（见下一条）。</div>`},
+ {t:'MVL 四步 + declaration of solvency',tag:'考点',b:`<table><tr><th>步</th><th>谁做</th><th>做什么</th></tr>
+<tr><td>Step 1</td><td><b>董事</b></td><td>作 <b>declaration of solvency</b>：声明公司能在（含利息的）全部债务上清偿；并<b>附上资产与负债清单</b></td></tr>
+<tr><td>Step 2</td><td>股东</td><td>通过 <b>special resolution</b>（<b>75%</b> 的票数）</td></tr>
+<tr><td>Step 3</td><td>公司</td><td>决议通过后 <b>15 天</b>内送交 <b>Registrar of Companies</b></td></tr>
+<tr><td>Step 4</td><td>清盘人</td><td>清盘完成后<b>编制账目</b>，把副本送交 Registrar</td></tr></table>
+<p><b>清盘人由谁任命</b>：由<b>公司股东大会（股东）</b>任命。</p>
+<p><b>虚假声明的后果</b>：没有合理依据就作 declaration of solvency（例如严重过失、重大错报）→ 董事构成<b>刑事犯罪</b>，可处罚金或监禁。</p>`},
+ {t:'中途发现还不清怎么办（MVL 转 CVL）',tag:'考点',b:`<p>清盘过程中董事发现公司<b>无法全额清偿</b>，必须：</p>
+<ol style="padding-left:18px"><li>召开<b>股东大会</b></li><li><b>通知债权人</b>，并在 <b>28 天</b>内召集<b>债权人会议</b></li><li>把 members' voluntary liquidation <b>转为</b> creditors' voluntary winding up</li></ol>
+<div class="warn">28 天这个数字只在「MVL 转 CVL」这一处用；正常的 CVL 是 <b>14 天</b>内召集债权人会议。两个数字挨着考，最容易串。</div>`},
+ {t:'CVL 四步',tag:'考点',b:`<table><tr><th>步</th><th>要求</th></tr>
+<tr><td>Step 1</td><td>通过 <b>special resolution</b>（<b>必需</b>）</td></tr>
+<tr><td>Step 2</td><td>会议通知须在会议<b>至少 7 天前</b>寄给<b>全体债权人</b></td></tr>
+<tr><td>Step 3</td><td>决议后 <b>14 天</b>内必须<b>召集债权人会议</b></td></tr>
+<tr><td>Step 4</td><td><b>15 天</b>内把决议副本送交 <b>Registrar of Companies</b></td></tr></table>
+<p><b>清盘人怎么定</b>：<b>members nominate</b>（股东提名），<b>creditors approve</b>（债权人批准）。这一句是 MVL / CVL 的核心区别在人事上的体现——<b>钱是谁的，谁说了算</b>。</p>`},
+ {t:'自愿清盘的三个后果',tag:'考点',b:`<ol style="padding-left:18px"><li><b>立即停止交易</b>（cease trading immediately）</li><li>股份<b>未经清盘人同意不得转让</b></li><li><b>董事权力终止</b></li></ol>
+<div class="tip">注意这里只写「停止交易 / 股份不能转 / 董事失权」——<b>没有</b>「员工自动解雇」，也<b>没有</b>「诉讼自动中止」。那两条是强制清盘才有的（见下一章的对比表）。</div>`},
+ {t:'MVL vs CVL，一张表答完作业第 1 题',tag:'公式',b:`<table><tr><th>项目</th><th>Members' voluntary（<b>Solvent</b>）</th><th>Creditors' voluntary（<b>Insolvent</b>）</th></tr>
+<tr><td>清盘人任命</td><td>由<b>成员</b>任命</td><td>成员<b>提名</b>，须经<b>债权人批准</b></td></tr>
+<tr><td>清盘人批准机关</td><td>成员大会（general meeting of members）</td><td><b>liquidation committee</b>（债权人委员会）</td></tr>
+<tr><td>清算委员会</td><td><b>没有</b></td><td>最多 <b>5 名债权人代表</b></td></tr>
+<tr><td>前置文件</td><td>declaration of solvency</td><td>无需（因为本来就不够还）</td></tr></table>
+<p><b>答题句</b>：<i>The essential difference is solvency: in a members' voluntary liquidation the directors declare that the company can pay its debts in full, the members appoint the liquidator and there is no liquidation committee; in a creditors' voluntary liquidation the members merely nominate a liquidator, whose appointment requires creditor approval, and a liquidation committee of up to five creditor representatives may be formed.</i></p>`}
+]},
+{t:'㉙ Week 7｜资产怎么分：八档顺序 + 两条分配规则',pts:[
+ {t:'八档顺序（背下来，Part B 全靠它）',tag:'框架',b:`<table><tr><th>#</th><th>类别</th><th>细节</th></tr>
+<tr><td>1</td><td><b>Costs of winding up</b></td><td>含清盘人费用（liquidator's fees）</td></tr>
+<tr><td>2</td><td><b>Secured creditors with fixed charge</b></td><td>固定担保权人，就<b>特定资产</b>优先受偿</td></tr>
+<tr><td>3</td><td><b>Preferential creditors</b></td><td>清盘时的优先债权：员工薪资<b>每人上限 £800</b>，超出部分掉到第 6 档</td></tr>
+<tr><td>4</td><td><b>HMRC: Taxes</b></td><td>VAT、PAYE、National Insurance</td></tr>
+<tr><td>5</td><td><b>Debts secured by floating charges</b></td><td>浮动担保债务</td></tr>
+<tr><td>6</td><td><b>Unsecured creditors</b></td><td>普通无担保债权人（供应商、贸易债权人等）</td></tr>
+<tr><td>7</td><td><b>Shareholders' dividends declared but unpaid</b></td><td>已宣派未付的股利</td></tr>
+<tr><td>8</td><td><b>Surplus to shareholders</b></td><td>按章程规定的权利分配给股东</td></tr></table>
+<div class="warn">2020-12-01 之后开始的破产程序有一条升级：企业进入正式破产时<b>手上代扣的</b>某些 HMRC 款项（如 PAYE、VAT 代收部分）成为 <b>secondary preferential debts</b>，位置在普通 preferential 之后。课件没展开，但 seminar notes 提到了——考到就当加分点写。</div>`},
+ {t:'两条分配规则（Rule 1 / Rule 2）',tag:'考点',b:`<p><b>Rule 1 — 类别优先</b>：每一<b>类</b>债权人必须<b>全额</b>受偿后，下一类才拿得到钱。</p>
+<p>课件例子：剩 £5,000；A 类 £3,000、B 类 £2,000、C 类 £3,000 → A 全额、B 全额、<b>C 一分没有</b>。</p>
+<p><b>Rule 2 — 同类按比例（pari passu）</b>：某一类的钱不够全额清偿时，该类<b>所有成员按各自债权占该类的比例</b>受偿，<b>同比例</b>。</p>
+<p>课件例子：剩 £2,000；A 类共 £3,000（债权人 1 欠 £1,000、2 欠 £1,500、3 欠 £500）：</p>
+<table><tr><th>债权人</th><th>债权</th><th>计算</th><th>得款</th></tr>
+<tr><td>1</td><td>£1,000</td><td>1,000/3,000 × 2,000</td><td>£666.67</td></tr>
+<tr><td>2</td><td>£1,500</td><td>1,500/3,000 × 2,000</td><td>£1,000</td></tr>
+<tr><td>3</td><td>£500</td><td>500/3,000 × 2,000</td><td>£333.33</td></tr>
+<tr><td colspan="2">B 类 £2,000、C 类 £3,000</td><td colspan="2"><b>零</b></td></tr></table>
+<div class="tip">两个规则别混：Rule 1 是<b>类别之间</b>（全额或全无），Rule 2 是<b>类别之内</b>（按比例）。所有计算题都是先 Rule 1 分档，档内钱不够才用 Rule 2。</div>`},
+ {t:'固定担保的算法（课件两个例子）',tag:'例题',b:`<table><tr><th>情形</th><th>处置</th></tr>
+<tr><td>欠 £10,000，担保物卖了 <b>£12,000</b></td><td>担保权人拿 <b>£10,000</b>；<b>多出的 £2,000</b> 进入资产池给其他债权人</td></tr>
+<tr><td>欠 £10,000，担保物只卖了 <b>£8,000</b></td><td>担保权人拿 <b>£8,000</b>；<b>剩下的 £2,000</b> 作为 <b>unsecured creditor</b> 去排队</td></tr></table>
+<div class="warn">「不足额部分转为无担保债权」这句话必须写出来。很多人只写「拿 £8,000」就结束，漏掉那 £2,000 的去处，等于漏掉一个得分点。</div>`},
+ {t:'BrokeCo 练习（Part B 标准答案）',tag:'例题',b:`<p><b>Facts</b>：BrokeCo 于 2017-06-02 清盘。A Arthur 货款 £10,000；B 七名员工各欠四周工资（每人共 £1,000）外加 £200 应付假期工资；C HMRC 上月 PAYE £4,000；D Billy 对全部资产有浮动担保（两年前登记），债务 £5,000；E 成员上年度已宣派未付股利共 £600。</p>
+<table><tr><th>债权人</th><th>金额</th><th>档位</th><th>说明</th></tr>
+<tr><td>A Arthur</td><td>£10,000</td><td><b>6</b> unsecured</td><td>货已转售，只是普通贸易债权</td></tr>
+<tr><td>B 七名员工</td><td>每人 £1,200</td><td><b>3</b> 优先（每人 £800）＋ <b>6</b> 无担保（每人 £400）</td><td>£1,000 工资 + £200 假期工资 = £1,200，减上限 £800</td></tr>
+<tr><td>C HMRC</td><td>£4,000</td><td><b>4</b></td><td>PAYE 属税收</td></tr>
+<tr><td>D Billy</td><td>£5,000</td><td><b>5</b></td><td>浮动担保，排在优先债权与税收之后</td></tr>
+<tr><td>E 成员股利</td><td>£600</td><td><b>7</b></td><td>已宣派未付的股利，先于剩余资产分配</td></tr></table>
+<div class="tip">最容易错的是 B：员工不是整笔都优先，<b>只优先到 £800/人</b>，其余 £400 掉到第 6 档跟 Arthur 一起按比例分。答案里必须写出「两段」。</div>`}
+]},
+{t:'㉚ Week 7｜Administration：唯一想救公司的程序',pts:[
+ {t:'定义与法律依据',tag:'框架',b:`<p><b>Administration</b>：一种试图把财务失败的公司从破产中<b>救出来</b>的机制（a mechanism for attempting to save a financially unsuccessful company from going into insolvency）。法律依据是 <b>Enterprise Act 2002</b>（插入 IA 1986 的 Schedule B1）。</p>
+<p><b>Administrator 是谁</b>：一名<b>合格的破产执业人</b>（qualified insolvency practitioner），被任命来尝试挽救公司。</p>
+<div class="warn">Administrator ≠ liquidator。前者目标是<b>救</b>，后者目标是<b>终结并分钱</b>。题目问「谁能让公司继续经营」，答案只能是 administrator。</div>`},
+ {t:'谁能任命（两条路，一条不用上法院）',tag:'考点',b:`<table><tr><th>路径</th><th>谁</th><th>要不要法院</th></tr>
+<tr><td>向法院申请</td><td>creditor、director 或 the company 本身</td><td><b>要</b></td></tr>
+<tr><td>庭外任命</td><td><b>qualifying floating charge</b> 的持有人</td><td><b>不要</b>（out of court, Sch B1 para 14）</td></tr></table>
+<p>Debenhams 走的就是第二条：<b>GLAS Trust Corporation Ltd</b> 作为 qualifying floating charge holder，2019-04-09 庭外任命 Chad Griffin、Simon Kirkhope、Andrew Johnson（FTI Consulting）为 administrator。</p>
+<div class="tip">这条区别是真实的商业意义所在：浮动担保权人最关心资产别被分光，所以法律给它一个「不用排队上法院、直接派人接管」的快捷通道。</div>`},
+ {t:'三个目的（有先后顺序，这是重点）',tag:'考点',b:`<ol style="padding-left:18px"><li><b>Rescue the company</b> as a going concern（把公司作为持续经营体救活）</li><li><b>Achieve a better result for the creditors as a whole</b> than would be achieved if the company were wound up</li><li><b>Realise property</b> to make a distribution to one or more <b>secured or preferential</b> creditors</li></ol>
+<div class="warn">这三条是<b>层级</b>关系不是并列：只有第 1 条不可行时才考虑第 2 条，第 2 条也不可行才走第 3 条。Debenhams 的 Notice of move 明确写的是追求 <b>Purpose B</b>（better result for creditors），不是救公司——答题写「administrator 的目的就是救公司」会被扣分。</div>`},
+ {t:'程序期间发生什么',tag:'考点',b:`<ul style="padding-left:18px"><li>任命后进入 <b>moratorium</b>：通常<b>不会</b>在管理程序期间下 winding-up order，债权人也不能申请强制清盘</li><li>期限一般 <b>1 年</b>（可延长）</li><li>administrator 必须提出<b>rescue plan（救活方案）</b>，或明确声明公司<b>无法被救</b></li><li>公司事务由 administrator 接管，董事权力中止</li></ul>
+<div class="tip">moratorium 就是「breathing space」——给公司一段喘气时间做方案，同时挡住债权人各自来抢。这一个词足以答完「administration 对公司有什么好处」。</div>`},
+ {t:'优点与缺点（seminar Q10–13 的四个角度）',tag:'考点',b:`<table><tr><th>对象</th><th>优点</th></tr>
+<tr><td><b>公司</b></td><td>程序结束时公司<b>不一定消灭</b>；获得对债权人的临时喘息期以制定方案；阻止任何债权人申请强制清盘</td></tr>
+<tr><td><b>成员（股东）</b></td><td>公司未被清盘，股份仍存在；若救助成功，业务恢复会<b>提升股价</b>并恢复分红收入</td></tr>
+<tr><td><b>债权人</b></td><td>可从管理程序获得<b>高于清盘的回报</b>；无担保债权人受益于资产变现；浮动担保权人可<b>不经法院</b>任命 administrator；业务扭转后更符合债权人利益</td></tr></table>
+<table><tr><th>缺点</th><th>说明</th></tr>
+<tr><td><b>成本</b></td><td>administrator 角色密集且积极，费用上升极快</td></tr>
+<tr><td><b>控制权</b></td><td>任命通知一递交法院，公司<b>立刻完全失去控制权</b></td></tr>
+<tr><td><b>负面曝光</b></td><td>程序高度公开，必须在分支机构、公司网站刊登公告；客户会产生不确定，需要重建关系</td></tr></table>
+<div class="tip">四个角度记成「公司 / 股东 / 债权人 / 缺点」——seminar 就是按这个顺序问的四道题。答优点时一定要落到「与清盘相比」这个比较基准上。</div>`}
+]},
+{t:'㉛ Week 7｜Debenhams 全案：从 administration 到 dissolution，九问九答',pts:[
+ {t:'时间线（先把故事理顺）',tag:'框架',b:`<table><tr><th>日期</th><th>事件</th></tr>
+<tr><td>2019-04-09</td><td>GLAS Trust Corporation Ltd（qualifying floating charge holder）庭外任命 <b>Chad Griffin、Simon Kirkhope、Andrew Johnson</b>（FTI Consulting）为 administrator；目标 <b>Purpose B</b></td></tr>
+<tr><td>2019-05-17</td><td><b>Statement of Affairs 签署</b></td></tr>
+<tr><td>2020-03</td><td>依 <b>Sch B1 para 84</b> 直接走向 <b>dissolution</b>：已无财产可分配给债权人</td></tr>
+<tr><td>2020-05-22</td><td><b>Frasers Group plc</b> 依 <b>s122(1)(g)</b>（just and equitable）提 petition 要求清盘</td></tr>
+<tr><td>2021-01-25</td><td>法院下 <b>winding-up order</b>，Official Receiver（J Sullivan）接手</td></tr></table>
+<p>公司：Debenhams plc，公司号 05448421，案号 CR-2019-002456。</p>
+<div class="tip">这个案子最值钱的结论是：<b>administration 失败了</b>。判据在 two documents——<b>winding up order</b> 和 <b>notice of move from administration to petition</b>。seminar 第 2 题就是问这个，答案要能指出去哪份文件找。</div>`},
+ {t:'Statement of Affairs 里的关键数字',tag:'案例',b:`<table><tr><th>项目</th><th>金额</th></tr>
+<tr><td>子公司投资——<b>账面值</b></td><td>£1,918,476,300</td></tr>
+<tr><td>子公司投资——<b>预估变现</b></td><td><b>£121,000,000</b>（账面缩水到 6.3%）</td></tr>
+<tr><td>可供优先债权人的资产</td><td>£765,969.9</td></tr>
+<tr><td>浮动担保债务</td><td>£807,330</td></tr>
+<tr><td>优先债权人</td><td><b>无</b></td></tr>
+<tr><td>无担保债权——公司间（intercompany）</td><td>£696,516,339</td></tr>
+<tr><td>无担保债权——贸易债权人</td><td>£526,006,566</td></tr>
+<tr><td>无担保债权——税</td><td>£777,178</td></tr>
+<tr><td>无担保债权——应计费用</td><td>£3,578,000</td></tr>
+<tr><td>对成员的<b>总亏损</b></td><td>£1,273,234,044.7</td></tr></table>
+<div class="warn">数字要会「读结论」而不是只背：<b>可供分配的资产 £765,969.9 < 浮动担保债务 £807,330</b>，也就是说连担保债权人都拿不满，无担保债权人<b>一分都拿不到</b>。这才是「无财产可分配 → 走向 dissolution」的算术依据。</div>`},
+ {t:'Q1–Q4：定义、成败、谁能任命、谁任命的',tag:'例题',b:`<table><tr><th>问</th><th>答</th></tr>
+<tr><td>Q1 Administration 是什么</td><td>试图把财务失败的公司从破产中救出的机制（Enterprise Act 2002）</td></tr>
+<tr><td>Q2 Debenhams 的 administration 成功了吗？出处在哪</td><td><b>不成功</b>。证据在 <b>winding up order</b> 与 <b>notice of move from administration to petition</b></td></tr>
+<tr><td>Q3 谁能任命 administrator</td><td>① creditor / director / company 可向<b>法院</b>申请；② <b>qualifying floating charge</b> 持有人可<b>不经法院</b>任命</td></tr>
+<tr><td>Q4 本案的 administrator 是谁、谁任命的</td><td>Chad Griffin、Simon Kirkhope、Andrew Johnson；由 <b>GLAS Trust Corporation Limited</b>（浮动担保权人）任命（见 Notice of move 第 15 页）</td></tr></table>`},
+ {t:'Q5–Q8：SoA 的内容、漏报的刑责、为何转 dissolution、administrator 做了什么',tag:'例题',b:`<table><tr><th>问</th><th>答</th></tr>
+<tr><td>Q5 SoA 包含什么内容</td><td>依 <b>s99</b>：公司的资产、债务与负债；债权人的姓名与地址；各债权人持有的担保；担保设定的日期等</td></tr>
+<tr><td>Q6 员工/高管拒交 SoA，或明知不实仍作声明，法律后果？</td><td>依 <b>s210</b>（material omissions from statement relating to company's affairs）：<b>监禁或罚金，或两者并罚</b></td></tr>
+<tr><td>Q7 为什么停止 administration、转为 petition 清盘</td><td>已无法合理、实际地救活公司；<b>没有任何财产可供分配给债权人</b>（Notice of move 第 9 页）</td></tr>
+<tr><td>Q8 管理期间 administrator 做了哪些事</td><td>① 把公司资产与业务<b>卖给 Newco</b>；② 取得股东名册、处理股东询问；③ 处理租约；④ 处理税务问题；⑤ <b>调查公司</b>——查董事、要求提交 SoA、审阅董事会记录、审查担保有效性、审查财务信息并就董事行为出具报告</td></tr></table>
+<div class="tip">Q8 那五条是「administrator 的实务工作清单」，考试换成任何一家公司都通用。<b>第 5 条（调查董事行为）尤其值钱</b>，因为它连着后面可能出现的 disqualification 与 wrongful trading。</div>`},
+ {t:'Q9：administrator 的目的三选（一定按顺序写）',tag:'公式',b:`<p><i>The administrator must perform his functions with the objective of: (1) rescuing the company as a going concern; or (2) achieving a better result for the company's creditors as a whole than would be achieved if the company were wound up; or (3) realising property in order to make a distribution to one or more secured or preferential creditors.</i></p>
+<p>Debenhams 属于第 (2) 项——Notice of move 第 15 页明确写的是 better result for creditors，而非 rescue the company。</p>`}
+]},
+{t:'㉜ Week 7｜强制 vs 自愿：五处法律后果 + 作业选择题答案',pts:[
+ {t:'强制清盘 vs 自愿清盘（作业第 2 题的标准表）',tag:'考点',b:`<table><tr><th>差别</th><th>Compulsory</th><th>Voluntary</th></tr>
+<tr><td><b>控制权</b></td><td>由<b>法院</b>控制程序</td><td>MVL 由<b>成员</b>控制；CVL 由<b>债权人</b>控制</td></tr>
+<tr><td><b>起算时点</b></td><td>自 <b>petition 提交</b>之日开始</td><td>自通过清盘<b>决议</b>之日开始</td></tr>
+<tr><td><b>清盘人</b></td><td><b>Official Receiver</b> 参与并通常充任，属法院官员</td><td>Official Receiver <b>完全不参与</b>；由成员或债权人选任，<b>不是</b>法院官员</td></tr>
+<tr><td><b>诉讼</b></td><td>针对公司的诉讼<b>自动中止</b>，先前的处分或扣押<b>无效</b></td><td><b>没有</b>自动中止，先前的处分也不因此无效；但清盘人可向法院申请同类命令</td></tr>
+<tr><td><b>管理与员工</b></td><td>董事被清盘人取代；员工<b>被解雇</b>（随命令生效）</td><td>董事同样被取代；但自愿清盘<b>开始本身不会自动解雇员工</b></td></tr></table>
+<div class="warn">这两栏最容易反着写的就是<b>「员工」</b>和<b>「诉讼」</b>：自动解雇与自动中止都是<b>强制清盘</b>的专属效果。自愿清盘只有三条后果（停止交易 / 股份转让受限 / 董事失权）。</div>`},
+ {t:'作业选择题 1：s123 哪一项构成无力偿债',tag:'例题',b:`<p><b>答案：c</b>（Charlene，£1,000，四周前书面送达注册办事处，仍拒付）</p>
+<table><tr><th>选项</th><th>为什么错</th></tr>
+<tr><td>a Arthur £300</td><td>金额<b>未超过 £750</b></td></tr>
+<tr><td>b Bill £2,000，两周</td><td>两周（14 天）<b>未满 21 天</b></td></tr>
+<tr><td>c Charlene £1,000，四周</td><td>✓ 超过 £750、超过 21 天、书面送达注册办事处、未付款/未提供担保</td></tr>
+<tr><td>d Derek £4,000，只打电话</td><td><b>没有书面 statutory demand 送达注册办事处</b>，口头催款不构成</td></tr></table>
+<div class="tip">这类题只考三个数：<b>£750、21 天、registered office 书面送达</b>。三个都对才成立。</div>`},
+ {t:'作业选择题 2：谁不能 petition',tag:'例题',b:`<p><b>答案：a — the Registrar of Companies</b></p>
+<p>s124(1) 的名单只有四个：<b>directors</b>、<b>a shareholder</b>（petition 前 18 个月中至少 6 个月登记在册）、<b>a creditor</b>、<b>the company itself</b>。登记官负责把文件登记入册，不负责送公司上路。</p>
+<div class="warn">选项 b「股份已缴足的成员」是可以的——参诉资格看<b>登记时长</b>，不看有没有缴足。这是故意设的干扰。</div>`},
+ {t:'一页速记：数字表',tag:'考点',b:`<table><tr><th>数字</th><th>属于哪一条</th></tr>
+<tr><td><b>£750</b></td><td>s123(1)(a) 债务门槛</td></tr>
+<tr><td><b>21 天</b></td><td>s123(1)(a) 催款后的宽限期</td></tr>
+<tr><td><b>6 / 18 个月</b></td><td>s124(1) 股东参诉的登记时长要求</td></tr>
+<tr><td><b>75%</b></td><td>special resolution 的票数</td></tr>
+<tr><td><b>15 天</b></td><td>决议送交 Registrar（MVL 与 CVL 都是）</td></tr>
+<tr><td><b>7 天</b></td><td>CVL 债权人会议通知的最短提前期</td></tr>
+<tr><td><b>14 天</b></td><td>CVL 召集债权人会议</td></tr>
+<tr><td><b>28 天</b></td><td>MVL 转 CVL 时召集债权人会议</td></tr>
+<tr><td><b>£800</b></td><td>员工薪资每人优先受偿上限</td></tr>
+<tr><td><b>1 年</b></td><td>administration 的一般期限</td></tr>
+<tr><td><b>5 名</b></td><td>清算委员会里债权人代表的上限</td></tr></table>
+<div class="tip">考前十分钟只看这张表。清盘题的失分九成不是不懂法理，是数字记串——尤其<b>7 / 14 / 15 / 28</b> 这四个。</div>`}
+]},
+{t:'㉝ Week 9｜国际贸易融资：B/L 为什么要过银行',pts:[
  {t:'一张图看懂单据流转（D/P 托收）',tag:'框架',b:`<p>先看图，再看下面六步。上排走单据，下排走货——<b>两层的交汇点就是银行和提单</b>。</p>
 <svg class="flow" viewBox="0 0 760 470" role="img" aria-label="国际贸易单据流转图">
   <title>单据走银行，货物走船</title>
