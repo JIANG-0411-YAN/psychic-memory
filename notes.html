@@ -177,7 +177,7 @@
 
 <script>
 const DATA = [
-{id:'pt',name:'Personal Tax',desc:'CH50027 · 已按 Week 1–4 课件对齐 · 2 小时笔试占 100%',chapters:[
+{id:'pt',name:'Personal Tax',desc:'CH50027 · 已按 Week 1–12 课件对齐 · 2 小时笔试占 100%',chapters:[
 {t:'① Week 1｜英国税制 & Self Assessment（考点密集）',pts:[
  {t:'税种分类：direct / indirect，capital / revenue',tag:'考点',b:`<table><tr><th>税种</th><th>直接/间接</th><th>资本/收益</th></tr>
 <tr><td>Income Tax</td><td>Direct</td><td>Revenue</td></tr>
@@ -493,89 +493,294 @@ Tax = 49,100 × 20% = 9,820 + 49,730 × 40% = 19,892 → <b>£29,712</b><br>
 <tr><td><b>Employment income 2025/26</b></td><td><b>22,500</b></td></tr></table>
 <div class="warn">那笔 2026 年 9 月才发的 £4,800 是<b>预期</b>，2025/26 一分不算（receipts basis）。bonus 看「什么时候收到」而不是「业绩属于哪一年」——业绩是 year ended 31 Mar 2025，但 30 Sep 2025 才收到，就落在 2025/26。</div>`}
 ]},
-{t:'⑥ Week 9–10｜Self-employment & Basis period（预习 · 已写细）',pts:[
- {t:'这一章到底在算什么（先看全局）',tag:'框架',b:`<p>自雇（sole trader）没有工资单，所以要自己把<b>会计利润</b>换算成<b>税务口径的营业利润</b>，再并进 total income 交 income tax + Class 4 NIC。</p>
-<p>做题顺序固定四步，一步都不能跳：</p>
+{t:'⑥ Week 5｜Benefits in kind ①（其他资产 · 公司车 · 燃油）',pts:[
+ {t:'benefits in kind 的四种类型（先对号入座）',tag:'框架',b:`<table><tr><th>Benefit</th><th>怎么算</th><th>关键句</th></tr>
+<tr><td>资产借用 use of assets</td><td>higher of（20%×MV 首次提供；employer 付的租金）× n/12 − 员工出的钱</td><td>one mobile phone per employee exempt</td></tr>
+<tr><td>资产赠送 gift of asset</td><td>higher of（给时 MV − 付的钱）和（首次提供时 MV − 已评 benefit − 付的钱）</td><td>no time apportionment</td></tr>
+<tr><td>公司车 car benefit</td><td>X% ×（list price − capital contribution ≤ £5,000）× n/12 − 员工付的用车钱</td><td>用 list price，不是 cost</td></tr>
+<tr><td>燃油 fuel benefit</td><td>X% × £28,200 × n/12</td><td>只有 employer 给 private fuel 才算</td></tr></table>
+<div class="tip">四种里的 X% 都是同一个 CO2 档位：算完车直接拿来算油，不用重算。</div>`},
+ {t:'资产借用：higher of 20% 或租金',tag:'公式',b:`<ul>
+<li>taxable benefit = higher of（<b>20% × market value when first provided</b>；<b>rental paid by employer</b>）× n/12 − employee contribution</li>
+<li>资产还在公司手里、只借你私用 → 每年都要评这一笔。</li>
+<li>每名员工 <b>一部手机</b> exempt。</li></ul>
+<div class="tip">「when first provided」的 MV 是起点，之后贬值不影响 20% 的基数。</div>`},
+ {t:'资产赠送 Gift of asset',tag:'考点',b:`<ul>
+<li>全新资产 → 按 <b>cost</b> 征；</li>
+<li>用过的 → 取 <b>higher of</b>：<br>① market value when given − price paid by employee<br>② market value when first made available − 已评过的 use benefit − price paid</li></ul>
+<p><b>例（Gerald 的电视）</b>：2024-06-01 成本 £900，2025-04-06 送他时 MV £850，他付 £250。2024/25 已评 900×20%×10/12 = 150。<br>① 850−250 = 600；② 900−150−250 = 500 → 取 <b>£600</b>。</p>
+<div class="warn">赠送那年 <b>不再 time apportion</b>；而且是二选一，不是两项相加。</div>`},
+ {t:'公司车百分比：CO2 表（背下来）',tag:'公式',b:`<table><tr><th>CO2 (g/km)</th><th>%</th></tr>
+<tr><td>51–54</td><td>16%</td></tr>
+<tr><td>55</td><td>17%</td></tr>
+<tr><td>每再高 5 g/km</td><td>+1%</td></tr>
+<tr><td>上限</td><td><b>37%</b></td></tr>
+<tr><td>diesel 不满足 RDE2</td><td>+4%（同样不超 37%）</td></tr></table>
+<div class="tip">CO2 不是 5 的倍数 → <b>向下取到 5 的倍数</b>：162→160、103→100、111→110。</div>
+<p><b>car benefit = X% ×（list price − capital contribution）× n/12 − 员工付的「用车」钱</b>；capital contribution 最多扣 £5,000。</p>
+<p><b>例 Fernando</b>：list £22,600，CO2 249，付了 £1,200 用车费 → 17% + (245−55)/5 = 55% → cap 37% → 37%×22,600 − 1,200 = <b>£7,162</b>。</p>`},
+ {t:'燃油 benefit',tag:'公式',b:`<ul>
+<li>fuel benefit = X% × <b>£28,200</b> × n/12（X% 用同一档位）</li>
+<li>员工自己掏了一部分油钱 → <b>不减</b>，除非把整笔 private fuel 全额补回才全免</li>
+<li>年内停供过、后来又恢复 → 按<b>全年</b>算</li></ul>
+<p><b>例</b>：37% × 28,200 = <b>£10,434</b>。员工付 £600（实际油费 £1,000）→ 一分钱都不减。</p>
+<div class="warn">同一年有车又给油，两个 benefit 都要加进 employment income。</div>`},
+ {t:'Week 5 seminar 三道题答案',tag:'例题',b:`<ul>
+<li><b>Peter</b>（资产借用+赠送）：23/24 100；24/25 200；25/26 150；gift 取 higher(600, 1000−450=550) = <b>600</b></li>
+<li><b>Lewis</b> diesel 满足 RDE2、122g → 17%+13%=30%，8/12 → 13,500×30%×8/12 = <b>£2,700</b></li>
+<li><b>Nico</b> 162→160 → 17%+21%=38% → 封顶 37% → 16,400×37% = <b>£6,068</b></li>
+<li><b>Sebastian</b> 103→100 → 17%+9%+4% = 30% → 14,000×30% = <b>£4,200</b></li>
+<li><b>Brain</b> 111→110 → 28% → car 28%×15,000−270 = <b>£3,930</b>；fuel 28%×28,200 = <b>£7,896</b></li></ul>`},
+ {t:'W5 易错 4 条',tag:'易错',b:`<ol>
+<li>car 用 <b>list price</b>（不是 employer 实际付的 cost）。</li>
+<li>capital contribution 最多只能扣 £5,000。</li>
+<li>diesel +4% 只在不满足 RDE2 时；加完照样封顶 37%。</li>
+<li>员工付的部分油钱不抵 fuel benefit，除非全部报销。</li></ol>`}
+]},
+{t:'⑦ Week 6｜Benefits in kind ②（住宿 · related expenses）',pts:[
+ {t:'住宿 benefit：先判断是不是 job-related',tag:'考点',b:`<ul>
+<li><b>Job-related → 无 taxable benefit</b>（三条满足其一）：① 为履行职责所必需；② 行业惯例提供；③ 员工安全受特别威胁的安保安排。</li>
+<li>不是 job-related → general charge + additional charge − 员工付的 rent。</li></ul>`},
+ {t:'General charge + additional charge',tag:'公式',b:`<table><tr><th>项</th><th>算法</th></tr>
+<tr><td>General charge</td><td>higher of：annual value ／ employer 实际付的租金（租来的房）</td></tr>
+<tr><td>Additional charge</td><td>(cost + capital expenditure − £75,000) × 3.75%</td></tr>
+<tr><td>减</td><td>员工付的 rent / contribution</td></tr></table>
+<ul>
+<li>cost = 买价 + <b>开始提供之前</b>的改良支出；</li>
+<li>employer 买下超过 <b>6 年</b>才第一次给员工住 → 用 <b>first occupied 时的 MV</b> 代替 cost；</li>
+<li>年中入住 → 两个 charge 都要 <b>time apportion</b>（× n/12）。</li></ul>`},
+ {t:'Related expenses（暖 · 光 · 清洁 · 维修 · 家具）',tag:'公式',b:`<table><tr><th>项目</th><th>计</th></tr>
+<tr><td>heating, lighting, cleaning</td><td>cost to employer</td></tr>
+<tr><td>repairing, maintaining, decorating</td><td>cost to employer</td></tr>
+<tr><td>furniture</td><td><b>20% × MV when first provided × n/12</b></td></tr></table>
+<div class="warn">job-related 住宿的 related expenses 合计 <b>不得超过 10% × net earnings</b>（net earnings = total employment income，不含这些 related benefits），超了按 10% 封顶。</div>
+<p><b>例 Lily</b>：salary £70,000，heating 等 £8,000 + furniture 20%×20,000 = 4,000 → 12,000，封顶 10%×70,000 = <b>£7,000</b>。</p>`},
+ {t:'例题：Jones & Peter',tag:'例题',b:`<p><b>Jones</b>：annual value £4,000，2013 年买 £100,000，2024 年入住时 MV £120,000，租金 £500 → (120,000−75,000)×3.75% = 1,688；4,000 + 1,688 − 500 = <b>£5,188</b>。</p>
+<p><b>Peter（2025/26，6 月起住 10 个月）</b>：AV 1,700×10/12 = 1,417；(90,000+15,000−75,000)×3.75%×10/12 = 938；1,417 + 938 − 1,000 = <b>£1,355</b>。</p>
+<div class="tip">看入住那年：6 月入住 = 10 个月，别拿全年数。</div>`},
+ {t:'Week 6 seminar：Mark 这道综合题',tag:'例题',b:`<ul>
+<li>住房：MV £150,000（6 Jun 2025）→ additional charge (150,000−75,000)×3.75%×10/12；general charge 取期间 annual value £1,100×10/12；</li>
+<li>related：council tax £620、electricity £280、cleaning £150 加；电话 £120 不算；furniture 20%×7,500×10/12；</li>
+<li>home fitness system：20%×6,000 的 use benefit；</li>
+<li>其余：mileage 16,000×35p 对比 45p/25p；partnership £18,200；rent £2,600；dividend £1,300；NSI interest £1,200；Gift Aid £4,600；payroll giving £900；professional fee £500 可扣，networking £950 不可扣。</li></ul>`},
+ {t:'W6 易错',tag:'易错',b:`<ol>
+<li>£75,000 的门槛是 cost + capital expenditure，超过的部分整体×3.75%，不是分段。</li>
+<li>6 年规则：买下 6 年后才第一次给人住 → 用 MV。</li>
+<li>job-related 的 10% 限制用的是 net earnings。</li>
+<li>家具是 20% × MV × n/12，不是 20% 一次性。</li></ol>`}
+]},
+{t:'⑧ Week 7｜Beneficial loan · Child benefit · PAYE',pts:[
+ {t:'Beneficial loan：官方利率 3.75%',tag:'公式',b:`<ul>
+<li>taxable benefit = loan × official rate（2025/26 = <b>3.75%</b>）− 员工实际付的利息</li>
+<li>全年任一时点贷款总额 ≤ <b>£10,000</b> → 无 benefit</li></ul>
+<table><tr><th>方法</th><th>怎么算</th></tr>
+<tr><td>Average method</td><td>(期初余额 + 期末余额)/2 × 3.75% − 利息；年内借/还 → 用那天当起点/终点</td></tr>
+<tr><td>Strict method</td><td>按实际余额分段 × 3.75% − 利息</td></tr></table>
+<div class="warn">HMRC 或纳税人任一方可选 strict；考试两个都算，HMRC 会取 <b>较高的 strict</b>。</div>`},
+ {t:'贷款例题（Jack）',tag:'例题',b:`<p>£35,000 贷款 31 Mar 2025，利率 1%；1 Jun 还 5,000，1 Dec 还 15,000，期末 15,000。</p>
+<ul>
+<li>average：(35,000+15,000)/2×3.75% = 938 − 利息 258 = <b>680</b></li>
+<li>strict：35,000×3.75%×2/12 + 30,000×3.75%×6/12 + 15,000×3.75%×4/12 = 1,313 − 258 = <b>1,055</b></li></ul>`},
+ {t:'Child benefit income tax charge',tag:'公式',b:`<table><tr><th>ANI</th><th>charge</th></tr>
+<tr><td>&lt; £60,000</td><td>0</td></tr>
+<tr><td>£60,000 – £80,000</td><td>child benefit × (ANI − 60,000)/200 × 1%（向下取整）</td></tr>
+<tr><td>&gt; £80,000</td><td>全部 child benefit</td></tr></table>
+<p>ANI = net income − gross personal pension contribution − gross gift aid。</p>
+<p><b>例 Petra</b>：trading 66,500 − gift aid 400×100/80=500 → 66,000；(66,000−60,000)/200 = 30% × 1,076 = <b>£323</b>。</p>
+<p><b>例 Chi</b>：63,000 → 3,000/200 = 15% × 1,789 = <b>£268</b>。</p>`},
+ {t:'Exempt benefits（记住这几类）',tag:'考点',b:`<ul>
+<li>canteen / uniforms / sports &amp; recreation（对全体员工开放）</li>
+<li>qualifying removal expenses 上限 <b>£8,000</b></li>
+<li>workplace car parking；workplace nurseries</li>
+<li>one mobile phone per employee</li>
+<li>trivial benefits ≤ £50（不是现金/券）</li>
+<li>long service award ≤ £50/年（至少 20 年）</li>
+<li>overseas medical insurance exempt；UK medical insurance 是应税 benefit</li></ul>`},
+ {t:'PAYE 三张表 + 税的计算',tag:'考点',b:`<table><tr><th>表</th><th>是什么</th><th>截止</th></tr>
+<tr><td><b>P11D</b></td><td>全年 benefits &amp; expenses</td><td>税年后 <b>7 月 6 日</b></td></tr>
+<tr><td><b>P60</b></td><td>年度收入/税/NIC 汇总</td><td>税年后 <b>5 月 31 日</b></td></tr>
+<tr><td><b>P45</b></td><td>离职；1→HMRC，2&amp;3→新雇主，1A→员工</td><td>离职时</td></tr></table>
+<p>income tax payable = income tax liability − tax suffered at source − PAYE。</p>`},
+ {t:'Week 7 seminar：William / Carol',tag:'例题',b:`<ul>
+<li><b>William</b>：salary 174,035 + car 25,947 + fuel 10,434 = 210,416；tax 7,540 + 38,374 + 45,914。把 £8,000 contribution 全放 fuel（Option 1）更省：fuel 0，car 涨 1,200 → 省 (10,434−1,200)×45%。</li>
+<li><b>Carol</b> 贷款 40,000，12-06 还 18,000，付息 350：average 1,163−350=<b>813</b>；strict 1,275−350=<b>925</b>。</li></ul>`},
+ {t:'Week 7 supporting class（David）',tag:'例题',b:`<p>考点：company car（list 70,200，员工出 9,000，diesel 102 → 含 4%）、fuel（月付 150 不抵除非全额）、2 部手机只免 1 部（另一部 520 应评）、£96,000 贷款 + £14,000（1.5%）、removal £10,500（超 8,000 部分要评）、dividend 4,500、ISA 利息 exempt。</p>`}
+]},
+{t:'⑨ Week 8｜Mid-term review',pts:[
+ {t:'Q1 Marriage allowance',tag:'例题',b:`<p>Alice 36,000 / James 11,800。</p>
+<ul>
+<li>不转：Alice (36,000−12,570)×20% = <b>4,686</b>；James 0。</li>
+<li>转 1,260：James PA 12,570−1,260=11,310 → taxable 490 → 98；Alice 得 tax reducer 252 → 4,434。合计 4,532 vs 4,686 → 省 <b>£154</b>。</li></ul>
+<div class="warn">marriage allowance 给的是 <b>tax reducer £252</b>，不是减 taxable income。</div>`},
+ {t:'Q2–Q5 Jordan（申报 / 检查 / 补缴 / 记录）',tag:'例题',b:`<ul>
+<li><b>Q2</b>：notice 15 Aug 2026 + 3 个月 = 15 Nov 2026（晚于 31 Oct，取晚的）→ 纸质截止 <b>15 Nov 2026</b>。</li>
+<li><b>Q3</b>：逾期提交 → notice 截止到 12 个月纪念日后的 quarter day（quarter days：31 Jan / 30 Apr / 31 Jul / 31 Oct）；常见理由：漏报收入、乱报扣除、HMRC 掌握的信息、随机抽查。</li>
+<li><b>Q4</b>：balancing payment = 15,600 − 6,500 − 1,600×2 = <b>£5,900</b>。</li>
+<li><b>Q5</b>：受雇（非 business）记录留 1 年 → 到 <b>31 Jan 2028</b>；自雇要 5 年。</li></ul>`},
+ {t:'Q6–Q9 其他',tag:'例题',b:`<ul>
+<li><b>Q6 税政策</b>：petrol cars → CO2 越高 benefit % 越高 + fuel benefit；tobacco/alcohol → excise duty；sugary drinks → soft drinks levy。</li>
+<li><b>Q7 Amelia（director bonus）</b>：earliest of（payment 20 Jul 2026、entitlement 10 Jul、credited 1 Jun 2026、period end 30 Jun 2026）→ <b>1 Jun 2026 → 2026/27</b>。</li>
+<li><b>Q8 Jenny</b> 七因素：公司提供设备、必须本人做不能转包、每周去公司受指示、不能给别人干、公司给 laptop、几乎无经营成本、接受公司安排的连续工作。</li>
+<li><b>Q9 Silvia</b>：66,950 − 2,000（gross gift aid）= 64,950；(64,950−60,000)/200 = 24%（向下）× 2,089 = <b>£501</b>。</li></ul>`},
+ {t:'Ivy 综合题几个坑',tag:'易错',b:`<ul>
+<li>月薪 8,520×12 = 102,240；bonus 看 receipts basis（payment/entitlement 早者）。</li>
+<li>mileage 50p 报销要对比 45p/25p：只有 business miles 算，normal commute 不算。</li>
+<li>car 10-01 起 → 6/12；diesel 103→100 → 17%+9%+4%=30%。</li>
+<li>2 部手机只免 1 部，另一部 600 记 benefit。</li>
+<li>house：cost 246,500 + 28,500 − 75,000 → ×3.75%×12/12（租 £400/月可抵）；business use 12% 部分扣掉。</li>
+<li>gilts：accrued interest 要按持有期间拆（08-01 到 10-31）。</li></ul>`}
+]},
+{t:'⑩ Week 9｜Self-employment：tax adjusted trading profit',pts:[
+ {t:'这一章到底在算什么（先看全局）',tag:'框架',b:`<p>自雇（sole trader）没有工资单，要把<b>会计利润</b>换算成<b>税务口径的营业利润</b>，再并进 total income 交 income tax + Class 4 NIC。</p>
 <table><tr><th>Step</th><th>做什么</th><th>英文</th></tr>
-<tr><td>1</td><td>拿会计净利润（profit before tax per accounts）</td><td>accounting profit</td></tr>
-<tr><td>2</td><td>加回不可扣支出、扣掉非营业收入 → 税务调整后利润</td><td>tax adjusted trading profit</td></tr>
-<tr><td>3</td><td>再减 capital allowances（资本减免）</td><td>capital allowances</td></tr>
-<tr><td>4</td><td>按 basis period 规则，落到「本税年确认多少」</td><td>basis of assessment</td></tr></table>
-<div class="tip">题目给的 profit before tax 永远不是答案。看到 depreciation、private use、capital 这三个词，就要开始调了。</div>`},
- {t:'调增：会计上扣了、税上不许扣的项目',tag:'考点',b:`<table><tr><th>项目</th><th>英文</th><th>为什么不让扣</th></tr>
-<tr><td>折旧</td><td>depreciation</td><td>税上只认 capital allowances，不能双重</td></tr>
-<tr><td>资本性支出</td><td>capital expenditure</td><td>不是 revenue 性质（买设备、改建、扩建）</td></tr>
-<tr><td>私人用途部分</td><td>private use</td><td>不满足 wholly &amp; exclusively for the trade</td></tr>
-<tr><td>招待客户</td><td>business entertaining</td><td>英国税法一律不认（员工食堂属例外）</td></tr>
-<tr><td>礼品</td><td>gifts</td><td>除非有明显广告标识且单价很低</td></tr>
-<tr><td>罚款、罚金</td><td>fines / penalties</td><td>违法行为的成本不予扣除</td></tr>
-<tr><td>一般性坏账准备</td><td>general provision</td><td>不是已确定的负债（呼应 IAS 37）</td></tr>
-<tr><td>所得税、NIC</td><td>income tax / NIC</td><td>税本身不能当费用</td></tr></table>
-<div class="warn">易混：<b>specific provision</b> 与 <b>bad debt written off</b> 可扣，<b>general provision</b> 不可扣。题目写「provision for doubtful debts」一定要看清是 general 还是 specific。</div>`},
- {t:'调减：进了利润、但不是营业所得',tag:'公式',b:`<table><tr><th>项目</th><th>处理</th></tr>
-<tr><td>银行利息、股息</td><td>扣掉 → 走 savings / dividend，不在营业利润里征</td></tr>
-<tr><td>租金收入</td><td>扣掉 → 走 property income</td></tr>
-<tr><td>出售固定资产的利润</td><td>扣掉 → 走 CGT</td></tr>
-<tr><td>自己给自己开的工资</td><td>不存在；sole trader 的 drawings 不是费用</td></tr></table>
-<div class="tip">调减项一般只有一两个，藏在十几个调增里。先把 income 侧扫一遍：利息、租金、卖资产。</div>`},
- {t:'Capital allowances：三个池子，两种减免',tag:'公式',b:`<table><tr><th>工具</th><th>适用范围</th><th>2025/26 金额</th></tr>
-<tr><td><b>AIA</b>（Annual Investment Allowance）</td><td>plant &amp; machinery，<b>不含汽车</b></td><td>£1,000,000 一次性全额扣</td></tr>
-<tr><td><b>WDA 18%</b>（main pool）</td><td>一般设备，余额递减</td><td>余额 × 18%</td></tr>
-<tr><td><b>WDA 6%</b>（special rate pool）</td><td>integral features（暖气、电梯、照明）、long-life assets、高排放汽车</td><td>余额 × 6%</td></tr>
-<tr><td>零排放汽车</td><td>新车</td><td>100% FYA（以教材当年规定为准）</td></tr>
-<tr><td>小额余额</td><td>pool 余额 ≤ £1,000</td><td>全额扣（small pool allowance）</td></tr></table>
-<p>顺序永远是：<b>先给 AIA，再对剩下的余额算 WDA</b>。</p>
-<div class="warn">① 汽车不能用 AIA；② 有私用比例时，CA 要按 business use % 折算，私用部分不给；③ 卖资产时把卖价从池子里扣，可能出现 balancing charge（要交税）或 balancing allowance。</div>`},
- {t:'Basis period：2024/25 起改成 tax year basis',tag:'考点',b:`<p>现在每个税年征的是<b>该税年内（6 Apr – 5 Apr）实际赚到的利润</b>，不再用「以会计期间结尾」的老规则。</p>
-<p>所以会计期不是 4 月 5 日结束的，就要按<b>天数分摊（time apportionment）</b>，把跨年的两个会计期切成一个税年。</p>
-<div class="tip">例题给「year ended 31 December」，就把 2025 期和 2026 期按天数切，拼满 6 Apr 2025 – 5 Apr 2026。天数用题目给的，别自己估。</div>
-<div class="warn">2023/24 的过渡期额外利润叫 <b>transitional profits</b>，分 5 年摊。这类题只需知道有这回事，不要写进常规计算。</div>`},
- {t:'Trading losses：五种出口，顺序要分清',tag:'考点',b:`<table><tr><th>情形</th><th>能抵什么</th><th>英文</th></tr>
+<tr><td>1</td><td>拿会计净利润</td><td>net profit per accounts</td></tr>
+<tr><td>2</td><td>加回不可扣支出、扣掉非营业收入</td><td>add back / deduct</td></tr>
+<tr><td>3</td><td>减 capital allowances</td><td>capital allowances</td></tr>
+<tr><td>4</td><td>按 basis period 落到本税年</td><td>basis of assessment</td></tr></table>
+<div class="tip">看到 depreciation、private use、capital 三个词，就要开始调了。</div>`},
+ {t:'Badges of trade（6 个徽章）',tag:'考点',b:`<ul>
+<li><b>Subject matter</b>：交易的东西本身</li>
+<li><b>Frequency</b>：买卖次数多 → 像贸易</li>
+<li><b>Length of ownership</b>：买完很快卖 → 像贸易</li>
+<li><b>Profit motive</b>：有赚钱动机 → 强烈指示</li>
+<li><b>Supplementary work / marketing</b>：加工、打广告 → 像贸易</li>
+<li><b>Manner of acquisition</b>：继承/偶然得来再卖 → 不像贸易</li></ul>`},
+ {t:'调整会计利润 proforma',tag:'公式',b:`<table><tr><th>£</th></tr>
+<tr><td>Net profit per account　X</td></tr>
+<tr><td>Add back：不可扣支出　X</td></tr>
+<tr><td>Deduct：不是 trading income 的　(X)</td></tr>
+<tr><td>Adjusted profit　X</td></tr>
+<tr><td>Less: capital allowances　(X)</td></tr>
+<tr><td><b>Trading income　X</b></td></tr></table>
+<table><tr><th>规则</th><th>处理</th></tr>
+<tr><td>trading related</td><td>不调</td></tr>
+<tr><td>non-trading related</td><td>加回</td></tr>
+<tr><td>employer related</td><td>加回</td></tr>
+<tr><td>employee related</td><td>不调</td></tr>
+<tr><td>capital expenditure</td><td>加回</td></tr>
+<tr><td>revenue expenditure</td><td>不调</td></tr></table>`},
+ {t:'Entertaining · Gifts · Subscription',tag:'考点',b:`<ul>
+<li><b>Entertaining</b>：一律不许扣，<b>除非</b>招待员工。</li>
+<li><b>Gifts to customers</b> 可扣的三条件：<br>① 每人每年 ≤ £50；② 不是 food、drink、tobacco、voucher；③ 带明显广告。</li>
+<li><b>Subscriptions</b>：trade/professional body 可扣。</li>
+<li><b>Charitable donation（非 Gift Aid）</b>：小、给本地、纯为生意 → 可扣；national/international → 不可扣；Gift Aid 的 → 不可扣；political → 不可扣。</li></ul>`},
+ {t:'Legal fees · 租车 · 其他支出',tag:'考点',b:`<table><tr><th>项目</th><th>可扣？</th></tr>
+<tr><td>法律：违法行为的官司 / 初次取得 short lease</td><td>❌</td></tr>
+<tr><td>法律：续 short lease(≤50 年) / 对供应商客户的违约官司 / 会计审计费</td><td>✅</td></tr>
+<tr><td>租车 CO2 ≤ 50g/km</td><td>❌ 全部不能扣</td></tr>
+<tr><td>租车 CO2 &gt; 50g/km</td><td>加回 <b>15%</b> of leasing charges</td></tr>
+<tr><td>qualifying loan interest</td><td>不在这里扣（走 total income 的 deduction）</td></tr>
+<tr><td>patent royalties</td><td>✅</td></tr>
+<tr><td>bad debt：trade 的 write off</td><td>✅；non-trade 加回</td></tr>
+<tr><td>罚款 penalties</td><td>⚠️ 成员工资上的→不调；公司自己的→加回</td></tr>
+<tr><td>pre-trading expenditure（开业前 7 年内）</td><td>✅ 视为开业当天发生</td></tr>
+<tr><td>自己的 salary / drawings / 资本利息</td><td>加回</td></tr>
+<tr><td>给家人的工资超市场价部分</td><td>加回超出部分</td></tr>
+<tr><td>老板拿货自用（成本已入账）</td><td>加回 售价</td></tr></table>`},
+ {t:'例题 John（year ended 31 May 2025）',tag:'例题',b:`<p>Net profit 10,400；加：depreciation 1,500、私人用车 3,000×20%=600、租车 500×15%=75、客户招待 750；减：bank interest 500；再减 capital allowances 860 → <b>£11,965</b>。</p>
+<div class="tip">wages 里 John 太太的 10,000 若属市场价 → 0 调整；只有超出商业合理部分才加回。</div>`},
+ {t:'Week 9 seminar：Bayle',tag:'例题',b:`<ul>
+<li>gifts：£110 的钟（带名字、&lt;50？不，>50 → 不可扣）vs £40 香槟（食品 → 不可扣）；political 2,900 不可扣。</li>
+<li>leased car 74g → &gt;50 → 加回 15%；lease 从 1 May 2025 → n/12 计。</li>
+<li>professional fees：accountancy 可扣，£600 IHT planning 属私人 → 加回。</li>
+<li>property expenses 2/5 是私人公寓 → 加回。</li>
+<li>travel 里的 parking fines £520 → 加回。</li>
+<li>other：Law Society 订阅可扣（relevant），golf club £960 不可扣。</li>
+<li>revenue 里 £2,800 是追回的坏账（已在上一年扣除）→ 要计入。</li></ul>`},
+ {t:'Capital allowances：三个池子、两种减免',tag:'公式',b:`<table><tr><th>工具</th><th>适用范围</th><th>2025/26</th></tr>
+<tr><td><b>AIA</b> Annual Investment Allowance</td><td>plant &amp; machinery（<b>不含汽车</b>）</td><td>£1,000,000 一次性全扣</td></tr>
+<tr><td><b>WDA 18%</b> main pool</td><td>一般设备，余额递减</td><td>余额 × 18%</td></tr>
+<tr><td><b>WDA 6%</b> special rate pool</td><td>integral features、long-life assets、高排放汽车</td><td>余额 × 6%</td></tr>
+<tr><td>零排放新车</td><td>FYA</td><td>100%</td></tr>
+<tr><td>小额余额</td><td>pool ≤ £1,000</td><td>全额扣（small pool）</td></tr></table>
+<p>顺序永远是：<b>先给 AIA，再对余额算 WDA</b>。</p>
+<div class="warn">① 汽车不能用 AIA；② 私用要按 business use % 折算；③ 卖资产把卖价从池子扣，可能出 balancing charge（要交税）或 balancing allowance。</div>`},
+ {t:'Trading losses：五种出口，别用错',tag:'考点',b:`<table><tr><th>情形</th><th>能抵什么</th><th>英文</th></tr>
 <tr><td>当年、同行业</td><td>可抵其他收入甚至资本利得</td><td>current year loss relief</td></tr>
 <tr><td>开业头 4 年</td><td>往前抵 3 年的 total income</td><td>early trade losses relief</td></tr>
-<tr><td>一般结转</td><td>往后抵<b>同一 trade</b> 的未来利润（无期限）</td><td>carry forward (CARF)</td></tr>
-<tr><td>停业最后 12 个月</td><td>往前抵 3 年、同行业</td><td>terminal loss relief</td></tr>
+<tr><td>一般结转</td><td>往后抵<b>同一 trade</b> 未来利润（无期限）</td><td>carry forward</td></tr>
+<tr><td>停业最后 12 个月</td><td>往前抵 3 年</td><td>terminal loss relief</td></tr>
 <tr><td>抵资本利得</td><td>开业初期可扩到 chargeable gains</td><td>offset against CGT</td></tr></table>
-<div class="warn">最常错：<b>carry forward 只能抵同一 trade 的利润</b>，不能拿去抵工资或租金；能抵 total income 的是 current year / early years 那两种。</div>`},
- {t:'Class 4 NIC 与 Payments on Account 的联动',tag:'公式',b:`<ul><li>利润 £12,570 – £50,270 之间：<b>6%</b></li>
-<li>超过 £50,270：<b>2%</b></li></ul>
-<p>Class 4 会进 POA 的基数——这就是 Week 1 公式里「IT + Class 4」的由来。</p>
-<div class="tip">顺序：先算 income tax liability（含 PA、dividend 特殊税率），再单独算 Class 4，两者相加才是总额。</div>`}
+<div class="warn">最常错：<b>carry forward 只能抵同一 trade 的利润</b>，不能拿去抵工资或租金。</div>`}
 ]},
-{t:'⑦ Week 11｜NIC（预习 · 已写细）',pts:[
- {t:'六类 NIC 一页分清',tag:'框架',b:`<table><tr><th>Class</th><th>谁交</th><th>对什么征</th><th>2025/26 税率</th></tr>
-<tr><td>Class 1 primary</td><td>雇员</td><td>工资</td><td>8% / 2%</td></tr>
-<tr><td>Class 1 secondary</td><td>雇主</td><td>工资</td><td>15%（超过 ST £5,000）</td></tr>
-<tr><td>Class 1A</td><td>雇主</td><td>benefits in kind</td><td>15%</td></tr>
-<tr><td>Class 2</td><td>自雇</td><td>固定额（已并入，实务上视为已缴）</td><td>—</td></tr>
-<tr><td>Class 3</td><td>自愿补缴</td><td>补足记录</td><td>—</td></tr>
-<tr><td>Class 4</td><td>自雇</td><td>利润</td><td>6% / 2%</td></tr></table>
-<div class="tip">考试只考 Class 1 primary、Class 1 secondary、Class 1A、Class 4 这四类，其他知道名字就行。</div>`},
- {t:'Class 1 雇员：两段式算法',tag:'公式',b:`<p>门槛：<b>PT（Primary Threshold）£12,570</b>、<b>UEL（Upper Earnings Limit）£50,270</b>。</p>
-<table><tr><th>区间</th><th>税率</th></tr>
-<tr><td>£0 – £12,570</td><td>0%</td></tr>
-<tr><td>£12,570 – £50,270</td><td><b>8%</b></td></tr>
-<tr><td>超过 £50,270</td><td><b>2%</b></td></tr></table>
-<p><b>例：年薪 £60,000</b><br>(50,270 − 12,570) × 8% = 3,016<br>(60,000 − 50,270) × 2% = 194.6<br>合计 <b>£3,210.60</b></p>
-<div class="warn">PT 和 PA（12,570）数字一样但含义不同：PA 是所得税的免征额，PT 是 NIC 的门槛。别因为数字相同就当同一件事。</div>`},
- {t:'Class 1 雇主：15%，还有 Employment Allowance',tag:'公式',b:`<p>雇主部分叫 <b>secondary contribution</b>，从 <b>ST（Secondary Threshold）£5,000</b> 起征，税率 <b>15%</b>。</p>
-<p><b>例：年薪 £60,000</b><br>(60,000 − 5,000) × 15% = <b>£8,250</b></p>
-<p>符合条件的小雇主可用 <b>Employment Allowance</b> 抵掉一部分（以教材当年额度为准）。</p>
-<div class="tip">答题时两段分开写：primary 归雇员、secondary 归雇主。题目问「total NIC cost to the employer」= secondary + Class 1A，不含 primary。</div>`},
- {t:'Class 1A：对福利征，随 P11D 走',tag:'考点',b:`<ul><li>对 <b>benefits in kind</b>（公司车、燃油、无息贷款等）按 <b>15%</b> 征</li>
-<li>由<b>雇主</b>承担，不是雇员</li>
-<li>每年 <b>6 July</b> 前报 P11D，<b>19 July</b> 前缴款（电子申报 22 July）</li></ul>
-<div class="tip">福利本身的价值算雇员的 employment income（应税），Class 1A 是雇主另外再交一笔——两头都收，别以为交过 Class 1A 雇员就不用交税。</div>`},
- {t:'Class 4：自雇按利润征，和 Class 1 完全两套',tag:'公式',b:`<table><tr><th>区间</th><th>税率</th></tr>
-<tr><td>£0 – £12,570</td><td>0%</td></tr>
-<tr><td>£12,570 – £50,270</td><td><b>6%</b></td></tr>
-<tr><td>超过 £50,270</td><td><b>2%</b></td></tr></table>
-<p><b>例：tax adjusted profit £40,000</b><br>(40,000 − 12,570) × 6% = <b>£1,645.80</b></p>
-<div class="warn">Class 4 的基数是<b>税务调整后利润</b>（已减 capital allowances），不是会计利润。顺序搞错整题都错。</div>`},
- {t:'NIC 三个最容易翻车的点',tag:'易错',b:`<ol><li><b>按发薪期算</b>：Class 1 是每期工资各自算，不是全年汇总一次性算——月薪、周薪结果不同。</li>
-<li><b>年度上限</b>：多份工作可以申请 deferral / 退还超缴部分，题目会提示。</li>
-<li><b>NIC 不能抵扣所得税</b>：它是独立的一笔，和 income tax 并列，不是费用也不是扣除项。</li></ol>
-<div class="tip">考前默一遍：PT 12,570 / UEL 50,270 / ST 5,000 / 8% – 2% – 15% – 6%。这五个数字撑起整章计算。</div>`}
+{t:'⑪ Week 10｜Basis period & Cash basis',pts:[
+ {t:'Tax year basis（2025/26 起）',tag:'考点',b:`<p>从 2025/26 起，自雇和合伙按 <b>tax year basis</b>：只按 <b>6 Apr – 5 Apr</b>（或 1 Apr–31 Mar 结账也认）这一年的利润征。</p>
+<ul>
+<li>会计期不是 4/5 月结 → <b>time apportion</b> 拼满税年；</li>
+<li><b>commencement</b>：从开业日到 5 Apr 2026；</li>
+<li><b>cessation</b>：从 6 Apr 2025 到停业日。</li></ul>
+<div class="warn">开在年中 → 第一个税年只算到 5 Apr；关在年中 → 只算到关的那天。</div>`},
+ {t:'四道课堂小例题',tag:'例题',b:`<ul>
+<li><b>Stephanie</b>（1 Jan 2025 开业，15 个月 75,000）→ 24/25 75,000×3/15 = 15,000；25/26 75,000×12/15 = <b>60,000</b>。</li>
+<li><b>Swati</b>（30 June 结账）→ 61,700×3/12 + 69,500×9/12 = <b>£67,550</b>。</li>
+<li><b>Jelani</b>（31 Jan 2026 停业，23,400）→ 23,400×10/12 = <b>£19,500</b>。</li>
+<li><b>Willam</b>：18,000×10/12 + 24,000×2/12 + transition 5,000 = <b>24,000</b>；减 PA 12,570 = 11,430。</li></ul>`},
+ {t:'Cash basis proforma',tag:'公式',b:`<table><tr><th>£</th></tr>
+<tr><td>Trading receipts（含卖设备）　X</td></tr>
+<tr><td>Less: allowable expenses paid（含买设备）　(X)</td></tr>
+<tr><td>Less: capital allowance on <b>cars only</b>（若不报 mileage）　(X)</td></tr>
+<tr><td>Tax adjusted trading profit　X</td></tr></table>
+<ul>
+<li>收款：<b>cash received</b> 才算；receivable 忽略；卖车收的钱不算（ignore sale of car）；</li>
+<li>支出：<b>cash paid</b> 才算；payable 忽略；买 plant &amp; machinery 可扣；</li>
+<li>不能扣：<b>cars, land &amp; buildings，及买的 legal fees</b>。</li></ul>`},
+ {t:'Flat rate：mileage 与 premises',tag:'公式',b:`<table><tr><th>mileage</th><th>rate</th></tr>
+<tr><td>≤ 10,000 miles</td><td>45p</td></tr>
+<tr><td>&gt; 10,000</td><td>25p</td></tr></table>
+<p><b>premises flat rate</b>（部分私用时的 non-business amount / month）：1 人 £350；2 人 £500；3+ £650。</p>
+<p><b>例 A&amp;B 民宿</b>：82,000 − (37,000 − 500×12) = <b>£51,000</b>。</p>`},
+ {t:'例题 Winifred（cash basis）',tag:'例题',b:`<ul>
+<li>不选 flat rate：revenue 62,600−3,800 = 58,800 − motor 3,700×40% = 1,480 − CA 374 − other 13,300−700=12,600 → <b>£44,346</b></li>
+<li>选 flat rate：58,800 − mileage (12,000×40%×0.45=2,160) − 12,600 → <b>£44,040</b></li></ul>
+<div class="tip">flat rate 里不用算 capital allowance（mileage 代替了它）。</div>`}
+]},
+{t:'⑫ Week 11｜NIC（National Insurance）',pts:[
+ {t:'四种 Class 一张表',tag:'公式',b:`<table><tr><th>Class</th><th>谁交</th><th>基数</th><th>2025/26 rate</th></tr>
+<tr><td>Class 1 employee</td><td>员工</td><td>工资 12,570–50,270</td><td><b>8%</b>（超 50,270 部分 2%）</td></tr>
+<tr><td>Class 1 employer</td><td>雇主</td><td>工资超 5,000</td><td><b>15%</b></td></tr>
+<tr><td>Class 1A</td><td>雇主</td><td>taxable benefits 值</td><td><b>15%</b></td></tr>
+<tr><td>Class 4</td><td>自雇</td><td>trading profit 12,570–50,270</td><td><b>6%</b>（超 50,270 部分 2%）</td></tr></table>
+<div class="tip">Class 1 按<b>发薪期</b>算；Class 4 的基数是 tax adjusted profit（已减 capital allowances）。</div>`},
+ {t:'Employment allowance £10,500',tag:'考点',b:`<ul>
+<li>每个 employer 每年 £10,500，抵 <b>employer 的 Class 1 NIC</b>；</li>
+<li><b>不适用</b>：公司里董事是唯一 employee（一人公司）。</li></ul>`},
+ {t:'例题 Riga / Jimmy &amp; Jenny / Tony',tag:'例题',b:`<ul>
+<li><b>Riga</b>：salary 60,000 → employee 3,016 + 195 = 3,211；employer (60,000−5,000)×15% = 8,250（EA 10,500 抵到 nil）；Class 1A (6,400+4,320)×15% = <b>1,608</b>。</li>
+<li><b>Jimmy</b>：(25,000−12,570)×6% = <b>746</b>；<b>Jenny</b>：(50,270−12,570)×6% + (60,000−50,270)×2% = 2,262+195 = <b>2,457</b>。</li>
+<li><b>Tony</b>：Class 1 员工 Jack 450 / Jill 0 → 450；employer 1,980+1,122 = 3,102 − EA → nil；Class 4 (18,479−12,570)×6% = <b>355</b>。</li></ul>`},
+ {t:'Tax planning 方向题（Week 11 PPT 第4-7页）',tag:'考点',b:`<ul>
+<li>雇主<b>加薪</b> → 员工 IT↑、Class 1 employee↑、employer Class 1↑、Class 1A 不变、trading profit↓、Class 4↓。</li>
+<li>雇主<b>给公司车</b> → employee benefit↑、Class 1 employee 不变、employer 的 lease cost↑、Class 1 employer 不变、trading profit↓、Class 4↓、Class 1A↑。</li></ul>`},
+ {t:'Week 11 seminar：Jack 的 £25,000 养老金',tag:'例题',b:`<p>两条路：① X Ltd 直接交 £25,000 公司养老金（employer contribution，exempt benefit）；② 公司多发 £25,000 工资，Jack 再交 £25,000 gross 个人养老金。</p>
+<ul>
+<li>① IT 不变 29,013；员工 NIC 3,711、employer NIC 12,000 都不变；公司层面可当费用 → CT 减少。</li>
+<li>② IT &amp; NIC 都会上升（加薪部分）；个人养老金 gross 25,000 → basic rate band 扩 25,000、ANI 降 25,000。</li></ul>
+<div class="tip">考试结论：公司直接交省钱（免 NIC），但要比较 CT 扣除的时点。</div>`}
+]},
+{t:'⑬ Week 12｜Final review（Peter Whitfield）',pts:[
+ {t:'Peter 的 tax adjusted trading profit 调整项',tag:'例题',b:`<p>从 net profit £4,340 出发（年份 31 July 2025）：</p>
+<ul>
+<li>加：depreciation 2,500；</li>
+<li>加：motor expenses 私用 1/5 → 3,550×1/5 = 710；</li>
+<li>加：professional fees 里买 gallery 的 legal fees 950（accountancy 550、debt collection 250 可扣）；</li>
+<li>加：customer entertaining 2,800（staff events 700 可扣）；</li>
+<li>加：老板拿货自用 450（按售价，不是成本 250）；</li>
+<li>加：自己的 salary 10,000（niece 的 5,450 市场价 → 不调）；</li>
+<li>减：bank interest 80；profit on sale of non-current asset 310；</li>
+<li>减：capital allowances 810。</li></ul>
+<div class="warn">答题要求：从 4,340 开始、逐条列出 (1)-(7)、不调的写 0。</div>`},
+ {t:'Part (b) basis period 算 2025/26',tag:'公式',b:`<p>会计期 31 July 结账，26 年利润 £20,000，transition profit £4,000。</p>
+<ul>
+<li>2025/26 = 6 Apr 2025 – 5 Apr 2026：跨两个会计期</li>
+<li>1 Aug 2024 – 31 Jul 2025 的 4/12 + 1 Aug 2025 – 31 Jul 2026 的 8/12</li>
+<li>+ transition profit 4,000</li></ul>
+<div class="tip">先把 2025/26 对应天数算清（4/12 + 8/12），别忘加 transition profit。</div>`},
+ {t:'Final review 考前 checklist',tag:'易错',b:`<ol>
+<li>读题先标「private use」「capital」「not deductible」。</li>
+<li>自己/家人的工资：自己的加回，家人看是否市场价。</li>
+<li>拿货自用按<b>售价</b>加回。</li>
+<li>资本性支出（买 gallery 的 legal fee）加回，revenue 的 legal fee 可扣。</li>
+<li>忘记减 capital allowances 是最常见失分。</li></ol>`}
 ]}
 ]}
 ,
